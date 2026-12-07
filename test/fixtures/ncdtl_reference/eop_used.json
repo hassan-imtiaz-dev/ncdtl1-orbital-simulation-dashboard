@@ -1,0 +1,16 @@
+{
+  "delta_ut1_utc_s": [
+    -0.0828569,
+    -0.0815793
+  ],
+  "xp_arcsec": [
+    0.11133500000000002,
+    0.11229
+  ],
+  "yp_arcsec": [
+    0.334407,
+    0.335256
+  ],
+  "note": "Astropy (bundled IERS table, predictions/extrapolation for 2026). To match reference_astropy_eop.csv set the dashboard UT1-UTC, xp, yp to these values.",
+  "max_itrs_diff_eop_vs_eop0_m": 43.217879954323195
+}
