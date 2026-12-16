@@ -1,0 +1,67 @@
+{
+  "component_id": "C02",
+  "name": "ISISPACE ICEPS2 Type A",
+  "manufacturer": "ISISPACE",
+  "subsystem": "EPS",
+  "quantity": 1,
+  "instance_ids": ["C02-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 184.0,
+    "tolerance_plus_minus_g": 5.0,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s13: 184 +/- 5 g"
+  },
+  "dimensions_mm": {
+    "x": 96.0,
+    "y": 92.0,
+    "z": 26.45,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s13: 96 x 92 x 26.45 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": "3.3 V / 5 V + battery rail",
+    "status": "unresolved",
+    "source": "L02 s13: 3.3 / 5 V + battery rail; quiescent draw pending D05-A/D05-C"
+  },
+  "ports": [
+    {
+      "name": "bus-3v3",
+      "type": "power",
+      "direction": "output",
+      "voltage_range": "3.3 V",
+      "status": "known"
+    },
+    {
+      "name": "bus-5v",
+      "type": "power",
+      "direction": "output",
+      "voltage_range": "5.0 V",
+      "status": "known"
+    },
+    {
+      "name": "battery-rail",
+      "type": "power",
+      "direction": "bidirectional",
+      "voltage_range": "2S Li-Ion unregulated (exact limits TBD)",
+      "status": "unresolved"
+    },
+    {
+      "name": "pc104-eps-data",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "3.3 V",
+      "status": "provisional"
+    }
+  ],
+  "limits": {
+    "mass_tolerance_g": 5.0,
+    "rails": ["3.3 V", "5.0 V", "battery rail"]
+  },
+  "geometry_level": 2,
+  "source": "L02 s13",
+  "notes": "Includes integrated 2S battery C03."
+}

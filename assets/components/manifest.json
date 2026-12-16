@@ -1,0 +1,17 @@
+{
+  "schema": "component_schema.json",
+  "components": [
+    "C01.json",
+    "C02.json",
+    "C03.json",
+    "C04.json",
+    "C05.json",
+    "C06.json",
+    "C07.json",
+    "C08.json",
+    "C09.json",
+    "C10.json",
+    "C11.json",
+    "AUX_harness.json"
+  ]
+}

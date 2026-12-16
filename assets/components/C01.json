@@ -1,0 +1,44 @@
+{
+  "component_id": "C01",
+  "name": "ISISPACE 1U structure",
+  "manufacturer": "ISISPACE",
+  "subsystem": "Structure",
+  "quantity": 1,
+  "instance_ids": ["C01-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 200.0,
+    "unit": "g",
+    "status": "reference",
+    "source": "L02 s13: 200 g reference"
+  },
+  "dimensions_mm": {
+    "x": 100.0,
+    "y": 100.0,
+    "z": 113.5,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s13: 100 x 100 x 113.5 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "not_applicable",
+    "source": "Passive mechanical structure (L02 s13)"
+  },
+  "ports": [
+    {
+      "name": "PC104-rails-and-mounting",
+      "type": "mechanical",
+      "direction": "bidirectional",
+      "voltage_range": null,
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "notes": "1U CubeSat rails and internal board mounting; wall/rail thickness unresolved"
+  },
+  "geometry_level": 2,
+  "source": "L02 s13",
+  "notes": "Candidate hardware, not an approved flight BOM. Rails and mounting."
+}

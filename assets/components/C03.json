@@ -1,0 +1,47 @@
+{
+  "component_id": "C03",
+  "name": "Integrated 2S battery (child of C02)",
+  "manufacturer": "ISISPACE",
+  "subsystem": "EPS",
+  "quantity": 1,
+  "instance_ids": ["C03-1"],
+  "parent_id": "C02",
+  "mass_g": {
+    "value": null,
+    "unit": "g",
+    "included_in_parent": true,
+    "status": "included_in_parent",
+    "source": "L02 s13: included in C02, count 0 g extra"
+  },
+  "dimensions_mm": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "unit": "mm",
+    "status": "included_in_parent",
+    "source": "L02 s13: n/a (integrated in C02)"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": "2S nominal",
+    "status": "unresolved",
+    "source": "L02 s13: 22.5 Wh baseline; 28.8 Wh alternative UNRESOLVED"
+  },
+  "ports": [
+    {
+      "name": "c02-internal-pack",
+      "type": "power",
+      "direction": "bidirectional",
+      "voltage_range": "2S Li-Ion",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "capacity_baseline_wh": 22.5,
+    "capacity_alternative_wh": 28.8,
+    "capacity_variant_status": "unresolved"
+  },
+  "geometry_level": 2,
+  "source": "L02 s13",
+  "notes": "Child of C02; never double-count mass."
+}

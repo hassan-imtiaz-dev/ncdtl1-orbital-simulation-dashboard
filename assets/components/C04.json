@@ -1,0 +1,45 @@
+{
+  "component_id": "C04",
+  "name": "ISISPACE 1U solar panels",
+  "manufacturer": "ISISPACE",
+  "subsystem": "EPS",
+  "quantity": 4,
+  "instance_ids": ["C04-1", "C04-2", "C04-3", "C04-4"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 50.0,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s14: 50 g each typical"
+  },
+  "dimensions_mm": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "unit": "mm",
+    "status": "unresolved",
+    "source": "L02 s14: thickness null; face dimensions not printed in slides"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "L02 s14: 1.23 W/cell BOL; face orientation matters; cells/panel TBD"
+  },
+  "ports": [
+    {
+      "name": "pv-string-out",
+      "type": "power",
+      "direction": "output",
+      "voltage_range": "TBD",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "cell_bol_w": 1.23,
+    "orientation_note": "Face orientation matters"
+  },
+  "geometry_level": 2,
+  "source": "L02 s14",
+  "notes": "4 side panels typical; thickness null."
+}
