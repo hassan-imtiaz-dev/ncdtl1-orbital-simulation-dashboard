@@ -8,6 +8,8 @@ import 'package:orbital_simulation_dashboard/budgets/power_energy_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/rf_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/volume_budget.dart';
 import 'package:orbital_simulation_dashboard/core/constants/mission_constants.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_checks.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_layout.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/component_library_loader.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/models/component_models.dart';
 import 'package:orbital_simulation_dashboard/ui/state/simulation_providers.dart';
@@ -170,6 +172,20 @@ final rfBudgetResultProvider = Provider<RfBudgetResult>((ref) {
     t01SlantRangeKm: tracking?.slantRangeKm,
     t01MinTcaRangeKm: minTcaKm,
   );
+});
+
+/// Live 3D placed component instances derived from [spacecraftConfigProvider].
+final placedInstancesProvider = Provider<List<PlacedInstance>>((ref) {
+  final cfg = ref.watch(spacecraftConfigProvider).asData?.value;
+  if (cfg == null) return const <PlacedInstance>[];
+  return AssemblyLayoutBuilder.build(cfg);
+});
+
+/// Live geometric fit & clearance check results derived from [placedInstancesProvider].
+final fitAnalysisProvider = Provider<FitAnalysisResult?>((ref) {
+  final instances = ref.watch(placedInstancesProvider);
+  if (instances.isEmpty) return null;
+  return AssemblyFitChecker.evaluate(instances);
 });
 
 /// Resets spacecraft component quantities plus all budget inputs to defaults.

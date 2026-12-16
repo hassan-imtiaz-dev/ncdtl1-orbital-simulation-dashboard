@@ -37,3 +37,21 @@ Source of truth: Lecture L02 slides (`L02 sN`). Documents `D05-A`, `D05-B`, `D05
 - **Python Toolchain**: Python `3.12.10` (`pip 25.0.1`) installed via `winget` (`Python.Python.3.12`) at `%LOCALAPPDATA%\Programs\Python\Python312\`.
 - **Boundary Dataset**: Natural Earth **v5.1.1** at **10m** scale, Pakistan point-of-view file `ne_10m_admin_0_countries_pak` (de jure boundaries as prescribed by Pakistan), with target count also computed for the default de facto `ne_10m_admin_0_countries` Pakistan polygon so the instructor can compare both. Exact URL, checksum, and counts will be recorded upon download in Milestone 6.
 - **Grid & Imaging Gate (`ASSUMED` defaults)**: `1.0 deg` spacing, `max_off_nadir_deg = 30.0 deg`, `min_sun_elev_deg = 10.0 deg`, IST mask `10.0 deg`, IST feasibility `>= 2 passes/day` and `>= 216,000 B/day`.
+
+---
+
+## 5. 3D Assembly Body Frame & Layout Rules (Milestone 4, L02 s13–s20)
+
+- **Body Frame & Origin**: Origin `(0, 0, 0)` sits at the geometric center of the `100 x 100 x 113.5 mm` 1U envelope:
+  - `X ∈ [-50.0, +50.0] mm`, `Y ∈ [-50.0, +50.0] mm` (100 mm lateral faces)
+  - `Z ∈ [-56.75, +56.75] mm` (113.5 mm longitudinal axis)
+  - **`-Z` = Nadir face** (`C11-1` KissCAM V2.0 mounted at `Z = -48.25 mm`, lens boresight along `-Z`)
+  - **`+Z` = Zenith face** (`C10-1` VHF/UHF antenna mounted at `Z = +53.25 mm`, stowed `98 x 98 x 7 mm`)
+- **Stacking & Orthogonal ADCS Placement**:
+  - Upper/mid PC104 stack packed downward from `+Z`: `C10-1` (`+49.75..+56.75`) → `C09-1` (`+34.75..+49.75`) → `C05-1` (`+22.35..+34.75`) → `C02-1` (`-4.10..+22.35`, with `C03-1` integrated inside).
+  - Lower ADCS bay (`Z ∈ [-39.75, -4.10] mm`, `35.65 mm` clear height above `C11-1`):
+    - Reaction wheels `C06-1..3` (`28 x 28 x 26 mm`) mounted orthogonally along `X` (`Ry = 90°`), `Y` (`Rx = 90°`), and `Z`.
+    - Magnetorquers `C07-1..3` (`10.5 x 47 x 10.5 mm`, long axis `Y`) mounted orthogonally along `X` (`Rz = 90°`), `Y`, and `Z` (`Rx = 90°`).
+- **Known Layout vs Hardware Findings (Honest Fit Reporting)**:
+  - Total stack height (`77.85 mm`) leaves only `35.65 mm` in Z, so `C07-3` (47 mm long along `Z`) overlaps `C02-1` (and approaches `C11-1`) in AABB checks — a real 1U packaging bottleneck combined with lateral PC104 board footprint (`96 x 95 mm`) leaving only `2.0–2.5 mm` radially inside `100 x 100 mm` for rails and `AUX` harness.
+  - Null-geometry items (`C04` panel thickness, `C08` CubeADCS Core, `AUX` harness) are drawn as hatched placeholders and excluded from solid AABB overlap checks.

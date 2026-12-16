@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/models/component_models.dart';
+import 'package:orbital_simulation_dashboard/ui/designer/assembly_3d_widget.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/budget_panels.dart';
+import 'package:orbital_simulation_dashboard/ui/designer/fit_checks_panel.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.dart';
 
 /// Spacecraft Tab: Component library BOM table + Mass, Volume, Power/Energy,
@@ -22,6 +24,7 @@ class SpacecraftTab extends ConsumerWidget {
         ),
       ),
       data: (cfg) => ListView(
+        key: const Key('spacecraft-main-list'),
         padding: const EdgeInsets.all(12),
         children: [
           _SpacecraftHeaderBar(cfg: cfg),
@@ -31,6 +34,21 @@ class SpacecraftTab extends ConsumerWidget {
               if (constraints.maxWidth >= 1060) {
                 return const Column(
                   children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 6,
+                          child: SizedBox(height: 460, child: Assembly3DWidget()),
+                        ),
+                        SizedBox(width: 12),
+                        Expanded(
+                          flex: 4,
+                          child: FitChecksPanel(),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -55,6 +73,10 @@ class SpacecraftTab extends ConsumerWidget {
               }
               return const Column(
                 children: [
+                  SizedBox(height: 420, child: Assembly3DWidget()),
+                  SizedBox(height: 12),
+                  FitChecksPanel(),
+                  SizedBox(height: 12),
                   MassBudgetPanel(),
                   SizedBox(height: 12),
                   VolumeBudgetPanel(),
