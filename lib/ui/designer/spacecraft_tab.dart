@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/models/component_models.dart';
+import 'package:orbital_simulation_dashboard/ui/designer/architecture_diagram_widget.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/assembly_3d_widget.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/budget_panels.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/fit_checks_panel.dart';
+import 'package:orbital_simulation_dashboard/ui/designer/interfaces_panel.dart';
+import 'package:orbital_simulation_dashboard/ui/designer/issue_register_panel.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.dart';
 
 /// Spacecraft Tab: Component library BOM table + Mass, Volume, Power/Energy,
@@ -90,6 +93,12 @@ class SpacecraftTab extends ConsumerWidget {
               );
             },
           ),
+          const SizedBox(height: 12),
+          const ArchitectureDiagramWidget(),
+          const SizedBox(height: 12),
+          const InterfacesPanel(),
+          const SizedBox(height: 12),
+          const IssueRegisterPanel(),
           const SizedBox(height: 12),
           _ComponentLibraryCard(cfg: cfg),
         ],

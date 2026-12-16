@@ -23,6 +23,8 @@ enum _ExportChoice {
   eclipsesJson,
   bomCsv,
   spacecraftConfigJson,
+  budgetsCsv,
+  issueRegisterCsv,
 }
 
 enum _DashboardTab {
@@ -74,6 +76,32 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             'ncdtl1_spacecraft_config.json',
             SpacecraftExporter.configToJson(cfg, mass),
             'application/json',
+          );
+        case _ExportChoice.budgetsCsv:
+          final vol = ref.read(volumeBudgetProvider);
+          final pwr = ref.read(powerBudgetResultProvider);
+          final data = ref.read(dataBudgetResultProvider);
+          final rf = ref.read(rfBudgetResultProvider);
+          if (mass == null || vol == null || pwr == null) {
+            throw StateError('Budgets not loaded yet.');
+          }
+          fileSpec = (
+            'ncdtl1_budgets.csv',
+            SpacecraftExporter.budgetsToCsv(
+              mass: mass,
+              volume: vol,
+              power: pwr,
+              data: data,
+              rf: rf,
+            ),
+            'text/csv',
+          );
+        case _ExportChoice.issueRegisterCsv:
+          final issues = ref.read(issueRegisterProvider);
+          fileSpec = (
+            'ncdtl1_issue_register.csv',
+            SpacecraftExporter.issueRegisterToCsv(issues),
+            'text/csv',
           );
         default:
           if (sim == null) {
@@ -278,6 +306,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 PopupMenuItem(
                   value: _ExportChoice.spacecraftConfigJson,
                   child: Text('Export Spacecraft Config (JSON)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.budgetsCsv,
+                  child: Text('Export All Budgets (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.issueRegisterCsv,
+                  child: Text('Export Issue Register (CSV)'),
                 ),
               ],
               child: Container(

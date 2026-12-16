@@ -1,10 +1,20 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:orbital_simulation_dashboard/budgets/data_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/mass_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/power_energy_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/rf_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/volume_budget.dart';
 import 'package:orbital_simulation_dashboard/core/constants/mission_constants.dart';
 import 'package:orbital_simulation_dashboard/core/models/simulation_models.dart';
 import 'package:orbital_simulation_dashboard/export/simulation_exporter.dart';
+import 'package:orbital_simulation_dashboard/export/spacecraft_exporter.dart';
+import 'package:orbital_simulation_dashboard/interfaces/issue_register.dart';
 import 'package:orbital_simulation_dashboard/orbit/simulation_engine.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_checks.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_layout.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/component_library_loader.dart';
 
 void main() {
   group('SimulationExporter (Milestone 5)', () {
@@ -57,6 +67,45 @@ void main() {
         (eclJson['events'] as List<dynamic>).length,
         state.eclipseSummary.events.length,
       );
+    });
+
+    test('exports Task 02 Budgets CSV and Issue Register CSV with warnings', () async {
+      final cfg =
+          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      final mass = MassBudgetCalculator.compute(cfg);
+      final volume = VolumeBudgetCalculator.compute(cfg);
+      final power = PowerEnergyBudgetCalculator.compute(
+        config: cfg,
+        input: const PowerBudgetInput(mode: PowerBudgetMode.fixture),
+      );
+      final data = DataBudgetCalculator.compute(const DataBudgetInput());
+      final rf = RfBudgetCalculator.compute(const RfBudgetInput());
+
+      final budgetsCsv = SpacecraftExporter.budgetsToCsv(
+        mass: mass,
+        volume: volume,
+        power: power,
+        data: data,
+        rf: rf,
+      );
+      expect(budgetsCsv, contains('Mass,Known Mass,1193.50,g'));
+      expect(budgetsCsv, contains('Volume,Known Bounding-Box Volume'));
+      expect(budgetsCsv, contains('Power,Orbit Net Energy'));
+      expect(budgetsCsv, contains('Data,Image Size vs Pass Capacity'));
+      expect(budgetsCsv, contains('RF,Link Margin'));
+      expect(budgetsCsv, contains('ASSUMED - replace with D05-C'));
+
+      final seeded =
+          await IssueRegisterService.loadFromFile('docs/issue_register.csv');
+      final fit = AssemblyFitChecker.evaluate(AssemblyLayoutBuilder.build(cfg));
+      final issues =
+          IssueRegisterService.buildCombined(seeded: seeded, fit: fit);
+      final issueCsv = SpacecraftExporter.issueRegisterToCsv(issues);
+
+      expect(issueCsv, contains('ISS-01'));
+      expect(issueCsv, contains('FIT-ISS-1'));
+      expect(issueCsv, contains('TEST-ISS-01'));
+      expect(issueCsv, contains('# total_issues=${issues.length}'));
     });
   });
 }

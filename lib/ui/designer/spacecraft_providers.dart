@@ -8,6 +8,7 @@ import 'package:orbital_simulation_dashboard/budgets/power_energy_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/rf_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/volume_budget.dart';
 import 'package:orbital_simulation_dashboard/core/constants/mission_constants.dart';
+import 'package:orbital_simulation_dashboard/interfaces/issue_register.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/assembly_checks.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/assembly_layout.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/component_library_loader.dart';
@@ -186,6 +187,20 @@ final fitAnalysisProvider = Provider<FitAnalysisResult?>((ref) {
   final instances = ref.watch(placedInstancesProvider);
   if (instances.isEmpty) return null;
   return AssemblyFitChecker.evaluate(instances);
+});
+
+/// Loads seeded issues from `docs/issue_register.csv` via Flutter's asset bundle.
+final seededIssuesProvider = FutureProvider<List<IssueRegisterItem>>((ref) async {
+  final csvStr = await rootBundle.loadString('docs/issue_register.csv');
+  return IssueRegisterService.parseCsv(csvStr);
+});
+
+/// Combined live issue register (12 seeded items + auto-generated fit/test issues).
+final issueRegisterProvider = Provider<List<IssueRegisterItem>>((ref) {
+  final seeded = ref.watch(seededIssuesProvider).asData?.value ??
+      const <IssueRegisterItem>[];
+  final fit = ref.watch(fitAnalysisProvider);
+  return IssueRegisterService.buildCombined(seeded: seeded, fit: fit);
 });
 
 /// Resets spacecraft component quantities plus all budget inputs to defaults.
