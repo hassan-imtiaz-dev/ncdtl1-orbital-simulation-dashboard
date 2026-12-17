@@ -63,6 +63,7 @@ flutter:
   assets:
     - assets/components/
     - docs/issue_register.csv
+    - optimizer/results/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

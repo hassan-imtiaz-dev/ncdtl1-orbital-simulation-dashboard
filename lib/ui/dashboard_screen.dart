@@ -8,6 +8,7 @@ import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.da
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/globe_3d/globe_3d_widget.dart';
 import 'package:orbital_simulation_dashboard/ui/map_2d/world_map_2d_widget.dart';
+import 'package:orbital_simulation_dashboard/ui/optimizer/optimizer_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/panels/events_and_analysis_panel.dart';
 import 'package:orbital_simulation_dashboard/ui/panels/orbit_editor_panel.dart';
 import 'package:orbital_simulation_dashboard/ui/panels/simulation_clock_bar.dart';
@@ -380,7 +381,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             child: switch (_activeTab) {
               _DashboardTab.orbit => _buildOrbitSimulationTab(simAsync),
               _DashboardTab.spacecraft => const SpacecraftTab(),
-              _DashboardTab.optimizer => const _OptimizerPlaceholderTab(),
+              _DashboardTab.optimizer => OptimizerTab(
+                onCandidateApplied: () {
+                  if (mounted) {
+                    setState(() => _activeTab = _DashboardTab.orbit);
+                  }
+                },
+              ),
             },
           ),
         ],
@@ -458,25 +465,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ],
         );
       },
-    );
-  }
-}
-
-class _OptimizerPlaceholderTab extends StatelessWidget {
-  const _OptimizerPlaceholderTab();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Text(
-          'Pakistan Imaging Orbit Optimizer Tab — scheduled for Milestones 6-7.\n'
-          'Switch to "Orbit Simulation" or "Spacecraft" to inspect Task 01 and Task 02 budgets.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
-        ),
-      ),
     );
   }
 }
