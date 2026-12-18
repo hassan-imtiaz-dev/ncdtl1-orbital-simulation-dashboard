@@ -32,11 +32,14 @@ Source of truth: Lecture L02 slides (`L02 sN`). Documents `D05-A`, `D05-B`, `D05
 
 ---
 
-## 4. Orbit Optimizer & Pakistan Polygon Plan (To Be Executed in Milestone 6)
+## 4. Orbit Optimizer & Pakistan Polygon (Executed in Milestones 6 & 6b)
 
 - **Python Toolchain**: Python `3.12.10` (`pip 25.0.1`) installed via `winget` (`Python.Python.3.12`) at `%LOCALAPPDATA%\Programs\Python\Python312\`.
-- **Boundary Dataset**: Natural Earth **v5.1.1** at **10m** scale, Pakistan point-of-view file `ne_10m_admin_0_countries_pak` (de jure boundaries as prescribed by Pakistan), with target count also computed for the default de facto `ne_10m_admin_0_countries` Pakistan polygon so the instructor can compare both. Exact URL, checksum, and counts will be recorded upon download in Milestone 6.
+- **Boundary Dataset**: Natural Earth **v5.1.1** at **10m** scale (`https://naciscdn.org/naturalearth/10m/cultural/`):
+  - **Primary (Pakistan POV)**: `ne_10m_admin_0_countries_pak.zip` (`sha256: cb6730734f7ffd64a087ec8cd801291ddf4507611c9902bd800362f2813a653b`) → **90 targets** (`PK-001..PK-090`, de jure boundaries as prescribed by Pakistan).
+  - **Comparison (Default de facto)**: `ne_10m_admin_0_countries.zip` (`sha256: ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6`) → **80 targets** (instructor can compare both).
 - **Grid & Imaging Gate (`ASSUMED` defaults)**: `1.0 deg` spacing, `max_off_nadir_deg = 30.0 deg`, `min_sun_elev_deg = 10.0 deg`, IST mask `10.0 deg`, IST feasibility `>= 2 passes/day` and `>= 216,000 B/day`.
+- **Sensitivity & Narrow Optimum**: `python -m optimizer.sensitivity` (`optimizer/results/sensitivity.csv`) confirms the `REF-2037` (`670 km, 98.5°, RAAN 75°, MA 285°`, `87.18 hr` worst gap, `+27.30%` over baseline) optimum is narrow under `alt × inc` perturbations (`255.74 hr` at `99.0°`) and degrades under tighter `20°` off-nadir (`71.11%` coverage). Finite grid search only, not proof of global optimum.
 
 ---
 

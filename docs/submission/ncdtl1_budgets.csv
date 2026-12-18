@@ -1,0 +1,8 @@
+# mission=NCDTL-1
+# note=Includes incomplete, derived, provisional, and assumed warnings
+budget,metric,value,unit,target_or_limit,margin,status,notes
+Mass,Known Mass,1193.50,g,1300.0 g (10% reserve 130.0 g),-23.50,INCOMPLETE + DEFICIT,Unresolved: C08
+Volume,Known Bounding-Box Volume,625837.65,mm^3,1135000,509162.35,INCOMPLETE,Fill 55.14%; NOT a fit check; unknown: C04;C08;AUX
+Power,Orbit Net Energy (Fixture (L02 s25)),-0.2368,Wh/orbit,>= 0.0 Wh/orbit,-0.2368,INCOMPLETE + DEFICIT,"P_gen=2.7 W (derived), P_load=1.83 W (D05-C), Battery=22.5 Wh (baseline); static balance only"
+Data,Image Size vs Pass Capacity (Fixture (300 s ideal pass)),1228800 / 216000,B,<= 1 pass ideal,6 pass-equivalents (exact 5.689),WARNING,Queue 1231360 B (6 passes)
+RF,Link Margin (Fixture (1000 km)),5.75,dB,>= 0.0 dB,5.75,WARNING (ASSUMED),"L_FS=145.25 dB at 437.0 MHz, 1000.00 km; ASSUMED - replace with D05-C"

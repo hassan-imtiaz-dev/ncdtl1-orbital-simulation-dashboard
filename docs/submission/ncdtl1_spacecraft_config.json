@@ -1,0 +1,654 @@
+{
+  "mission": "NCDTL-1",
+  "battery_variant": {
+    "capacity_wh": 22.5,
+    "label": "22.5 Wh (baseline)",
+    "status": "known"
+  },
+  "mass_budget_summary": {
+    "status": "INCOMPLETE + DEFICIT",
+    "target_mass_g": 1300.0,
+    "reserve_mass_g": 130.0,
+    "known_mass_g": 1193.5,
+    "remaining_before_reserve_g": 106.5,
+    "reserve_adjusted_balance_g": -23.5,
+    "is_deficit": true,
+    "is_incomplete": true,
+    "unresolved_component_ids": [
+      "C08"
+    ],
+    "warnings": [
+      "Mass budget INCOMPLETE: unresolved mass for C08.",
+      "Mass reserve deficit: -23.5 g (130.0 g reserve on 1300.0 g target).",
+      "C05 mass (105.0 g) is derived: Derived from L02 s23 known allocation 1193.5 g (implies C05 + C10 = 195 g; with C10 = 90 g upper bound => C05 = 105 g). Re-verify against D05-A.",
+      "C08 (CubeSpace Gen2 CubeADCS Core) mass is unresolved (excluded from sum; not counted as 0 g).",
+      "C10 mass (90.0 g) is provisional: L02 s17: slide says '<90 g', used as upper bound",
+      "AUX mass (100.0 g) is provisional: L02 s17: 100 g provisional; confirm mechanical and electrical integration"
+    ]
+  },
+  "components": [
+    {
+      "component_id": "C01",
+      "name": "ISISPACE 1U structure",
+      "manufacturer": "ISISPACE",
+      "subsystem": "Structure",
+      "quantity": 1,
+      "instance_ids": [
+        "C01-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 200.0,
+        "unit": "g",
+        "status": "reference",
+        "source": "L02 s13: 200 g reference"
+      },
+      "dimensions_mm": {
+        "x": 100.0,
+        "y": 100.0,
+        "z": 113.5,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s13: 100 x 100 x 113.5 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "not_applicable",
+        "source": "Passive mechanical structure (L02 s13)"
+      },
+      "ports": [
+        {
+          "name": "PC104-rails-and-mounting",
+          "type": "mechanical",
+          "direction": "bidirectional",
+          "voltage_range": null,
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "notes": "1U CubeSat rails and internal board mounting; wall/rail thickness unresolved"
+      },
+      "geometry_level": 2,
+      "source": "L02 s13",
+      "notes": "Candidate hardware, not an approved flight BOM. Rails and mounting."
+    },
+    {
+      "component_id": "C02",
+      "name": "ISISPACE ICEPS2 Type A",
+      "manufacturer": "ISISPACE",
+      "subsystem": "EPS",
+      "quantity": 1,
+      "instance_ids": [
+        "C02-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 184.0,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s13: 184 +/- 5 g",
+        "tolerance_plus_minus_g": 5.0
+      },
+      "dimensions_mm": {
+        "x": 96.0,
+        "y": 92.0,
+        "z": 26.45,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s13: 96 x 92 x 26.45 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": "3.3 V / 5 V + battery rail",
+        "status": "unresolved",
+        "source": "L02 s13: 3.3 / 5 V + battery rail; quiescent draw pending D05-A/D05-C"
+      },
+      "ports": [
+        {
+          "name": "bus-3v3",
+          "type": "power",
+          "direction": "output",
+          "voltage_range": "3.3 V",
+          "status": "known"
+        },
+        {
+          "name": "bus-5v",
+          "type": "power",
+          "direction": "output",
+          "voltage_range": "5.0 V",
+          "status": "known"
+        },
+        {
+          "name": "battery-rail",
+          "type": "power",
+          "direction": "bidirectional",
+          "voltage_range": "2S Li-Ion unregulated (exact limits TBD)",
+          "status": "unresolved"
+        },
+        {
+          "name": "pc104-eps-data",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "3.3 V",
+          "status": "provisional"
+        }
+      ],
+      "limits": {
+        "mass_tolerance_g": 5.0,
+        "rails": [
+          "3.3 V",
+          "5.0 V",
+          "battery rail"
+        ]
+      },
+      "geometry_level": 2,
+      "source": "L02 s13",
+      "notes": "Includes integrated 2S battery C03."
+    },
+    {
+      "component_id": "C03",
+      "name": "Integrated 2S battery (child of C02)",
+      "manufacturer": "ISISPACE",
+      "subsystem": "EPS",
+      "quantity": 1,
+      "instance_ids": [
+        "C03-1"
+      ],
+      "parent_id": "C02",
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "included_in_parent",
+        "source": "L02 s13: included in C02, count 0 g extra",
+        "included_in_parent": true
+      },
+      "dimensions_mm": {
+        "x": null,
+        "y": null,
+        "z": null,
+        "unit": "mm",
+        "status": "included_in_parent",
+        "source": "L02 s13: n/a (integrated in C02)"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": "2S nominal",
+        "status": "unresolved",
+        "source": "L02 s13: 22.5 Wh baseline; 28.8 Wh alternative UNRESOLVED"
+      },
+      "ports": [
+        {
+          "name": "c02-internal-pack",
+          "type": "power",
+          "direction": "bidirectional",
+          "voltage_range": "2S Li-Ion",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "capacity_baseline_wh": 22.5,
+        "capacity_alternative_wh": 28.8,
+        "capacity_variant_status": "unresolved"
+      },
+      "geometry_level": 2,
+      "source": "L02 s13",
+      "notes": "Child of C02; never double-count mass."
+    },
+    {
+      "component_id": "C04",
+      "name": "ISISPACE 1U solar panels",
+      "manufacturer": "ISISPACE",
+      "subsystem": "EPS",
+      "quantity": 4,
+      "instance_ids": [
+        "C04-1",
+        "C04-2",
+        "C04-3",
+        "C04-4"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 50.0,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s14: 50 g each typical"
+      },
+      "dimensions_mm": {
+        "x": null,
+        "y": null,
+        "z": null,
+        "unit": "mm",
+        "status": "unresolved",
+        "source": "L02 s14: thickness null; face dimensions not printed in slides"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "L02 s14: 1.23 W/cell BOL; face orientation matters; cells/panel TBD"
+      },
+      "ports": [
+        {
+          "name": "pv-string-out",
+          "type": "power",
+          "direction": "output",
+          "voltage_range": "TBD",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "cell_bol_w": 1.23,
+        "orientation_note": "Face orientation matters"
+      },
+      "geometry_level": 2,
+      "source": "L02 s14",
+      "notes": "4 side panels typical; thickness null."
+    },
+    {
+      "component_id": "C05",
+      "name": "ISISPACE iOBC",
+      "manufacturer": "ISISPACE",
+      "subsystem": "OBC",
+      "quantity": 1,
+      "instance_ids": [
+        "C05-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 105.0,
+        "unit": "g",
+        "status": "derived",
+        "source": "Derived from L02 s23 known allocation 1193.5 g (implies C05 + C10 = 195 g; with C10 = 90 g upper bound => C05 = 105 g). Re-verify against D05-A."
+      },
+      "dimensions_mm": {
+        "x": 96.0,
+        "y": 90.0,
+        "z": 12.4,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s15: 96 x 90 x 12.4 mm"
+      },
+      "power": {
+        "avg_w": 0.4,
+        "voltage_v": "3.3",
+        "status": "known",
+        "source": "L02 s15: 3.3 V; 0.4 W average"
+      },
+      "ports": [
+        {
+          "name": "pwr-3v3",
+          "type": "power",
+          "direction": "input",
+          "voltage_range": "3.3 V",
+          "status": "known"
+        },
+        {
+          "name": "cam-interface",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "UART / RS422 / RS485 adaptation TBD",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "supply_v": 3.3,
+        "avg_power_w": 0.4
+      },
+      "geometry_level": 2,
+      "source": "L02 s15, s23",
+      "notes": "Mass derived; must be re-verified against D05-A."
+    },
+    {
+      "component_id": "C06",
+      "name": "CubeSpace CW0017 reaction wheels",
+      "manufacturer": "CubeSpace",
+      "subsystem": "ADCS",
+      "quantity": 3,
+      "instance_ids": [
+        "C06-1",
+        "C06-2",
+        "C06-3"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 60.0,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s16: 60 g each"
+      },
+      "dimensions_mm": {
+        "x": 28.0,
+        "y": 28.0,
+        "z": 26.0,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s16: 28 x 28 x 26 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": "6.4-16.8 V motor supply",
+        "status": "unresolved",
+        "source": "L02 s16: motor supply 6.4-16.8 V; average power pending D05-A"
+      },
+      "ports": [
+        {
+          "name": "motor-rail",
+          "type": "power",
+          "direction": "input",
+          "voltage_range": "6.4-16.8 V (rail existence on ICEPS2 UNRESOLVED)",
+          "status": "unresolved"
+        },
+        {
+          "name": "adcs-wheel-bus",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "TBD",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "momentum_storage_mnms": 1.77,
+        "motor_supply_min_v": 6.4,
+        "motor_supply_max_v": 16.8
+      },
+      "geometry_level": 2,
+      "source": "L02 s16",
+      "notes": "Mounted orthogonally along X, Y, Z. Motor rail compatibility with C02 is open in Physical ICD."
+    },
+    {
+      "component_id": "C07",
+      "name": "CubeSpace CR0002 magnetorquers",
+      "manufacturer": "CubeSpace",
+      "subsystem": "ADCS",
+      "quantity": 3,
+      "instance_ids": [
+        "C07-1",
+        "C07-2",
+        "C07-3"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 16.5,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s16: 16.5 g each"
+      },
+      "dimensions_mm": {
+        "x": 10.5,
+        "y": 47.0,
+        "z": 10.5,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s16: 10.5 x 47 x 10.5 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": "5.0",
+        "status": "unresolved",
+        "source": "L02 s16: 0.20 A.m2 at 5 V; average power pending D05-A"
+      },
+      "ports": [
+        {
+          "name": "torquer-5v",
+          "type": "power",
+          "direction": "input",
+          "voltage_range": "5.0 V",
+          "status": "known"
+        }
+      ],
+      "limits": {
+        "dipole_am2": 0.2,
+        "supply_v": 5.0
+      },
+      "geometry_level": 2,
+      "source": "L02 s16",
+      "notes": "Mounted orthogonally along X, Y, Z."
+    },
+    {
+      "component_id": "C08",
+      "name": "CubeSpace Gen2 CubeADCS Core",
+      "manufacturer": "CubeSpace",
+      "subsystem": "ADCS",
+      "quantity": 1,
+      "instance_ids": [
+        "C08-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unresolved",
+        "source": "L02 s16: mass TBD, pending D05-A"
+      },
+      "dimensions_mm": {
+        "x": null,
+        "y": null,
+        "z": null,
+        "unit": "mm",
+        "status": "unresolved",
+        "source": "L02 s16: envelope TBD, pending D05-A"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "L02 s16: variant, power and sensors TBD"
+      },
+      "ports": [
+        {
+          "name": "adcs-core-bus",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "TBD",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "notes": "Variant, mass, envelope, power, and sensors TBD"
+      },
+      "geometry_level": 1,
+      "source": "L02 s16",
+      "notes": "Unresolved component; causes mass/volume budgets to be marked incomplete."
+    },
+    {
+      "component_id": "C09",
+      "name": "ISISPACE TRXVU transceiver",
+      "manufacturer": "ISISPACE",
+      "subsystem": "Communication",
+      "quantity": 1,
+      "instance_ids": [
+        "C09-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 75.0,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s17: 75 g"
+      },
+      "dimensions_mm": {
+        "x": 90.0,
+        "y": 95.0,
+        "z": 15.0,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s17: 90 x 95 x 15 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "L02 s17: quiescent/TX average power pending D05-A/D05-C"
+      },
+      "ports": [
+        {
+          "name": "rf-uhf-vhf-feed",
+          "type": "rf",
+          "direction": "bidirectional",
+          "voltage_range": "27 dBm TX",
+          "status": "unresolved"
+        },
+        {
+          "name": "obc-trx-data",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "TBD",
+          "status": "provisional"
+        }
+      ],
+      "limits": {
+        "tx_power_dbm": 27.0,
+        "max_data_rate_bps": 9600
+      },
+      "geometry_level": 2,
+      "source": "L02 s17",
+      "notes": "27 dBm TX; 9.6 kbps max reference."
+    },
+    {
+      "component_id": "C10",
+      "name": "ISISPACE VHF/UHF antenna",
+      "manufacturer": "ISISPACE",
+      "subsystem": "Antenna deployment",
+      "quantity": 1,
+      "instance_ids": [
+        "C10-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 90.0,
+        "unit": "g",
+        "status": "provisional",
+        "source": "L02 s17: slide says '<90 g', used as upper bound"
+      },
+      "dimensions_mm": {
+        "x": 98.0,
+        "y": 98.0,
+        "z": 7.0,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s17: 98 x 98 x 7 mm stowed"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "Deployment burn-wire power pending D05-A"
+      },
+      "ports": [
+        {
+          "name": "rf-coax-in",
+          "type": "rf",
+          "direction": "bidirectional",
+          "voltage_range": "RF",
+          "status": "unresolved"
+        }
+      ],
+      "limits": {
+        "gain_dbi": 0.0,
+        "stowed_envelope_mm": [
+          98.0,
+          98.0,
+          7.0
+        ]
+      },
+      "geometry_level": 2,
+      "source": "L02 s17",
+      "notes": "Nominal 0 dBi. Mounted on zenith (+Z) face. RF connector and band compatibility with C09 open."
+    },
+    {
+      "component_id": "C11",
+      "name": "MVP Aerospace KissCAM V2.0",
+      "manufacturer": "MVP Aerospace",
+      "subsystem": "Optical payload",
+      "quantity": 1,
+      "instance_ids": [
+        "C11-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 10.0,
+        "unit": "g",
+        "status": "known",
+        "source": "L02 s17: 10 g"
+      },
+      "dimensions_mm": {
+        "x": 38.0,
+        "y": 20.0,
+        "z": 17.0,
+        "unit": "mm",
+        "status": "known",
+        "source": "L02 s17: 38 x 20 x 17 mm"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "Payload power pending D05-A"
+      },
+      "ports": [
+        {
+          "name": "payload-serial",
+          "type": "digital",
+          "direction": "bidirectional",
+          "voltage_range": "RS422/485",
+          "status": "known"
+        }
+      ],
+      "limits": {
+        "resolution_px_x": 1280,
+        "resolution_px_y": 960,
+        "lens": "M12"
+      },
+      "geometry_level": 2,
+      "source": "L02 s17",
+      "notes": "1280 x 960; M12 lens; RS422/485. Stock wide-angle lens trade open; boresight toward nadir (-Z)."
+    },
+    {
+      "component_id": "AUX",
+      "name": "Harness, brackets, conversion",
+      "manufacturer": "TBD",
+      "subsystem": "Structure/EPS",
+      "quantity": 1,
+      "instance_ids": [
+        "AUX-1"
+      ],
+      "parent_id": null,
+      "mass_g": {
+        "value": 100.0,
+        "unit": "g",
+        "status": "provisional",
+        "source": "L02 s17: 100 g provisional; confirm mechanical and electrical integration"
+      },
+      "dimensions_mm": {
+        "x": null,
+        "y": null,
+        "z": null,
+        "unit": "mm",
+        "status": "unresolved",
+        "source": "L02 s17: envelope null; harness routing allowance pending mechanical layout"
+      },
+      "power": {
+        "avg_w": null,
+        "voltage_v": null,
+        "status": "unresolved",
+        "source": "Conversion efficiency/losses pending motor rail resolution"
+      },
+      "ports": [
+        {
+          "name": "harness-interconnect",
+          "type": "harness",
+          "direction": "bidirectional",
+          "voltage_range": "Mixed rails & data",
+          "status": "provisional"
+        }
+      ],
+      "limits": {
+        "notes": "Confirm mechanical and electrical integration"
+      },
+      "geometry_level": 1,
+      "source": "L02 s17",
+      "notes": "Provisional allocation for harness, brackets, and DC-DC conversion. Stored as AUX_harness.json because AUX.* is a reserved Windows filename."
+    }
+  ]
+}

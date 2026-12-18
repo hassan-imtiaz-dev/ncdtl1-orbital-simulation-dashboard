@@ -1,0 +1,45 @@
+{
+  "component_id": "C07",
+  "name": "CubeSpace CR0002 magnetorquers",
+  "manufacturer": "CubeSpace",
+  "subsystem": "ADCS",
+  "quantity": 3,
+  "instance_ids": ["C07-1", "C07-2", "C07-3"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 16.5,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s16: 16.5 g each"
+  },
+  "dimensions_mm": {
+    "x": 10.5,
+    "y": 47.0,
+    "z": 10.5,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s16: 10.5 x 47 x 10.5 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": 5.0,
+    "status": "unresolved",
+    "source": "L02 s16: 0.20 A.m2 at 5 V; average power pending D05-A"
+  },
+  "ports": [
+    {
+      "name": "torquer-5v",
+      "type": "power",
+      "direction": "input",
+      "voltage_range": "5.0 V",
+      "status": "known"
+    }
+  ],
+  "limits": {
+    "dipole_am2": 0.20,
+    "supply_v": 5.0
+  },
+  "geometry_level": 2,
+  "source": "L02 s16",
+  "notes": "Mounted orthogonally along X, Y, Z."
+}

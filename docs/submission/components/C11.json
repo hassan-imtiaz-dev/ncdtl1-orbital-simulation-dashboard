@@ -1,0 +1,46 @@
+{
+  "component_id": "C11",
+  "name": "MVP Aerospace KissCAM V2.0",
+  "manufacturer": "MVP Aerospace",
+  "subsystem": "Optical payload",
+  "quantity": 1,
+  "instance_ids": ["C11-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 10.0,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s17: 10 g"
+  },
+  "dimensions_mm": {
+    "x": 38.0,
+    "y": 20.0,
+    "z": 17.0,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s17: 38 x 20 x 17 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "Payload power pending D05-A"
+  },
+  "ports": [
+    {
+      "name": "payload-serial",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "RS422/485",
+      "status": "known"
+    }
+  ],
+  "limits": {
+    "resolution_px_x": 1280,
+    "resolution_px_y": 960,
+    "lens": "M12"
+  },
+  "geometry_level": 2,
+  "source": "L02 s17",
+  "notes": "1280 x 960; M12 lens; RS422/485. Stock wide-angle lens trade open; boresight toward nadir (-Z)."
+}

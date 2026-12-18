@@ -1,0 +1,45 @@
+{
+  "component_id": "C10",
+  "name": "ISISPACE VHF/UHF antenna",
+  "manufacturer": "ISISPACE",
+  "subsystem": "Antenna deployment",
+  "quantity": 1,
+  "instance_ids": ["C10-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 90.0,
+    "unit": "g",
+    "status": "provisional",
+    "source": "L02 s17: slide says '<90 g', used as upper bound"
+  },
+  "dimensions_mm": {
+    "x": 98.0,
+    "y": 98.0,
+    "z": 7.0,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s17: 98 x 98 x 7 mm stowed"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "Deployment burn-wire power pending D05-A"
+  },
+  "ports": [
+    {
+      "name": "rf-coax-in",
+      "type": "rf",
+      "direction": "bidirectional",
+      "voltage_range": "RF",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "gain_dbi": 0.0,
+    "stowed_envelope_mm": [98.0, 98.0, 7.0]
+  },
+  "geometry_level": 2,
+  "source": "L02 s17",
+  "notes": "Nominal 0 dBi. Mounted on zenith (+Z) face. RF connector and band compatibility with C09 open."
+}

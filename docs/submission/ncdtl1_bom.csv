@@ -1,0 +1,21 @@
+# mission=NCDTL-1
+# status=INCOMPLETE + DEFICIT
+# target_mass_g=1300.0
+# reserve_mass_g=130.0
+# known_mass_g=1193.5
+# remaining_before_reserve_g=106.5
+# reserve_adjusted_balance_g=-23.5
+# unresolved_components=C08
+component_id,name,subsystem,quantity,instance_ids,parent_id,unit_mass_g,total_mass_g,mass_status,dim_x_mm,dim_y_mm,dim_z_mm,dim_status,avg_power_w,power_status,source
+C01,ISISPACE 1U structure,Structure,1,C01-1,,200.00,200.00,reference,100.00,100.00,113.50,known,null,not_applicable,L02 s13
+C02,ISISPACE ICEPS2 Type A,EPS,1,C02-1,,184.00,184.00,known,96.00,92.00,26.45,known,null,unresolved,L02 s13
+C03,Integrated 2S battery (child of C02),EPS,1,C03-1,C02,included_in_parent,0.00_parent,included_in_parent,null,null,null,included_in_parent,null,unresolved,L02 s13
+C04,ISISPACE 1U solar panels,EPS,4,C04-1;C04-2;C04-3;C04-4,,50.00,200.00,known,null,null,null,unresolved,null,unresolved,L02 s14
+C05,ISISPACE iOBC,OBC,1,C05-1,,105.00,105.00,derived,96.00,90.00,12.40,known,0.400,known,"L02 s15, s23"
+C06,CubeSpace CW0017 reaction wheels,ADCS,3,C06-1;C06-2;C06-3,,60.00,180.00,known,28.00,28.00,26.00,known,null,unresolved,L02 s16
+C07,CubeSpace CR0002 magnetorquers,ADCS,3,C07-1;C07-2;C07-3,,16.50,49.50,known,10.50,47.00,10.50,known,null,unresolved,L02 s16
+C08,CubeSpace Gen2 CubeADCS Core,ADCS,1,C08-1,,null,null,unresolved,null,null,null,unresolved,null,unresolved,L02 s16
+C09,ISISPACE TRXVU transceiver,Communication,1,C09-1,,75.00,75.00,known,90.00,95.00,15.00,known,null,unresolved,L02 s17
+C10,ISISPACE VHF/UHF antenna,Antenna deployment,1,C10-1,,90.00,90.00,provisional,98.00,98.00,7.00,known,null,unresolved,L02 s17
+C11,MVP Aerospace KissCAM V2.0,Optical payload,1,C11-1,,10.00,10.00,known,38.00,20.00,17.00,known,null,unresolved,L02 s17
+AUX,"Harness, brackets, conversion",Structure/EPS,1,AUX-1,,100.00,100.00,provisional,null,null,null,unresolved,null,unresolved,L02 s17

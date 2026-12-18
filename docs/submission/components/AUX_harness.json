@@ -1,0 +1,44 @@
+{
+  "component_id": "AUX",
+  "name": "Harness, brackets, conversion",
+  "manufacturer": "TBD",
+  "subsystem": "Structure/EPS",
+  "quantity": 1,
+  "instance_ids": ["AUX-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 100.0,
+    "unit": "g",
+    "status": "provisional",
+    "source": "L02 s17: 100 g provisional; confirm mechanical and electrical integration"
+  },
+  "dimensions_mm": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "unit": "mm",
+    "status": "unresolved",
+    "source": "L02 s17: envelope null; harness routing allowance pending mechanical layout"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "Conversion efficiency/losses pending motor rail resolution"
+  },
+  "ports": [
+    {
+      "name": "harness-interconnect",
+      "type": "harness",
+      "direction": "bidirectional",
+      "voltage_range": "Mixed rails & data",
+      "status": "provisional"
+    }
+  ],
+  "limits": {
+    "notes": "Confirm mechanical and electrical integration"
+  },
+  "geometry_level": 1,
+  "source": "L02 s17",
+  "notes": "Provisional allocation for harness, brackets, and DC-DC conversion. Stored as AUX_harness.json because AUX.* is a reserved Windows filename."
+}

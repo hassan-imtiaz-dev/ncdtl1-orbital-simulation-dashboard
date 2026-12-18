@@ -1,0 +1,53 @@
+{
+  "component_id": "C06",
+  "name": "CubeSpace CW0017 reaction wheels",
+  "manufacturer": "CubeSpace",
+  "subsystem": "ADCS",
+  "quantity": 3,
+  "instance_ids": ["C06-1", "C06-2", "C06-3"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 60.0,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s16: 60 g each"
+  },
+  "dimensions_mm": {
+    "x": 28.0,
+    "y": 28.0,
+    "z": 26.0,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s16: 28 x 28 x 26 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": "6.4-16.8 V motor supply",
+    "status": "unresolved",
+    "source": "L02 s16: motor supply 6.4-16.8 V; average power pending D05-A"
+  },
+  "ports": [
+    {
+      "name": "motor-rail",
+      "type": "power",
+      "direction": "input",
+      "voltage_range": "6.4-16.8 V (rail existence on ICEPS2 UNRESOLVED)",
+      "status": "unresolved"
+    },
+    {
+      "name": "adcs-wheel-bus",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "TBD",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "momentum_storage_mnms": 1.77,
+    "motor_supply_min_v": 6.4,
+    "motor_supply_max_v": 16.8
+  },
+  "geometry_level": 2,
+  "source": "L02 s16",
+  "notes": "Mounted orthogonally along X, Y, Z. Motor rail compatibility with C02 is open in Physical ICD."
+}

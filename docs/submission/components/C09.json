@@ -1,0 +1,52 @@
+{
+  "component_id": "C09",
+  "name": "ISISPACE TRXVU transceiver",
+  "manufacturer": "ISISPACE",
+  "subsystem": "Communication",
+  "quantity": 1,
+  "instance_ids": ["C09-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 75.0,
+    "unit": "g",
+    "status": "known",
+    "source": "L02 s17: 75 g"
+  },
+  "dimensions_mm": {
+    "x": 90.0,
+    "y": 95.0,
+    "z": 15.0,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s17: 90 x 95 x 15 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "L02 s17: quiescent/TX average power pending D05-A/D05-C"
+  },
+  "ports": [
+    {
+      "name": "rf-uhf-vhf-feed",
+      "type": "rf",
+      "direction": "bidirectional",
+      "voltage_range": "27 dBm TX",
+      "status": "unresolved"
+    },
+    {
+      "name": "obc-trx-data",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "TBD",
+      "status": "provisional"
+    }
+  ],
+  "limits": {
+    "tx_power_dbm": 27.0,
+    "max_data_rate_bps": 9600
+  },
+  "geometry_level": 2,
+  "source": "L02 s17",
+  "notes": "27 dBm TX; 9.6 kbps max reference."
+}

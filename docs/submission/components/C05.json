@@ -1,0 +1,52 @@
+{
+  "component_id": "C05",
+  "name": "ISISPACE iOBC",
+  "manufacturer": "ISISPACE",
+  "subsystem": "OBC",
+  "quantity": 1,
+  "instance_ids": ["C05-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 105.0,
+    "unit": "g",
+    "status": "derived",
+    "source": "Derived from L02 s23 known allocation 1193.5 g (implies C05 + C10 = 195 g; with C10 = 90 g upper bound => C05 = 105 g). Re-verify against D05-A."
+  },
+  "dimensions_mm": {
+    "x": 96.0,
+    "y": 90.0,
+    "z": 12.4,
+    "unit": "mm",
+    "status": "known",
+    "source": "L02 s15: 96 x 90 x 12.4 mm"
+  },
+  "power": {
+    "avg_w": 0.4,
+    "voltage_v": 3.3,
+    "status": "known",
+    "source": "L02 s15: 3.3 V; 0.4 W average"
+  },
+  "ports": [
+    {
+      "name": "pwr-3v3",
+      "type": "power",
+      "direction": "input",
+      "voltage_range": "3.3 V",
+      "status": "known"
+    },
+    {
+      "name": "cam-interface",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "UART / RS422 / RS485 adaptation TBD",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "supply_v": 3.3,
+    "avg_power_w": 0.4
+  },
+  "geometry_level": 2,
+  "source": "L02 s15, s23",
+  "notes": "Mass derived; must be re-verified against D05-A."
+}

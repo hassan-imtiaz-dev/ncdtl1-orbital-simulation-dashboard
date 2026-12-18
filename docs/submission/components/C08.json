@@ -1,0 +1,44 @@
+{
+  "component_id": "C08",
+  "name": "CubeSpace Gen2 CubeADCS Core",
+  "manufacturer": "CubeSpace",
+  "subsystem": "ADCS",
+  "quantity": 1,
+  "instance_ids": ["C08-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": null,
+    "unit": "g",
+    "status": "unresolved",
+    "source": "L02 s16: mass TBD, pending D05-A"
+  },
+  "dimensions_mm": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "unit": "mm",
+    "status": "unresolved",
+    "source": "L02 s16: envelope TBD, pending D05-A"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "L02 s16: variant, power and sensors TBD"
+  },
+  "ports": [
+    {
+      "name": "adcs-core-bus",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "TBD",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "notes": "Variant, mass, envelope, power, and sensors TBD"
+  },
+  "geometry_level": 1,
+  "source": "L02 s16",
+  "notes": "Unresolved component; causes mass/volume budgets to be marked incomplete."
+}

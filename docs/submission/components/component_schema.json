@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCDTL-1 Spacecraft Component Record",
+  "description": "Standard component record (L02 s18). Unknown values must be null with an explicit non-known status and source note; never replace unknown with 0.",
+  "type": "object",
+  "required": [
+    "component_id",
+    "name",
+    "manufacturer",
+    "subsystem",
+    "quantity",
+    "instance_ids",
+    "parent_id",
+    "mass_g",
+    "dimensions_mm",
+    "power",
+    "ports",
+    "limits",
+    "geometry_level",
+    "source",
+    "notes"
+  ],
+  "allowed_statuses": [
+    "known",
+    "reference",
+    "derived",
+    "provisional",
+    "assumed",
+    "unresolved",
+    "included_in_parent",
+    "not_applicable"
+  ],
+  "allowed_geometry_levels": [1, 2, 3],
+  "rules": [
+    "instance_ids length must equal quantity and every ID across the library must be unique.",
+    "mass_g.value must be null if status is unresolved or included_in_parent; never use 0 for an unknown.",
+    "dimensions_mm.{x,y,z} must be null when unknown; never use 0 for an unknown dimension.",
+    "every numeric or nested record with status != known/not_applicable must carry a non-empty source note."
+  ]
+}

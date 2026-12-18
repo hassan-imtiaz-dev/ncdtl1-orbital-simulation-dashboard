@@ -1,97 +1,139 @@
-# NCDTL-1 Orbital Simulation Dashboard
+# NCDTL-1 Orbital Simulation & Spacecraft Digital Twin Dashboard
 
-**Task 01 — NCGSA CubeSat Digital Twin Laboratory**
+**Tasks 01 & 02 — NCGSA CubeSat Digital Twin Laboratory**
 
-A modular, pure-Dart orbital mechanics simulation engine paired with a dark mission-control Flutter dashboard for **NCDTL-1** (1U CubeSat). Built to run first on **Flutter Web (Chrome)** while staying portable to **Windows Desktop**, with a shared `SimulationClock` and `SimulationState` designed for future subsystem extensions (Power, Thermal, ADCS, Payload, Communication, and OBSW).
+A modular Flutter application (Web/Chrome first, portable to Windows Desktop) backed by pure-Dart orbital mechanics, 1U spacecraft configuration/budgets/3D assembly/ICD engines, and a deterministic Python orbit optimizer for optical imaging over Pakistan with **IST-GS-01** (`33.51981° N, 73.17582° E, 500 m, 10° mask`).
 
 ---
 
-## Run Instructions
+## 1. How to Run
 
-### Prerequisites
-- Flutter SDK `3.47.x` (Dart `3.13.x`) or newer
-- Chrome (for Web) or Visual Studio C++ toolchain (for Windows Desktop)
+### Flutter Dashboard (`Orbit Simulation` + `Spacecraft` + `Optimizer`)
 
-### Run on Flutter Web (Chrome)
-```bash
+**Prerequisites**: Flutter SDK `3.47.x` (`Dart 3.13.x`) or newer, Google Chrome (or Visual Studio C++ toolchain for Windows Desktop).
+
+```powershell
 flutter pub get
 flutter run -d chrome
 ```
 
-### Run on Windows Desktop
-```bash
-flutter pub get
+Or on Windows Desktop:
+
+```powershell
 flutter run -d windows
 ```
 
-### Run Static Analysis & Automated Tests
-```bash
+**Static analysis & automated Flutter test suite**:
+
+```powershell
 flutter analyze
 flutter test
+flutter test test/task02_report_test.dart
 ```
 
----
+### Python Orbit Optimizer (`optimizer/`)
 
-## Architecture
+**Prerequisites**: Python `3.12.10` (`winget install Python.Python.3.12` on Windows).
 
-```text
-lib/
-  core/                    # Pure Dart (zero Flutter imports)
-    constants/             # mission_constants.dart (all mission/WGS84/simulation constants)
-    models/                # FramedVector3 (explicit frame tags), OrbitalElements, GroundStation, SimulationState
-    time/                  # UTC <-> Julian Date, IAU-1982 GMST with configurable UT1-UTC, EoE/GAST
-    frames/                # TEME <-> PEF <-> ITRS (ECEF), WGS84 ECEF <-> LLA, ENU, documented TEME -> GCRS
-    clock/                 # Shared SimulationClock (play/pause, speed multiplier, seek, stream)
-  orbit/                   # Pure Dart (zero Flutter imports)
-    tle/                   # Synthetic 69-column NORAD TLE generator & modulo-10 checksum validator
-    propagator/            # SGP4 wrapper via satellite_observer (^1.0.1, MIT, Vallado SGP4-VER)
-    geometry/              # Topocentric ENU, azimuth, elevation, slant range, analytical range-rate
-    passes/                # AOS/TCA/LOS detection with bisection/golden-section refinement & truncation flags
-    eclipse/               # Astronomical Almanac / Meeus solar ephemeris + cylindrical Earth shadow model
-    groundtrack/           # J2-corrected N rev / D days repeat-cycle solver & multi-day revisit statistics
-    simulation_engine.dart # Orchestrator producing SimulationState
-  export/                  # Deterministic CSV & JSON serializers + conditional Web/Desktop file saver
-  ui/                      # Riverpod state layer + responsive 3D globe, 2D map, telemetry, tables & editors
-test/                      # Unit, widget, exporter, and Python/Astropy CSV acceptance harness
+```powershell
+python -m venv optimizer\.venv
+optimizer\.venv\Scripts\python.exe -m pip install -r optimizer\requirements.txt
 ```
 
-### State Management Justification (Riverpod)
-`flutter_riverpod` (`^3.5.0`) provides compile-time safe dependency injection, pure-Dart `ProviderContainer` testability, and granular `.select()` subscriptions so 30 fps clock playback only repaints time-varying telemetry/markers rather than rebuilding tables or decimated orbit curves. Future Power, Thermal, ADCS, Payload, Comm, and OBSW modules can subscribe directly to `sharedSimulationClockProvider` and `simulationProvider`.
+Run the Python optimizer CLI tools and unit tests from the repository root:
 
----
+```powershell
+# Unit & sensitivity tests
+optimizer\.venv\Scripts\python.exe -m pytest optimizer/tests -v
 
-## Astropy Reference Verification Harness
+# Full 720-candidate coarse search (14 d @ 20 s) + top-10 refinement (30 d @ 10 s + 1 s IST bisection)
+optimizer\.venv\Scripts\python.exe -m optimizer.run_optimizer
 
-Place a Python/Astropy reference CSV at `test/fixtures/astropy_reference.csv` with headers such as:
-```text
-t_utc,x_teme_m,y_teme_m,z_teme_m,vx_teme_mps,vy_teme_mps,vz_teme_mps,x_itrs_m,y_itrs_m,z_itrs_m,lat_deg,lon_deg,alt_m,az_deg,el_deg,range_m,range_rate_mps
+# Imaging gate (off-nadir x sun elevation) + best-candidate (alt x inc) robustness sweep
+optimizer\.venv\Scripts\python.exe -m optimizer.sensitivity
+
+# Evaluate any single orbit against Pakistan + IST-GS-01 (writes evaluated_ist_contacts.csv)
+optimizer\.venv\Scripts\python.exe -m optimizer.evaluate_candidate --alt 500 --inc 97.4 --raan 0 --ma 0
 ```
-`test/orbit/tle_and_propagator_test.dart` and `test/orbit/acceptance_report_test.dart` include `AstropyReferenceHarness` to verify:
-- Position error `<= 10 m`, Velocity error `<= 0.02 m/s`
-- Ground track `<= 0.01 deg`
-- Station slant range `<= 10 m`, Azimuth/Elevation `<= 0.01 deg` (below `89.5 deg` zenith singularity)
+
+> Root [requirements.txt](requirements.txt) delegates via `-r optimizer/requirements.txt` (`numpy>=1.26,<3.0`, `sgp4>=2.23,<3.0`, `shapely>=2.0,<3.0`, `pyshp>=2.3,<3.0`, `pytest>=8.0,<9.0`).
 
 ---
 
-## Baseline Measured Results (NCDTL-1)
+## 2. Where Results & Artifacts Live
 
-- **Generated Synthetic TLE**:
-  - Line 1: `1 99901U 26001A   26327.00000000  .00000000  00000+0  00000+0 0  9995`
-  - Line 2: `2 99901  97.4000   0.0000 0000000   0.0000   0.0000 15.21936487    06`
-- **Baseline States**: `86,401` (`24 h` at `1 s` step from `2026-11-23T00:00:00Z`)
-- **Nodal Orbital Period**: `94.677 min` (`0.0644%` vs `94.616 min`, within `<= 0.1%`)
-- **WGS84 LLA ↔ ECEF Max Round-Trip Error**: `4.897e-9 m`
-- **IST-GS-01 24 h Passes (`10°` mask)**: `3` complete passes (max elevations `10.86°`, `33.82°`, `46.92°`)
-- **Cylindrical Eclipse (`24 h`)**: `16` events, `73.09%` sunlit fraction, `24.549 min` mean eclipse/orbit
-- **Repeat Cycle**: `289 rev / 19 days` (`0.4100°` / `45.64 km` equatorial closure error)
-- **7-Day Revisit (`IST-GS-01`, `10°` mask)**: `20` passes (`min 88.28 min`, `mean 490.68 min`, `max 779.51 min`)
+- **Optimizer Outputs (`optimizer/results/`, also bundled as Flutter assets)**:
+  - `candidates_ranked.csv` — all 720 coarse candidates (rank, elements, gaps, coverage, IST metrics, feasibility)
+  - `refined_ranked.csv` — 40 refined/finalist candidates verified over 30 days with 1 s IST bisection
+  - `baseline.json` & `best.json` — 30-day baseline (`BASELINE-T01`: 500 km, 97.4°, RAAN 0°, MA 0°) vs optimized (`REF-2037`: 670 km, 98.5°, RAAN 75°, MA 285°, **+27.30%** worst-gap reduction)
+  - `baseline_target_gaps.csv`, `best_target_gaps.csv`, `target_grid.csv` — per-target maximum revisit gaps across the 90 Pakistan POV grid points
+  - `baseline_ist_contacts.csv`, `best_ist_contacts.csv` — IST-GS-01 AOS/TCA/LOS contact tables
+  - `sensitivity.csv` — 60 sensitivity rows (`gate_best`, `gate_baseline`, `robustness_alt_inc`)
+  - `settings.json`, `pakistan_boundary.json` — exact run configuration, Natural Earth SHA-256 checksums, and simplified boundary rings
+- **Task 02 Engineering Docs & Submission Package**:
+  - [docs/architecture.md](docs/architecture.md) — Functional block diagram (`L02 s11`) & subsystem allocation
+  - [docs/icd.md](docs/icd.md) — Open Physical ICD (`L02 s21`) & Provisional Digital Contracts `DIF-01..08` (`L02 s22`)
+  - [docs/issue_register.csv](docs/issue_register.csv) — Seeded + open engineering risk register
+  - [docs/assumptions.md](docs/assumptions.md) — Provenance of all derived/provisional/unresolved values
+  - [docs/demo_checklist.md](docs/demo_checklist.md) — 7-minute live demo script
+  - [docs/submission/](docs/submission/) — Frozen submission bundle (`SUBMISSION.md`, component JSONs, BOM CSV, config JSON, budgets CSV, issue register CSV, `architecture.md`, `icd.md`, orbit results CSVs)
 
 ---
 
-## Assumptions & Known Limitations
+## 3. Architecture Overview
 
-1. **SGP4 Gravity & Mean Motion**: SGP4 propagation uses `satellite_observer` (`GravityModel.wgs72` by default, matching canonical Vallado SGP4 test vectors). Synthetic TLE mean motion is computed from Kepler's third law using `a = R_WGS84 + altitudeKm` and `mu_WGS84`, with `B* = 0`, `ndot/2 = 0`, `nddot/6 = 0` by default.
-2. **Coordinate Frames & EOPs**: SGP4 outputs `TEME`. `TEME -> PEF -> ITRS` uses IAU-1982 GMST with configurable `UT1-UTC`, `xp`, and `yp` (all defaulting to `0.0`). An approximate `TEME -> GCRS` path (IAU-76 precession + leading-order IAU-80 nutation & Equation of Equinoxes, neglecting the ~0.02 arcsec J2000-GCRS frame bias) is implemented and documented.
-3. **Solar & Eclipse Models**: Solar position uses the low-precision Astronomical Almanac / Meeus model (~0.01° accuracy over 1950–2050). Earth shadow uses a cylindrical model with spherical radius `6378.137 km` (no penumbra or atmospheric refraction).
-4. **Offline Coastlines**: The 2D world map and 3D globe use embedded simplified continental vector polylines so the app runs completely offline without external map tile servers.
-5. **Revisit Cadence**: Multi-day revisit scans at a `10 s` coarse step with sub-second bisection refinement on mask crossings to keep interactive station updates responsive.
+- `lib/core/` — Pure-Dart time (`UTC`/`JD`/`GMST`), explicit frame transforms (`TEME`/`PEF`/`ITRS`/`WGS84`/`ENU`/`GCRS`), constants, and shared `SimulationClock`
+- `lib/orbit/` — Pure-Dart TLE generator, `satellite_observer` SGP4 (`WGS72`) wrapper, station geometry, bisection pass detector, cylindrical eclipse analyzer, repeat cycle & revisit analyzer
+- `lib/spacecraft/` — 12 component JSON records (`C01..C11`, `AUX_harness.json`), JSON schema validator, `Transform4x4` Level-2 3D assembly builder, and honest AABB/envelope/LOS/harness fit checker
+- `lib/budgets/` — Pure-Dart unit-tested calculators for Mass, Volume, Power/Energy, Data, and RF budgets
+- `lib/interfaces/` — Functional architecture model, Open Physical ICD, validated `DIF-01..08` contracts, and Issue Register loader
+- `lib/optimizer_view/` — Pure-Dart CSV/JSON parser, asset loader, cross-platform custom file picker, and Riverpod providers
+- `lib/ui/` — Three-tab Riverpod shell (`Orbit Simulation`, `Spacecraft`, `Optimizer`) sharing `SimulationClockBar`
+- `lib/export/` — Task 01 & Task 02 CSV/JSON exporters
+
+---
+
+## 4. Assumptions, Derived, Provisional & Unresolved Items
+
+All constants live in [lib/core/constants/mission_constants.dart](lib/core/constants/mission_constants.dart), [lib/spacecraft/spacecraft_constants.dart](lib/spacecraft/spacecraft_constants.dart), and [optimizer/config.py](optimizer/config.py). Unknown values are **never replaced with `0`**; they stay `null` with status tags and propagate into visible `INCOMPLETE` / `DEFICIT` / `WARNING` UI banners.
+
+| Category | Item | Value / Rule | Status | Notes / Source Gap |
+|---|---|---|---|---|
+| **Mass / BOM** | `C05` ISISPACE iOBC mass | `105.0 g` | `derived` | L02 s15 omits iOBC mass; derived from L02 s23 known allocation `1193.5 g` (`C05 + C10 = 195 g` with `C10 = 90 g`). Re-verify with `D05-A`. |
+| **Mass / BOM** | `C10` VHF/UHF antenna mass | `90.0 g` | `provisional` | L02 s17 states `< 90 g`; treated as upper bound. |
+| **Mass / BOM** | `AUX` harness/brackets/conv. | `100.0 g`, dims `null` | `provisional` / `unresolved` | L02 s17 provisional mass; stored as `AUX_harness.json` (`AUX` is reserved on Windows). |
+| **Mass / BOM** | `C08` Gen2 CubeADCS Core | Mass, dims, power `null` | `unresolved` | Awaiting `D05-A`; causes Mass & Volume budgets to flag `INCOMPLETE`. |
+| **Mass / BOM** | `C03` 2S battery | `0 g` extra (`C02` child); `22.5` vs `28.8 Wh` | `included_in_parent` / `unresolved` | Avoids double counting; capacity variant selection remains open. |
+| **Mass / BOM** | Mass balance (target `1300 g`, 10% reserve `130 g`) | `-23.5 g` deficit | `DEFICIT + INCOMPLETE` | `1300 - 130 - 1193.5 = -23.5 g` before adding `C08`. |
+| **Volume / Fit** | `C04` solar panel thickness | `null` | `unresolved` | Excluded from CAD bounding volume (`625,837.65 mm^3`, `55.14%` of 1U). |
+| **Power** | `P_gen` orbit-average generation | `2.70 W` | `derived` | Derived from L02 s25 fixture result `-0.237 Wh/orbit` (`P_load = 1.83 W` from `D05-C`, `T = 94.616 min`, `t_eclipse = 35.75 min` → `-0.2368 Wh/orbit`). Load breakdown incomplete (only `C05 = 0.4 W` known). |
+| **RF** | Ground gain, losses, RX sens. | `Gr = 12.0 dBi`, `losses = 3.0 dB`, `sens = -115 dBm` | `ASSUMED - replace with D05-C` | Reproduces `5.75 dB` margin (`L_FS = 145.25 dB` at `437 MHz, 1000 km`). |
+| **Digital ICD** | `DIF-01..DIF-08` contracts | Units, frames, cadences, ranges | `PROVISIONAL - replace with D07` | Runtime payload validation enforced; schema must be replaced when `D07` arrives. |
+| **Physical ICD** | `PICD-01..04` | Motor rail, OBC-cam, RF, boards | `OPEN` | All four hardware interfaces remain open pending `D05-A/B/C`. |
+| **Optimizer** | Pakistan boundary polygon | Natural Earth `v5.1.1` `10m` POV (`90` targets) vs de facto (`80` targets) @ `1.0°` | `CONFIRMED` (`PAK` POV primary) | POV ZIP SHA-256 `cb673073...3a653b`; de facto SHA-256 `ce1ac703...8a7f6`. Both counts surfaced in UI & `settings.json`. |
+| **Optimizer** | Imaging gate | Off-nadir `<= 30.0°`, Sun elev `>= 10.0°` | `ASSUMED` | Swept in `sensitivity.csv` (`{15,20,30,40,45}° × {0,10,20}°`). |
+| **Optimizer** | IST contact feasibility | `>= 2.0 passes/day`, `>= 216,000 B/day` (`9600 bps * 0.60 * dur / 8`) | `ASSUMED` | Mask `10°`, station `IST-GS-01`. |
+
+---
+
+## 5. Known Limitations
+
+1. **Unavailable Controlled Documents**: `D05-A`, `D05-B`, `D05-C`, `D07`, `D08-A`, `R01`, and `S01` are unavailable; placeholders stay explicitly marked rather than zeroed.
+2. **Real Packaging & Geometry Conflicts**: The 3D fit check detects genuine 1U conflicts (layout-driven `C06-1/C06-2` vs `C07-1` AABB overlap in the ADCS bay, `35.65 mm` Z-bay height vs `47 mm` `C07-3`, `1.0 mm` radial clearance for `C10`, and unverified `+Z` antenna deployment sweep).
+3. **Finite Grid Search Only**: The optimizer searches a finite coarse + local neighborhood grid; sensitivity sweeps show the `REF-2037` optimum (`670 km, 98.5°`) is narrow and degrades if pointing/altitude/inclination shift.
+4. **Static Energy Balance**: Power budget computes single-orbit energy balance (`ΔE_bus`), not time-stepped solar incidence or battery SoC integration.
+5. **1 Skipped Widget Test**: `test/ui/assembly_3d_widget_test.dart` (`vis-comp-C09`) is marked `skip: true` with `TODO(M4)` because the chip sits below the un-scrolled `460 px` sidebar clip height on `1600×2400`. Also tracked in the open Issue Register.
+6. **Desktop File Picking/Saving**: On Windows Desktop, file export writes under `exports/` and the custom optimizer loader prompts for file paths; on Chrome Web, standard browser upload/download dialogs are used.
+
+---
+
+## 6. Roadmap: Week 03 & Week 04 Remaining Scope
+
+- **Week 03 (Dynamic Subsystems)**:
+  - Dynamic orbital EPS & solar-panel cosine incidence (`C04` x4 face normals + `C03` battery SoC/DoD curve).
+  - Lumped-node orbital thermal balance (`T_min` / `T_max` across eclipse/sunlit cycles).
+  - 3-axis ADCS pointing/slew torque and wheel momentum (`C06` `1.77 mN·m·s`, `C07` `0.20 A·m²`, target nadir/Pakistan tracking & nadir-to-sun slews), once `C08` CubeADCS Core specs arrive from `D05-A`.
+- **Week 04 (Mission Payload, RF & OBSW)**:
+  - Simulated Pakistan imaging capture scheduler with `C11` KissCAM FOV (`D08-A`/`D05-B`), cloud/sunlit gating, and onboard queue buffering.
+  - Time-varying RF link margin, packet framing, and downlink queue drain over real IST-GS-01 passes (`D05-C`).
+  - OBSW mode state machine (`Safe`, `Nominal`, `Imaging`, `Downlink`) telemetry & command execution using finalized `D07` digital contracts (`DIF-01..08`).
