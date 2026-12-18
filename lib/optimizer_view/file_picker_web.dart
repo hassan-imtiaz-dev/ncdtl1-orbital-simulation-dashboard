@@ -25,6 +25,29 @@ extension type _WebFile._(JSObject _) implements JSObject {
   external JSPromise<JSString> text();
 }
 
+Future<void> _readSelectedFiles(
+  _InputElement input,
+  Completer<Map<String, String>?> completer,
+) async {
+  final files = input.files;
+  if (files == null || files.length == 0) {
+    if (!completer.isCompleted) completer.complete(null);
+    return;
+  }
+  try {
+    final out = <String, String>{};
+    for (var i = 0; i < files.length; i++) {
+      final f = files.item(i);
+      if (f == null) continue;
+      final text = (await f.text().toDart).toDart;
+      out[f.name] = text;
+    }
+    if (!completer.isCompleted) completer.complete(out);
+  } catch (e, st) {
+    if (!completer.isCompleted) completer.completeError(e, st);
+  }
+}
+
 /// Opens a browser multi-file picker for `.csv` and `.json` optimizer files.
 Future<Map<String, String>?> pickOptimizerFiles(BuildContext context) async {
   final completer = Completer<Map<String, String>?>();
@@ -33,24 +56,8 @@ Future<Map<String, String>?> pickOptimizerFiles(BuildContext context) async {
     ..accept = '.csv,.json'
     ..multiple = true;
 
-  input.onchange = ((JSAny? _) async {
-    final files = input.files;
-    if (files == null || files.length == 0) {
-      if (!completer.isCompleted) completer.complete(null);
-      return;
-    }
-    try {
-      final out = <String, String>{};
-      for (var i = 0; i < files.length; i++) {
-        final f = files.item(i);
-        if (f == null) continue;
-        final text = (await f.text().toDart).toDart;
-        out[f.name] = text;
-      }
-      if (!completer.isCompleted) completer.complete(out);
-    } catch (e, st) {
-      if (!completer.isCompleted) completer.completeError(e, st);
-    }
+  input.onchange = ((JSAny? _) {
+    unawaited(_readSelectedFiles(input, completer));
   }).toJS;
 
   input.click();
