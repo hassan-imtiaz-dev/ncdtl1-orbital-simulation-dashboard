@@ -269,6 +269,51 @@ class OptimizerSettings {
   final String assumptionsNote;
 }
 
+/// One row from `sensitivity.csv` (gate or alt/inc robustness sweep).
+class SensitivityRow {
+  const SensitivityRow({
+    required this.sweepType,
+    required this.candidateId,
+    required this.altitudeKm,
+    required this.inclinationDeg,
+    required this.raanDeg,
+    required this.meanAnomalyDeg,
+    required this.maxOffNadirDeg,
+    required this.minSunElevDeg,
+    required this.horizonDays,
+    required this.worstGapS,
+    required this.worstGapHr,
+    required this.medianGapS,
+    required this.p95GapS,
+    required this.coveragePct,
+    required this.unobservedCount,
+    required this.istPassesPerDay,
+    required this.istDailyCapacityBytes,
+    required this.feasible,
+    required this.rejectionReason,
+  });
+
+  final String sweepType;
+  final String candidateId;
+  final double altitudeKm;
+  final double inclinationDeg;
+  final double raanDeg;
+  final double meanAnomalyDeg;
+  final double maxOffNadirDeg;
+  final double minSunElevDeg;
+  final int horizonDays;
+  final double worstGapS;
+  final double worstGapHr;
+  final double medianGapS;
+  final double p95GapS;
+  final double coveragePct;
+  final int unobservedCount;
+  final double istPassesPerDay;
+  final double istDailyCapacityBytes;
+  final bool feasible;
+  final String rejectionReason;
+}
+
 /// Natural Earth Pakistan POV boundary rings `(lat, lon)`.
 class PakistanBoundary {
   const PakistanBoundary({
@@ -297,6 +342,7 @@ class OptimizerBundle {
     required this.bestIstContacts,
     required this.settings,
     required this.boundary,
+    required this.sensitivityRows,
     required this.sourceLabel,
     this.customLoadedFiles = const <String>[],
   });
@@ -311,6 +357,7 @@ class OptimizerBundle {
   final List<PythonIstContact> bestIstContacts;
   final OptimizerSettings settings;
   final PakistanBoundary boundary;
+  final List<SensitivityRow> sensitivityRows;
   final String sourceLabel;
   final List<String> customLoadedFiles;
 
@@ -325,6 +372,7 @@ class OptimizerBundle {
     List<PythonIstContact>? bestIstContacts,
     OptimizerSettings? settings,
     PakistanBoundary? boundary,
+    List<SensitivityRow>? sensitivityRows,
     String? sourceLabel,
     List<String>? customLoadedFiles,
   }) {
@@ -339,6 +387,7 @@ class OptimizerBundle {
       bestIstContacts: bestIstContacts ?? this.bestIstContacts,
       settings: settings ?? this.settings,
       boundary: boundary ?? this.boundary,
+      sensitivityRows: sensitivityRows ?? this.sensitivityRows,
       sourceLabel: sourceLabel ?? this.sourceLabel,
       customLoadedFiles: customLoadedFiles ?? this.customLoadedFiles,
     );

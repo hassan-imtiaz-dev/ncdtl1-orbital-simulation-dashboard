@@ -41,11 +41,18 @@ class OptimizerTab extends ConsumerStatefulWidget {
   ConsumerState<OptimizerTab> createState() => _OptimizerTabState();
 }
 
+enum _SensitivitySweepView {
+  gateBest,
+  gateBaseline,
+  robustness,
+}
+
 class _OptimizerTabState extends ConsumerState<OptimizerTab> {
   bool _showRefined = true;
   _CandidateSortField _sortField = _CandidateSortField.rank;
   bool _sortAscending = true;
   int _pageIndex = 0;
+  _SensitivitySweepView _sensitivityView = _SensitivitySweepView.robustness;
   static const int _rowsPerPage = 25;
 
   Future<void> _pickCustomFiles(BuildContext context) async {
@@ -172,7 +179,10 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
                   bestGaps: bundle.bestTargetGaps,
                   settings: bundle.settings,
                 );
-                final settingsCard = _buildSettingsCard(bundle.settings);
+                final settingsCard = _buildSettingsCard(
+                  bundle.settings,
+                  bundle.sensitivityRows,
+                );
                 if (wide) {
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -518,7 +528,10 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
     );
   }
 
-  Widget _buildSettingsCard(OptimizerSettings s) {
+  Widget _buildSettingsCard(
+    OptimizerSettings s,
+    List<SensitivityRow> sensitivityRows,
+  ) {
     final entries = <(String, String)>[
       ('Epoch (UTC)', s.epochUtcIso),
       (
@@ -527,14 +540,12 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
             '${s.stationLonDeg.toStringAsFixed(5)}°E, ${s.stationAltKm * 1000} m, mask ${s.istElevationMaskDeg}°)',
       ),
       (
-        'Primary Polygon (POV)',
-        '${s.nePovDataset} v${s.neVersion} (${s.neScale}) → ${s.povTargetCount} targets @ ${s.gridSpacingDeg}°',
-      ),
-      (
-        'De Facto Comparison',
-        '${s.neDefactoDataset} v${s.neVersion} (${s.neScale}) → ${s.defactoTargetCount} targets',
+        'Boundary Versions (Target Counts)',
+        'POV (${s.nePovDataset} v${s.neVersion} ${s.neScale}): ${s.povTargetCount} targets | '
+            'Default de facto (${s.neDefactoDataset}): ${s.defactoTargetCount} targets @ ${s.gridSpacingDeg}°',
       ),
       ('POV SHA-256', s.nePovZipSha256),
+      ('De Facto SHA-256', s.neDefactoZipSha256),
       (
         'Imaging Gate (ASSUMED)',
         'Off-nadir <= ${s.maxOffNadirDeg}° • Sun elevation >= ${s.minSunElevDeg}°',
@@ -555,6 +566,15 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
       ),
       ('Measured Python Runtime', '${s.runtimeSeconds.toStringAsFixed(2)} s'),
     ];
+
+    final sweepKey = switch (_sensitivityView) {
+      _SensitivitySweepView.gateBest => 'gate_best',
+      _SensitivitySweepView.gateBaseline => 'gate_baseline',
+      _SensitivitySweepView.robustness => 'robustness_alt_inc',
+    };
+    final filteredSens = sensitivityRows
+        .where((r) => r.sweepType == sweepKey)
+        .toList(growable: false);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -579,6 +599,33 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 8),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF451A03).withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFF59E0B)),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.warning_amber_rounded, size: 15, color: Color(0xFFFBBF24)),
+                SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'Optimum is narrow; grid search, not proof of global optimum; assumptions marked ASSUMED',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFDE68A),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           ...entries.map(
@@ -616,6 +663,121 @@ class _OptimizerTabState extends ConsumerState<OptimizerTab> {
           Text(
             s.assumptionsNote,
             style: const TextStyle(fontSize: 11, color: Color(0xFFFBBF24)),
+          ),
+          const Divider(height: 18, color: Color(0xFF1E293B)),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              Text(
+                'Sensitivity & Robustness (sensitivity.csv • ${filteredSens.length} rows)',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFFF8FAFC),
+                ),
+              ),
+              SegmentedButton<_SensitivitySweepView>(
+                segments: const [
+                  ButtonSegment<_SensitivitySweepView>(
+                    value: _SensitivitySweepView.robustness,
+                    label: Text('Alt × Inc', key: Key('sens-robust-btn')),
+                  ),
+                  ButtonSegment<_SensitivitySweepView>(
+                    value: _SensitivitySweepView.gateBest,
+                    label: Text('Gate (Best)', key: Key('sens-gate-best-btn')),
+                  ),
+                  ButtonSegment<_SensitivitySweepView>(
+                    value: _SensitivitySweepView.gateBaseline,
+                    label: Text('Gate (Base)', key: Key('sens-gate-base-btn')),
+                  ),
+                ],
+                selected: <_SensitivitySweepView>{_sensitivityView},
+                onSelectionChanged: (sel) =>
+                    setState(() => _sensitivityView = sel.first),
+                style: ButtonStyle(
+                  visualDensity: VisualDensity.compact,
+                  textStyle: WidgetStateProperty.all(
+                    const TextStyle(fontSize: 10),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 210,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: DataTable(
+                  headingRowHeight: 30,
+                  dataRowMinHeight: 26,
+                  dataRowMaxHeight: 30,
+                  columnSpacing: 12,
+                  columns: const [
+                    DataColumn(label: Text('Alt/Inc', style: TextStyle(fontSize: 10))),
+                    DataColumn(label: Text('OffNadir/Sun', style: TextStyle(fontSize: 10))),
+                    DataColumn(label: Text('Worst (hr)', style: TextStyle(fontSize: 10))),
+                    DataColumn(label: Text('Median (hr)', style: TextStyle(fontSize: 10))),
+                    DataColumn(label: Text('Cov % (Unobs)', style: TextStyle(fontSize: 10))),
+                    DataColumn(label: Text('IST/d', style: TextStyle(fontSize: 10))),
+                  ],
+                  rows: filteredSens.map((r) {
+                    final hasUnobs = r.unobservedCount > 0;
+                    return DataRow(
+                      cells: [
+                        DataCell(
+                          Text(
+                            '${r.altitudeKm.toInt()} / ${r.inclinationDeg.toStringAsFixed(1)}°',
+                            style: _monoStyle,
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            '${r.maxOffNadirDeg.toInt()}° / ${r.minSunElevDeg.toInt()}°',
+                            style: _monoStyle,
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            r.worstGapHr.toStringAsFixed(2),
+                            style: _monoStyle,
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            (r.medianGapS / 3600.0).toStringAsFixed(2),
+                            style: _monoStyle,
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            '${r.coveragePct.toStringAsFixed(1)}% (${r.unobservedCount})',
+                            style: TextStyle(
+                              fontFamily: 'monospace',
+                              fontSize: 11,
+                              color: hasUnobs
+                                  ? const Color(0xFFF87171)
+                                  : const Color(0xFFE2E8F0),
+                            ),
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            r.istPassesPerDay.toStringAsFixed(2),
+                            style: _monoStyle,
+                          ),
+                        ),
+                      ],
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
           ),
         ],
       ),

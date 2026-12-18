@@ -19,6 +19,7 @@ abstract final class OptimizerLoader {
       b.loadString('${assetPrefix}best_ist_contacts.csv'),
       b.loadString('${assetPrefix}settings.json'),
       b.loadString('${assetPrefix}pakistan_boundary.json'),
+      b.loadString('${assetPrefix}sensitivity.csv'),
     ]);
 
     return OptimizerBundle(
@@ -32,6 +33,7 @@ abstract final class OptimizerLoader {
       bestIstContacts: OptimizerParser.parseIstContactsCsv(results[7]),
       settings: OptimizerParser.parseSettingsJson(results[8]),
       boundary: OptimizerParser.parseBoundaryJson(results[9]),
+      sensitivityRows: OptimizerParser.parseSensitivityCsv(results[10]),
       sourceLabel: 'Bundled optimizer/results/',
     );
   }

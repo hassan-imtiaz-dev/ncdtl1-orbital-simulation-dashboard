@@ -216,6 +216,34 @@ abstract final class OptimizerParser {
     );
   }
 
+  /// Parses `sensitivity.csv`.
+  static List<SensitivityRow> parseSensitivityCsv(String csvText) {
+    final rows = _parseCsvTable(csvText);
+    return rows.map((r) {
+      return SensitivityRow(
+        sweepType: r['sweep_type']!,
+        candidateId: r['candidate_id']!,
+        altitudeKm: double.parse(r['altitude_km']!),
+        inclinationDeg: double.parse(r['inclination_deg']!),
+        raanDeg: double.parse(r['raan_deg']!),
+        meanAnomalyDeg: double.parse(r['mean_anomaly_deg']!),
+        maxOffNadirDeg: double.parse(r['max_off_nadir_deg']!),
+        minSunElevDeg: double.parse(r['min_sun_elev_deg']!),
+        horizonDays: int.parse(r['horizon_days']!),
+        worstGapS: double.parse(r['worst_gap_s']!),
+        worstGapHr: double.parse(r['worst_gap_hr']!),
+        medianGapS: double.parse(r['median_gap_s']!),
+        p95GapS: double.parse(r['p95_gap_s']!),
+        coveragePct: double.parse(r['coverage_pct']!),
+        unobservedCount: int.parse(r['unobserved_count']!),
+        istPassesPerDay: double.parse(r['ist_passes_per_day']!),
+        istDailyCapacityBytes: double.parse(r['ist_daily_capacity_bytes']!),
+        feasible: _parseBool(r['feasible']!),
+        rejectionReason: r['rejection_reason']!,
+      );
+    }).toList(growable: false);
+  }
+
   /// Parses `pakistan_boundary.json`.
   static PakistanBoundary parseBoundaryJson(String jsonText) {
     final m = jsonDecode(jsonText) as Map<String, dynamic>;
@@ -280,6 +308,9 @@ abstract final class OptimizerParser {
       } else if (lower.contains('settings') && lower.endsWith('.json')) {
         updated = updated.copyWith(settings: parseSettingsJson(text));
         loaded.add(entry.key);
+      } else if (lower.contains('sensitivity') && lower.endsWith('.csv')) {
+        updated = updated.copyWith(sensitivityRows: parseSensitivityCsv(text));
+        loaded.add(entry.key);
       } else if (lower.contains('boundary') && lower.endsWith('.json')) {
         updated = updated.copyWith(boundary: parseBoundaryJson(text));
         loaded.add(entry.key);
@@ -298,6 +329,10 @@ abstract final class OptimizerParser {
         } else if (firstLine.contains('aos_offset_s')) {
           updated =
               updated.copyWith(bestIstContacts: parseIstContactsCsv(text));
+          loaded.add(entry.key);
+        } else if (firstLine.contains('sweep_type') &&
+            firstLine.contains('max_off_nadir_deg')) {
+          updated = updated.copyWith(sensitivityRows: parseSensitivityCsv(text));
           loaded.add(entry.key);
         }
       } else if (lower.endsWith('.json')) {

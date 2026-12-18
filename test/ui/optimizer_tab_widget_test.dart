@@ -37,6 +37,24 @@ void main() {
         find.text('Optimizer Settings & Assumptions (settings.json)'),
         findsOneWidget,
       );
+      expect(
+        find.text(
+          'Optimum is narrow; grid search, not proof of global optimum; assumptions marked ASSUMED',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('90 targets'), findsWidgets);
+      expect(find.textContaining('80 targets'), findsWidgets);
+      expect(
+        find.text('Sensitivity & Robustness (sensitivity.csv • 30 rows)'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('sens-gate-best-btn')));
+      await tester.pump();
+      expect(
+        find.text('Sensitivity & Robustness (sensitivity.csv • 15 rows)'),
+        findsOneWidget,
+      );
       expect(find.text('Ranked Candidates (40)'), findsOneWidget);
       expect(find.text('REF-2037'), findsWidgets);
       expect(find.textContaining('+27.30%'), findsOneWidget);

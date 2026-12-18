@@ -30,6 +30,8 @@ void main() {
           File('optimizer/results/settings.json').readAsStringSync();
       final boundaryJson =
           File('optimizer/results/pakistan_boundary.json').readAsStringSync();
+      final sensitivityCsv =
+          File('optimizer/results/sensitivity.csv').readAsStringSync();
 
       final coarse = OptimizerParser.parseCandidatesCsv(coarseCsv);
       final refined = OptimizerParser.parseCandidatesCsv(refinedCsv);
@@ -42,6 +44,7 @@ void main() {
       final bestContacts = OptimizerParser.parseIstContactsCsv(bestContactsCsv);
       final settings = OptimizerParser.parseSettingsJson(settingsJson);
       final boundary = OptimizerParser.parseBoundaryJson(boundaryJson);
+      final sensitivity = OptimizerParser.parseSensitivityCsv(sensitivityCsv);
 
       expect(coarse.length, 720);
       expect(refined.length, 40);
@@ -54,6 +57,7 @@ void main() {
       expect(settings.povTargetCount, 90);
       expect(settings.defactoTargetCount, 80);
       expect(boundary.rings, isNotEmpty);
+      expect(sensitivity.length, 60);
 
       final bundle = OptimizerBundle(
         coarseCandidates: coarse,
@@ -66,6 +70,7 @@ void main() {
         bestIstContacts: bestContacts,
         settings: settings,
         boundary: boundary,
+        sensitivityRows: sensitivity,
         sourceLabel: 'test',
       );
 
