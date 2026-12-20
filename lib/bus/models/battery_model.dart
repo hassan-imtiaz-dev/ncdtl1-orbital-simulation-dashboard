@@ -66,6 +66,7 @@ abstract final class BatteryModel {
     required double loadPowerW,
     required double dtSeconds,
     double capacityWh = BusParameters.batteryCapacityWh,
+    double epsEfficiency = BusParameters.epsConversionEfficiency,
     double etaCharge = BusParameters.batteryChargeEfficiency,
     double etaDischarge = BusParameters.batteryDischargeEfficiency,
     double lowSocThresholdPct = BusParameters.safeEntrySocPct,
@@ -73,11 +74,13 @@ abstract final class BatteryModel {
     if (capacityWh <= 0.0 || dtSeconds < 0.0) {
       throw ArgumentError('Battery capacity must be > 0 and dtSeconds >= 0.');
     }
-    if (etaCharge <= 0.0 ||
+    if (epsEfficiency <= 0.0 ||
+        epsEfficiency > 1.0 ||
+        etaCharge <= 0.0 ||
         etaCharge > 1.0 ||
         etaDischarge <= 0.0 ||
         etaDischarge > 1.0) {
-      throw ArgumentError('Battery efficiencies must lie in (0, 1].');
+      throw ArgumentError('EPS and battery efficiencies must lie in (0, 1].');
     }
 
     // Clamp pre-step stored energy into physical [0, C] bounds before update.
@@ -88,7 +91,8 @@ abstract final class BatteryModel {
     final eSolarWh = solarArrayPowerW * dtHours;
     final eBusGenWh = busGenPowerW * dtHours;
     final eDemandWh = math.max(0.0, loadPowerW) * dtHours;
-    final epsLossWh = eSolarWh - eBusGenWh;
+    // Explicit EPS conversion loss formula: (1 - eta_s) * E_solar (never a remainder).
+    final epsLossWh = (1.0 - epsEfficiency) * eSolarWh;
 
     final dP = busGenPowerW - loadPowerW;
 
@@ -110,12 +114,14 @@ abstract final class BatteryModel {
       if (rawChargeStoredWh <= headroomWh) {
         eAfter = e0 + rawChargeStoredWh;
         eCurtWh = 0.0;
-        battLossWh = busSurplusWh - rawChargeStoredWh;
+        // Explicit charge loss formula: (1 - eta_c) * E_charge_in
+        battLossWh = (1.0 - etaCharge) * busSurplusWh;
       } else {
         eAfter = capacityWh;
         final storedWh = headroomWh;
         final busUsedForChargeWh = storedWh / etaCharge;
-        battLossWh = busUsedForChargeWh - storedWh;
+        // Explicit charge loss on actual energy sent into charger
+        battLossWh = (1.0 - etaCharge) * busUsedForChargeWh;
         eCurtWh = math.max(0.0, busSurplusWh - busUsedForChargeWh);
       }
     } else {
@@ -127,14 +133,16 @@ abstract final class BatteryModel {
       if (requiredFromBattWh <= e0) {
         eAfter = e0 - requiredFromBattWh;
         battDrawWh = requiredFromBattWh;
-        battLossWh = requiredFromBattWh - eDeficitBusWh;
+        // Explicit discharge loss formula: (1 - eta_d) * E_batt_draw
+        battLossWh = (1.0 - etaDischarge) * requiredFromBattWh;
         eServedWh = eDemandWh;
         eUnservedWh = 0.0;
       } else {
         eAfter = 0.0;
         battDrawWh = e0;
         final maxDeliveredBusWh = e0 * etaDischarge;
-        battLossWh = e0 - maxDeliveredBusWh;
+        // Explicit discharge loss formula on maximum available internal draw
+        battLossWh = (1.0 - etaDischarge) * e0;
         eServedWh = eBusGenWh + maxDeliveredBusWh;
         eUnservedWh = math.max(0.0, eDemandWh - eServedWh);
       }

@@ -78,6 +78,8 @@ abstract final class BusParameters {
   static const double obcC05SupplyV = 3.3; // [V] (V, L03 s27)
   static const double obcC05NominalPowerW = 0.40; // [W] (V, L03 s27)
   static const double nonessentialScenarioLoadW = 1.43; // [W] (D, 1.83 - 0.40, A split)
+  static const bool includeActuatorPowerInLoadDefault = false; // (A, log actuator W separately)
+  static const bool scenario01StartAtNadirDefault = true; // (A, L03 s26)
 
   // ---------------------------------------------------------------------------
   // Virtual OBSW & Rails (L03 s15, s24, s28)
@@ -268,6 +270,17 @@ abstract final class BusParameters {
       qualifier: 'scenario',
       slideRef: 'L03 s12',
       notes: '0.40 W essential C05 OBC (V) + 1.43 W nonessential scenario budget (A).',
+    ),
+    BusParameterSpec(
+      id: 'LOD-02',
+      group: 'Load',
+      name: 'Include actuator power in bus load',
+      value: includeActuatorPowerInLoadDefault,
+      displayValue: 'false (OFF; wheels/rods logged separately)',
+      unit: 'bool',
+      tag: ParameterTag.a,
+      slideRef: 'L03 s12, s24',
+      notes: 'Optional toggle in Bus Simulator; scenario fixtures keep 1.83 W.',
     ),
     BusParameterSpec(
       id: 'FSW-01',
@@ -485,6 +498,17 @@ abstract final class BusParameters {
       unit: 'unit vector',
       tag: ParameterTag.v,
       slideRef: 'L03 s6',
+    ),
+    BusParameterSpec(
+      id: 'ADC-04',
+      group: 'Attitude',
+      name: 'Nominal orbit initial attitude (Scenario 01)',
+      value: scenario01StartAtNadirDefault,
+      displayValue: 'Nadir-aligned at t0 (identity acquisition toggle)',
+      unit: 'mode',
+      tag: ParameterTag.a,
+      slideRef: 'L03 s26',
+      notes: 'Fixed-target PD tests always keep q0=[1,0,0,0].',
     ),
     BusParameterSpec(
       id: 'SEN-01',

@@ -184,6 +184,8 @@ void main() {
       );
       expect(full.socAfterPct, 100.0);
       expect(full.energyAfterWh, 22.5);
+      expect(full.epsLossWh, closeTo(3.444 * 0.10 * 10.0 / 3600.0, 1e-9));
+      expect(full.batteryLossWh, 0.0);
       expect(full.curtailedEnergyWh, greaterThan(0.0));
       expect(full.unservedEnergyWh, 0.0);
       expect(full.conservationResidualRatio, lessThanOrEqualTo(0.01));
@@ -198,9 +200,25 @@ void main() {
       );
       expect(empty.socAfterPct, 0.0);
       expect(empty.energyAfterWh, 0.0);
-      expect(empty.unservedEnergyWh, greaterThan(0.0));
+      expect(empty.epsLossWh, 0.0);
+      expect(empty.batteryLossWh, 0.0);
+      expect(empty.unservedEnergyWh, closeTo(1.83 * 10.0 / 3600.0, 1e-9));
       expect(empty.servedEnergyWh, 0.0);
       expect(empty.conservationResidualRatio, lessThanOrEqualTo(0.01));
+
+      // Partial discharge hitting empty records explicit (1 - eta_d) * E0 loss + unserved
+      final partialEmpty = BatteryModel.step(
+        currentEnergyWh: 0.001,
+        solarArrayPowerW: 0.0,
+        busGenPowerW: 0.0,
+        loadPowerW: 1.83,
+        dtSeconds: 10.0,
+      );
+      expect(partialEmpty.energyAfterWh, 0.0);
+      expect(partialEmpty.batteryLossWh, closeTo(0.001 * 0.10, 1e-9));
+      expect(partialEmpty.servedEnergyWh, closeTo(0.001 * 0.90, 1e-9));
+      expect(partialEmpty.unservedEnergyWh, greaterThan(0.0));
+      expect(partialEmpty.conservationResidualRatio, lessThanOrEqualTo(0.01));
 
       // Near-full partial clamp still conserves array-side energy <= 1%
       final partialFull = BatteryModel.step(
