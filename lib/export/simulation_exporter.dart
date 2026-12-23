@@ -29,7 +29,7 @@ abstract final class SimulationExporter {
           'gmstModel': 'IAU-1982',
           'solarModel': 'Astronomical Almanac / Meeus low-precision (~0.01 deg)',
           'shadowModel':
-              'Cylindrical Earth shadow (R_earth=${MissionConstants.wgs84SemiMajorAxisKm} km)',
+              'Cylindrical Earth shadow (R_earth=${MissionConstants.wgs84SemiMajorAxisKm.toStringAsFixed(3)} km)',
           'sgp4GravityModel': state.config.elements.gravityModel.name,
         },
         'computedPeriodMinutes': state.computedPeriodMinutes,
@@ -48,9 +48,9 @@ abstract final class SimulationExporter {
       ..writeln('# tle_line1=${state.tle.line1}')
       ..writeln('# tle_line2=${state.tle.line2}')
       ..writeln(
-        '# assumptions=ut1_utc:${state.config.eop.ut1UtcSeconds},'
-        'xp_arcsec:${state.config.eop.xpArcsec},'
-        'yp_arcsec:${state.config.eop.ypArcsec},'
+        '# assumptions=ut1_utc:${state.config.eop.ut1UtcSeconds.toStringAsFixed(6)},'
+        'xp_arcsec:${state.config.eop.xpArcsec.toStringAsFixed(6)},'
+        'yp_arcsec:${state.config.eop.ypArcsec.toStringAsFixed(6)},'
         'solar:Meeus,shadow:cylindrical',
       )
       ..writeln(
@@ -147,7 +147,7 @@ abstract final class SimulationExporter {
     final buf = StringBuffer()
       ..writeln('# mission=${MissionConstants.satelliteName}')
       ..writeln('# station=${state.config.station.id}')
-      ..writeln('# elevation_mask_deg=${state.config.station.elevationMaskDeg}')
+      ..writeln('# elevation_mask_deg=${state.config.station.elevationMaskDeg.toStringAsFixed(2)}')
       ..writeln('# tle_line1=${state.tle.line1}')
       ..writeln('# tle_line2=${state.tle.line2}')
       ..writeln(

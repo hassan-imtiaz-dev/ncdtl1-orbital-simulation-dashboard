@@ -126,10 +126,13 @@ void main() {
       );
     });
 
-    test('Issue register loads 12 seeded items and auto-generates fit and skipped-test issues', () async {
+    test('Issue register loads 22 seeded items (12 Task 02 + 10 Task 03) and auto-generates fit and skipped-test issues', () async {
       final seeded =
           await IssueRegisterService.loadFromFile('docs/issue_register.csv');
-      expect(seeded.length, 12);
+      expect(seeded.length, 22);
+      expect(seeded.any((i) => i.id == 'ISS-12'), isTrue);
+      expect(seeded.any((i) => i.id == 'ISS-13'), isTrue);
+      expect(seeded.any((i) => i.id == 'ISS-22'), isTrue);
 
       final cfg =
           await ComponentLibraryLoader.loadFromDirectory('assets/components');

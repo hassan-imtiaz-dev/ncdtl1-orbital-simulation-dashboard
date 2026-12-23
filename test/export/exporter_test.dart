@@ -6,8 +6,12 @@ import 'package:orbital_simulation_dashboard/budgets/mass_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/power_energy_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/rf_budget.dart';
 import 'package:orbital_simulation_dashboard/budgets/volume_budget.dart';
+import 'package:orbital_simulation_dashboard/bus/sim/bus_simulator.dart';
+import 'package:orbital_simulation_dashboard/bus/sim/environment_provider.dart';
+import 'package:orbital_simulation_dashboard/bus/sim/scenarios.dart';
 import 'package:orbital_simulation_dashboard/core/constants/mission_constants.dart';
 import 'package:orbital_simulation_dashboard/core/models/simulation_models.dart';
+import 'package:orbital_simulation_dashboard/export/bus_exporter.dart';
 import 'package:orbital_simulation_dashboard/export/simulation_exporter.dart';
 import 'package:orbital_simulation_dashboard/export/spacecraft_exporter.dart';
 import 'package:orbital_simulation_dashboard/interfaces/issue_register.dart';
@@ -106,6 +110,51 @@ void main() {
       expect(issueCsv, contains('FIT-ISS-1'));
       expect(issueCsv, contains('TEST-ISS-01'));
       expect(issueCsv, contains('# total_issues=${issues.length}'));
+    });
+
+    test('all CSV exporters format every floating-point number with explicit fixed precision (VM/Web identical)', () async {
+      final statesCsv = SimulationExporter.statesToCsv(state);
+      expect(
+        statesCsv,
+        contains('# assumptions=ut1_utc:0.000000,xp_arcsec:0.000000,yp_arcsec:0.000000,'),
+      );
+
+      final passesCsv = SimulationExporter.passesToCsv(state);
+      expect(passesCsv, contains('# elevation_mask_deg=10.00'));
+
+      final cfg =
+          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      final mass = MassBudgetCalculator.compute(cfg);
+      final volume = VolumeBudgetCalculator.compute(cfg);
+      final power = PowerEnergyBudgetCalculator.compute(
+        config: cfg,
+        input: const PowerBudgetInput(mode: PowerBudgetMode.fixture),
+      );
+      final data = DataBudgetCalculator.compute(const DataBudgetInput());
+      final rf = RfBudgetCalculator.compute(const RfBudgetInput());
+      final budgetsCsv = SpacecraftExporter.budgetsToCsv(
+        mass: mass,
+        volume: volume,
+        power: power,
+        data: data,
+        rf: rf,
+      );
+      expect(budgetsCsv, contains('P_gen=2.70 W (derived), P_load=1.83 W'));
+      expect(budgetsCsv, contains('at 437.00 MHz, 1000.00 km'));
+
+      final busCfg = BusSimulationConfig.forScenario(
+        BusScenarioId.s02AttitudePdAndActuators,
+      ).copyWith(durationSeconds: 3, zeroSensorNoise: true);
+      final busRun = BusSimulator.run(
+        busCfg,
+        environment: FixtureEnvironmentProvider(),
+      );
+      final busCsv = BusExporter.telemetryToCsv(busRun);
+      expect(busCsv, contains('# output_step_s=1.00'));
+      expect(busCsv, contains('# attitude_substep_s=0.1000'));
+      // Verify integer-valued floats like 0.0 s, 10.0 deg, 7.2 V always emit fixed decimals
+      expect(busCsv, contains(',0.0,'));
+      expect(busCsv, contains(',7.20,'));
     });
   });
 }

@@ -17,8 +17,8 @@ abstract final class BusExporter {
       ..writeln('# target_mode=${run.targetMode.label}')
       ..writeln('# integrator=${run.integratorName}')
       ..writeln('# seed=${run.seed}')
-      ..writeln('# output_step_s=${run.outputStepSeconds}')
-      ..writeln('# attitude_substep_s=${run.attitudeSubStepSeconds}')
+      ..writeln('# output_step_s=${run.outputStepSeconds.toStringAsFixed(2)}')
+      ..writeln('# attitude_substep_s=${run.attitudeSubStepSeconds.toStringAsFixed(4)}')
       ..writeln(
         '# energy_conservation_residual_ratio=${run.conservationResidualRatio.toStringAsExponential(4)}',
       )

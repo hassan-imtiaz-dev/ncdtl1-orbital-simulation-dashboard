@@ -154,7 +154,7 @@ abstract final class SpacecraftExporter {
       '>= 0.0 Wh/orbit',
       power.netEnergyWhPerOrbit.toStringAsFixed(4),
       power.statusLabel,
-      'P_gen=${power.input.pGenW} W (derived), P_load=${power.input.pLoadW} W (D05-C), Battery=${power.batteryVariant.label}; static balance only',
+      'P_gen=${power.input.pGenW.toStringAsFixed(2)} W (derived), P_load=${power.input.pLoadW.toStringAsFixed(2)} W (D05-C), Battery=${power.batteryVariant.label}; static balance only',
     );
     row(
       'Data',
@@ -174,7 +174,7 @@ abstract final class SpacecraftExporter {
       '>= 0.0 dB',
       rf.linkMarginDb.toStringAsFixed(2),
       rf.statusLabel,
-      'L_FS=${rf.freeSpacePathLossDb.toStringAsFixed(2)} dB at ${rf.input.frequencyMhz} MHz, ${rf.input.slantRangeKm.toStringAsFixed(2)} km; ASSUMED - replace with D05-C',
+      'L_FS=${rf.freeSpacePathLossDb.toStringAsFixed(2)} dB at ${rf.input.frequencyMhz.toStringAsFixed(2)} MHz, ${rf.input.slantRangeKm.toStringAsFixed(2)} km; ASSUMED - replace with D05-C',
     );
     return buf.toString();
   }

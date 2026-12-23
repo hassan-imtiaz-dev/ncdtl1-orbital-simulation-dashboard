@@ -160,23 +160,35 @@ abstract final class ThermalModel {
     // Check only verified structure/board temperature limits (C02, C04, C05).
     // Battery & ADCS limits are TBD (null) and never flagged.
     final tsDegC = ts - BusParameters.kelvinOffset;
+    String fmtTempC(double v) => '${v >= 0.0 ? '+' : ''}${v.toStringAsFixed(2)} degC';
+    String fmtBoundC(double v) => '${v >= 0.0 ? '+' : ''}${v.toStringAsFixed(0)} degC';
+
     final violations = <String>[];
-    if (tsDegC < BusParameters.epsC02MinDegC ||
-        tsDegC > BusParameters.epsC02MaxDegC) {
+    if (tsDegC > BusParameters.epsC02MaxDegC) {
       violations.add(
-        'Ts=${tsDegC.toStringAsFixed(2)} degC outside C02 EPS [-20, +70] degC (V)',
+        'C02 EPS: ${fmtTempC(tsDegC)} > ${fmtBoundC(BusParameters.epsC02MaxDegC)}',
+      );
+    } else if (tsDegC < BusParameters.epsC02MinDegC) {
+      violations.add(
+        'C02 EPS: ${fmtTempC(tsDegC)} < ${fmtBoundC(BusParameters.epsC02MinDegC)}',
       );
     }
-    if (tsDegC < BusParameters.solarC04MinDegC ||
-        tsDegC > BusParameters.solarC04MaxDegC) {
+    if (tsDegC > BusParameters.solarC04MaxDegC) {
       violations.add(
-        'Ts=${tsDegC.toStringAsFixed(2)} degC outside C04 Solar [-40, +80] degC (V)',
+        'C04 Solar: ${fmtTempC(tsDegC)} > ${fmtBoundC(BusParameters.solarC04MaxDegC)}',
+      );
+    } else if (tsDegC < BusParameters.solarC04MinDegC) {
+      violations.add(
+        'C04 Solar: ${fmtTempC(tsDegC)} < ${fmtBoundC(BusParameters.solarC04MinDegC)}',
       );
     }
-    if (tsDegC < BusParameters.obcC05MinDegC ||
-        tsDegC > BusParameters.obcC05MaxDegC) {
+    if (tsDegC > BusParameters.obcC05MaxDegC) {
       violations.add(
-        'Ts=${tsDegC.toStringAsFixed(2)} degC outside C05 OBC [-25, +65] degC (V)',
+        'C05 OBC: ${fmtTempC(tsDegC)} > ${fmtBoundC(BusParameters.obcC05MaxDegC)}',
+      );
+    } else if (tsDegC < BusParameters.obcC05MinDegC) {
+      violations.add(
+        'C05 OBC: ${fmtTempC(tsDegC)} < ${fmtBoundC(BusParameters.obcC05MinDegC)}',
       );
     }
 

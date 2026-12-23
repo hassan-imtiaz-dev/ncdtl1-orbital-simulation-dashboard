@@ -4,6 +4,8 @@ import 'package:orbital_simulation_dashboard/core/models/simulation_models.dart'
 import 'package:orbital_simulation_dashboard/export/file_saver.dart';
 import 'package:orbital_simulation_dashboard/export/simulation_exporter.dart';
 import 'package:orbital_simulation_dashboard/export/spacecraft_exporter.dart';
+import 'package:orbital_simulation_dashboard/ui/bus/bus_providers.dart';
+import 'package:orbital_simulation_dashboard/ui/bus/bus_simulator_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/globe_3d/globe_3d_widget.dart';
@@ -26,12 +28,17 @@ enum _ExportChoice {
   spacecraftConfigJson,
   budgetsCsv,
   issueRegisterCsv,
+  busTelemetryCsv,
+  busEventLogCsv,
+  busConfigJson,
+  busVtResultsCsv,
 }
 
 enum _DashboardTab {
   orbit('Orbit Simulation'),
   spacecraft('Spacecraft'),
-  optimizer('Optimizer');
+  optimizer('Optimizer'),
+  bus('Bus Simulator');
 
   const _DashboardTab(this.label);
   final String label;
@@ -102,6 +109,34 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           fileSpec = (
             'ncdtl1_issue_register.csv',
             SpacecraftExporter.issueRegisterToCsv(issues),
+            'text/csv',
+          );
+        case _ExportChoice.busTelemetryCsv:
+          final bus = ref.read(busSimulatorProvider);
+          fileSpec = (
+            'ncdtl1_bus_telemetry.csv',
+            BusTabExports.buildTelemetryCsv(bus),
+            'text/csv',
+          );
+        case _ExportChoice.busEventLogCsv:
+          final bus = ref.read(busSimulatorProvider);
+          fileSpec = (
+            'ncdtl1_bus_events.csv',
+            BusTabExports.buildEventLogCsv(bus),
+            'text/csv',
+          );
+        case _ExportChoice.busConfigJson:
+          final bus = ref.read(busSimulatorProvider);
+          fileSpec = (
+            'ncdtl1_bus_config.json',
+            BusTabExports.buildConfigJson(bus),
+            'application/json',
+          );
+        case _ExportChoice.busVtResultsCsv:
+          final bus = ref.read(busSimulatorProvider);
+          fileSpec = (
+            'ncdtl1_bus_vt_results.csv',
+            BusTabExports.buildVtResultsCsv(bus),
             'text/csv',
           );
         default:
@@ -196,7 +231,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   ),
                   Text(
-                    'NCGSA CubeSat Digital Twin Laboratory • Task 01 & Task 02',
+                    'NCGSA CubeSat Digital Twin Laboratory • Tasks 01, 02 & 03',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
                   ),
@@ -206,7 +241,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ],
         ),
         actions: [
-          if (width >= 960)
+          if (width >= 1240)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: SegmentedButton<_DashboardTab>(
@@ -222,6 +257,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   ButtonSegment<_DashboardTab>(
                     value: _DashboardTab.optimizer,
                     label: Text('Optimizer', key: Key('tab-optimizer')),
+                  ),
+                  ButtonSegment<_DashboardTab>(
+                    value: _DashboardTab.bus,
+                    label: Text('Bus Simulator', key: Key('tab-bus')),
                   ),
                 ],
                 selected: <_DashboardTab>{_activeTab},
@@ -248,7 +287,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               ),
             ),
           if (sim != null) ...[
-            if (width >= 1280)
+            if (width >= 1660)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Container(
@@ -316,6 +355,23 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   value: _ExportChoice.issueRegisterCsv,
                   child: Text('Export Issue Register (CSV)'),
                 ),
+                PopupMenuDivider(),
+                PopupMenuItem(
+                  value: _ExportChoice.busTelemetryCsv,
+                  child: Text('Export Bus Telemetry (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.busEventLogCsv,
+                  child: Text('Export Bus Event Log (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.busConfigJson,
+                  child: Text('Export Bus Config (JSON)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.busVtResultsCsv,
+                  child: Text('Export Bus VT Results (CSV)'),
+                ),
               ],
               child: Container(
                 margin: const EdgeInsets.only(right: 14, top: 8, bottom: 8),
@@ -345,7 +401,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
       body: Column(
         children: [
-          if (width < 960)
+          if (width < 1240)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
@@ -362,6 +418,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   ButtonSegment<_DashboardTab>(
                     value: _DashboardTab.optimizer,
                     label: Text('Optimizer', key: Key('tab-optimizer')),
+                  ),
+                  ButtonSegment<_DashboardTab>(
+                    value: _DashboardTab.bus,
+                    label: Text('Bus Sim', key: Key('tab-bus')),
                   ),
                 ],
                 selected: <_DashboardTab>{_activeTab},
@@ -388,6 +448,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   }
                 },
               ),
+              _DashboardTab.bus => const BusSimulatorTab(),
             },
           ),
         ],

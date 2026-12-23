@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:orbital_simulation_dashboard/bus/models/quaternion.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/assembly_layout.dart';
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.dart';
+import 'package:vector_math/vector_math_64.dart' hide Colors;
 
 /// 3D assembly view modes (Section 5).
 enum AssemblyViewMode {
@@ -18,8 +20,25 @@ enum AssemblyViewMode {
 
 /// Interactive pure-Flutter 3D CubeSat assembly viewer (CustomPainter +
 /// perspective projection + painter's algorithm depth sorting).
+///
+/// When [attitudeQuaternion] is provided (Task 03 Bus Simulator), body
+/// coordinates are rotated into ECI via `R(q)` and nadir/Sun/camera-boresight
+/// arrows are rendered alongside the rotating body axes.
 class Assembly3DWidget extends ConsumerStatefulWidget {
-  const Assembly3DWidget({super.key});
+  const Assembly3DWidget({
+    super.key,
+    this.attitudeQuaternion,
+    this.nadirVectorEci,
+    this.sunVectorEci,
+    this.sunlit = true,
+    this.compactAttitudeView = false,
+  });
+
+  final BusQuaternion? attitudeQuaternion;
+  final Vector3? nadirVectorEci;
+  final Vector3? sunVectorEci;
+  final bool sunlit;
+  final bool compactAttitudeView;
 
   @override
   ConsumerState<Assembly3DWidget> createState() => _Assembly3DWidgetState();
@@ -149,6 +168,10 @@ class _Assembly3DWidgetState extends ConsumerState<Assembly3DWidget> {
                               zoom: _zoom,
                               selectedInstanceId: _selectedInstanceId,
                               conflictInstanceIds: conflictIds,
+                              attitudeQuaternion: widget.attitudeQuaternion,
+                              nadirVectorEci: widget.nadirVectorEci,
+                              sunVectorEci: widget.sunVectorEci,
+                              sunlit: widget.sunlit,
                               onHitBoxesUpdated: (bounds, frontToBack) {
                                 _hitBounds
                                   ..clear()
@@ -165,21 +188,26 @@ class _Assembly3DWidgetState extends ConsumerState<Assembly3DWidget> {
                           ),
                           Positioned(
                             left: 10,
+                            right: 114,
                             bottom: 10,
-                            child: _legendChip(),
+                            child: Align(
+                              alignment: Alignment.bottomLeft,
+                              child: _legendChip(),
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
-                Container(
-                  width: 270,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF0B1120),
-                    border: Border(left: BorderSide(color: Color(0xFF1E293B))),
-                  ),
-                  child: SingleChildScrollView(
+                if (!widget.compactAttitudeView)
+                  Container(
+                    width: 270,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF0B1120),
+                      border: Border(left: BorderSide(color: Color(0xFF1E293B))),
+                    ),
+                    child: SingleChildScrollView(
                     key: const Key('assembly-sidebar-list'),
                     padding: const EdgeInsets.all(10),
                     child: Column(
@@ -294,29 +322,37 @@ class _Assembly3DWidgetState extends ConsumerState<Assembly3DWidget> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
         border: Border(bottom: BorderSide(color: Color(0xFF1E293B))),
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 8,
-        runSpacing: 6,
-        children: [
-          const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.view_in_ar, size: 16, color: Color(0xFF38BDF8)),
-              SizedBox(width: 8),
-              Text(
-                '3D SPACECRAFT ASSEMBLY (LEVEL 2 ENGINEERING GEOMETRY)',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.7,
-                  color: Color(0xFFE2E8F0),
-                ),
+      child: LayoutBuilder(
+        builder: (context, constraints) => Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.view_in_ar, size: 16, color: Color(0xFF38BDF8)),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      widget.compactAttitudeView
+                          ? '3D ATTITUDE R(q) (L2 ASSEMBLY)'
+                          : '3D SPACECRAFT ASSEMBLY (LEVEL 2 ENGINEERING GEOMETRY)',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.7,
+                        color: Color(0xFFE2E8F0),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          SegmentedButton<AssemblyViewMode>(
+            ),
+            SegmentedButton<AssemblyViewMode>(
             segments: const [
               ButtonSegment<AssemblyViewMode>(
                 value: AssemblyViewMode.assembled,
@@ -342,6 +378,7 @@ class _Assembly3DWidgetState extends ConsumerState<Assembly3DWidget> {
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -424,9 +461,12 @@ class _Assembly3DWidgetState extends ConsumerState<Assembly3DWidget> {
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: const Color(0xFF1E293B)),
       ),
-      child: const Text(
-        'Origin: 1U center • +Z Zenith (C10) • -Z Nadir (C11) • Hatched = null geom',
-        style: TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+      child: Text(
+        widget.compactAttitudeView
+            ? 'R(q) ECI • Nadir / Sun / Cam Boresight'
+            : 'Origin: 1U center • +Z Zenith (C10) • -Z Nadir (C11) • Hatched = null geom',
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
       ),
     );
   }
@@ -504,6 +544,10 @@ class _Assembly3DPainter extends CustomPainter {
     required this.selectedInstanceId,
     required this.conflictInstanceIds,
     required this.onHitBoxesUpdated,
+    this.attitudeQuaternion,
+    this.nadirVectorEci,
+    this.sunVectorEci,
+    this.sunlit = true,
   });
 
   final List<PlacedInstance> allInstances;
@@ -515,6 +559,10 @@ class _Assembly3DPainter extends CustomPainter {
   final double zoom;
   final String? selectedInstanceId;
   final Set<String> conflictInstanceIds;
+  final BusQuaternion? attitudeQuaternion;
+  final Vector3? nadirVectorEci;
+  final Vector3? sunVectorEci;
+  final bool sunlit;
   final void Function(Map<String, Rect> bounds, List<String> frontToBack)
       onHitBoxesUpdated;
 
@@ -530,7 +578,11 @@ class _Assembly3DPainter extends CustomPainter {
       Paint()..color = const Color(0xFF060A12),
     );
 
-    (double camX, double camY, double camZ) toCam(double x, double y, double z) {
+    (double camX, double camY, double camZ) toCamEci(
+      double x,
+      double y,
+      double z,
+    ) {
       final cy = math.cos(-yawRad);
       final sy = math.sin(-yawRad);
       final x1 = cy * x - sy * y;
@@ -542,6 +594,24 @@ class _Assembly3DPainter extends CustomPainter {
       final up = cp * z1 - sp * y1;
       final depth = sp * z1 + cp * y1;
       return (x1, -up, depth);
+    }
+
+    (double camX, double camY, double camZ) toCam(double x, double y, double z) {
+      if (attitudeQuaternion != null) {
+        final v = attitudeQuaternion!.rotateBodyToEci(Vector3(x, y, z));
+        return toCamEci(v.x, v.y, v.z);
+      }
+      return toCamEci(x, y, z);
+    }
+
+    Offset projectEci(double x, double y, double z) {
+      final c = toCamEci(x, y, z);
+      final persp =
+          _focalLengthMm / (_focalLengthMm - c.$3.clamp(-250.0, 250.0));
+      return Offset(
+        center.dx + c.$1 * baseScale * persp,
+        center.dy + c.$2 * baseScale * persp,
+      );
     }
 
     Offset project(double x, double y, double z) {
@@ -622,6 +692,86 @@ class _Assembly3DPainter extends CustomPainter {
 
     // 4. Draw documented body axes from origin (0, 0, 0)
     _drawBodyAxes(canvas, project);
+
+    // 5. In ECI attitude mode (Task 03), overlay inertial Nadir, Sun, & Cam Boresight arrows
+    if (attitudeQuaternion != null) {
+      final boresightEci =
+          attitudeQuaternion!.rotateBodyToEci(Vector3(0.0, 0.0, -1.0));
+      _drawInertialArrow(
+        canvas: canvas,
+        originPx: projectEci(0, 0, 0),
+        tipPx: projectEci(
+          boresightEci.x * 102.0,
+          boresightEci.y * 102.0,
+          boresightEci.z * 102.0,
+        ),
+        color: const Color(0xFF22D3EE),
+        label: 'CAM BORESIGHT',
+      );
+      if (nadirVectorEci != null && nadirVectorEci!.length > 0.0) {
+        final n = nadirVectorEci!.normalized();
+        _drawInertialArrow(
+          canvas: canvas,
+          originPx: projectEci(0, 0, 0),
+          tipPx: projectEci(n.x * 112.0, n.y * 112.0, n.z * 112.0),
+          color: const Color(0xFF10B981),
+          label: 'NADIR',
+        );
+      }
+      if (sunVectorEci != null && sunVectorEci!.length > 0.0) {
+        final s = sunVectorEci!.normalized();
+        _drawInertialArrow(
+          canvas: canvas,
+          originPx: projectEci(0, 0, 0),
+          tipPx: projectEci(s.x * 112.0, s.y * 112.0, s.z * 112.0),
+          color: sunlit ? const Color(0xFFFACC15) : const Color(0xFF64748B),
+          label: sunlit ? 'SUN' : 'SUN (ECLIPSE)',
+        );
+      }
+    }
+  }
+
+  void _drawInertialArrow({
+    required Canvas canvas,
+    required Offset originPx,
+    required Offset tipPx,
+    required Color color,
+    required String label,
+  }) {
+    canvas.drawLine(
+      originPx,
+      tipPx,
+      Paint()
+        ..color = color
+        ..strokeWidth = 2.4,
+    );
+    final dir = tipPx - originPx;
+    final len = dir.distance;
+    if (len > 4.0) {
+      final u = dir / len;
+      final perp = Offset(-u.dy, u.dx);
+      final p1 = tipPx - u * 8.0 + perp * 4.5;
+      final p2 = tipPx - u * 8.0 - perp * 4.5;
+      final path = Path()
+        ..moveTo(tipPx.dx, tipPx.dy)
+        ..lineTo(p1.dx, p1.dy)
+        ..lineTo(p2.dx, p2.dy)
+        ..close();
+      canvas.drawPath(path, Paint()..color = color);
+    }
+    final tp = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: TextStyle(
+          color: color,
+          fontSize: 9.5,
+          fontWeight: FontWeight.w800,
+          shadows: const [Shadow(color: Colors.black, blurRadius: 4)],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, tipPx + const Offset(4, -6));
   }
 
   Rect _drawBoxWireframe({
