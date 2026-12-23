@@ -1,0 +1,8 @@
+# mission=NCDTL-1
+# obsw_events=5
+t_s,utc,mode,command_id,decision,reason,inhibited_loads
+60.0,2026-11-23T00:01:00.000Z,NOMINAL,FAULT-INJ-SOC,FAULT,Injected battery SOC = 20.0%,
+60.0,2026-11-23T00:01:00.000Z,SAFE,AUTO-SAFE,AUTO,SOC 20.00% <= 20%; nonessential loads inhibited,SCENARIO_NONESSENTIAL
+300.0,2026-11-23T00:05:00.000Z,SAFE,FAULT-POINTING,FAULT,Pointing fault flagged (err=0.00 deg),SCENARIO_NONESSENTIAL
+1200.0,2026-11-23T00:20:00.000Z,SAFE,CMD-REC-EARLY,NACK,Recovery rejected: SOC 23.42% < 30% threshold,SCENARIO_NONESSENTIAL
+3600.0,2026-11-23T01:00:00.000Z,NOMINAL,CMD-REC-NOMINAL,ACK,"Recovered to NOMINAL (SOC 30.62% >= 30%, healthy)",

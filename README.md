@@ -1,8 +1,8 @@
 # NCDTL-1 Orbital Simulation & Spacecraft Digital Twin Dashboard
 
-**Tasks 01 & 02 — NCGSA CubeSat Digital Twin Laboratory**
+**Tasks 01, 02 & 03 — NCGSA CubeSat Digital Twin Laboratory**
 
-A modular Flutter application (Web/Chrome first, portable to Windows Desktop) backed by pure-Dart orbital mechanics, 1U spacecraft configuration/budgets/3D assembly/ICD engines, and a deterministic Python orbit optimizer for optical imaging over Pakistan with **IST-GS-01** (`33.51981° N, 73.17582° E, 500 m, 10° mask`).
+A modular Flutter application (Web/Chrome first, portable to Windows Desktop) backed by pure-Dart orbital mechanics, 1U spacecraft configuration/budgets/3D assembly/ICD engines, a deterministic Python orbit optimizer for optical imaging over Pakistan with **IST-GS-01** (`33.51981° N, 73.17582° E, 500 m, 10° mask`), and a coupled 1 Hz time-dependent spacecraft bus simulator (solar array, EPS, battery, 2-node thermal, 3-axis quaternion rigid-body attitude, reaction wheels, magnetorquers, PD control, virtual OBSW).
 
 ---
 
@@ -136,4 +136,56 @@ All constants live in [lib/core/constants/mission_constants.dart](lib/core/const
 - **Week 04 (Mission Payload, RF & OBSW)**:
   - Simulated Pakistan imaging capture scheduler with `C11` KissCAM FOV (`D08-A`/`D05-B`), cloud/sunlit gating, and onboard queue buffering.
   - Time-varying RF link margin, packet framing, and downlink queue drain over real IST-GS-01 passes (`D05-C`).
-  - OBSW mode state machine (`Safe`, `Nominal`, `Imaging`, `Downlink`) telemetry & command execution using finalized `D07` digital contracts (`DIF-01..08`).
+  ---
+
+## 7. Task 03: Coupled 1U Spacecraft Bus Simulator (`Week 03`)
+
+### How to Run & Verify
+
+- **Dashboard UI (`Bus Simulator` 4th top-level tab)**:
+  ```powershell
+  flutter pub get
+  flutter run -d chrome
+  ```
+  Select the **Bus Simulator** tab in the top bar (or narrow-viewport tab bar). Choose between **Run scenario** (precomputes all `1 s` snapshots deterministically, scrubbable via the timeline slider) and **Interactive** (steps live `+1 s / +10 s / +60 s` and accepts immediate fault injections & ACK/NACK telecommands).
+- **Automated Flutter Verification & Benchmark Report**:
+  ```powershell
+  flutter analyze
+  flutter test
+  flutter test test/task03_report_test.dart
+  ```
+- **Regenerate Submission Exports & Execute Numpy Verification Notebook**:
+  ```powershell
+  dart run tool/generate_task03_submission.dart
+  optimizer\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace docs/submission/bus_verification.ipynb
+  ```
+
+### Scenario Environments (`L03 s33`)
+
+- **`SCN-01` (2 Orbits, `11,401` snapshots)**: Driven by the Task 01 SGP4 orbit engine (selectable between **Task 01 Baseline** `500 km, 97.4 deg` and **Task 02 REF-2037** `670 km, 98.5 deg`) with `startAtNadir` toggle (`true` default; identity acquisition option).
+- **`SCN-02` (60 s PD Slew & Actuators), `SCN-03` (Fault Injection & SAFE Recovery), `SCN-04` (+2 W Thermal & Determinism)**: Driven by a constant sunlit fixture environment (`Sun = [0.6, 0.8, 0]`, sunlit) matching the `L03` classroom analytical benchmarks.
+
+### Provenance, Assumptions (`V / A / D / TBD`) & Known Limitations
+
+- All bus parameters are defined in [lib/bus/config/bus_parameters.dart](lib/bus/config/bus_parameters.dart) and exported to [docs/parameters.md](docs/parameters.md), equations in [docs/bus_model_equations.md](docs/bus_model_equations.md), and Verification Matrix evidence in [docs/vt_matrix.md](docs/vt_matrix.md).
+- **Unavailable Controlled Documents**: `D03-A`, `D05`, and `D06-A` are unavailable; Battery & ADCS temperature limits and the OBSW pointing-fault threshold stay `TBD` (`null`), and unknown limits never raise flags.
+- **Confirmed Task 03 Engineering Choices (`A`)**:
+  - Semi-implicit Euler + discrete `dq` kinematics (`dt_sub = 0.1 s` internal attitude sub-step, `1.0 s` output cadence — identical to `ADC-004`).
+  - Essential SAFE load = `C05 iOBC` (`0.40 W` **V**); remaining `1.43 W` of the `1.83 W` scenario load treated as nonessential (**A**). Wheel/rod power is logged separately (`includeActuatorPowerInLoad` default `OFF`, **A**).
+  - Wheel motor rail default `7.2 V` (**A**, 2S bus illustration; rail gate `>= 6.4 V` **V**).
+  - Structure thermal absorbing face `+X` (`0.01 m^2` effective non-PV area, selectable over `+-X/+-Y/+-Z`, **A**); albedo & Earth IR disabled (**A**).
+  - Orbit-run geomagnetic field uses a simple tilted/aligned Earth dipole (`B0 = 31.2 uT`, **A**) since `L03` gives only the `40 uT` test input.
+  - Conservation residual normalizes against `E_solar + E_batt_draw` (**A**, avoids division by zero in eclipse) with explicit EPS and battery loss formulas.
+  - 32-bit `Mulberry32` PRNG (`& 0xFFFFFFFF`, no 64-bit integer arithmetic) guarantees bitwise-identical noise between Dart VM and Chrome Web (`dart2js`). All CSV exporters use fixed decimal/exponential formatting for identical VM/Web output.
+- **Task 03 Submission Bundle**: [docs/submission_task03/](docs/submission_task03/) (`scn01..04_telemetry.csv`, `scn01..04_events.csv`, `bus_config.json`, `vt_results.csv`, `parameters.md`, `bus_model_equations.md`, `vt_matrix.md`, `bus_verification.ipynb`, `issue_register.csv`, `requirements.txt`, `SUBMISSION03.md`).
+
+### Pinned Dependencies
+
+- **Dart / Flutter (`pubspec.yaml` + `pubspec.lock`)**: `satellite_observer: ^1.0.1`, `flutter_riverpod: ^3.5.0`, `vector_math: ^2.4.4`, `cupertino_icons: ^1.0.8` (no WebView dependencies).
+- **Python Verification Notebook (`docs/submission_task03/requirements.txt`)**: exact `pip freeze` pinned versions of `numpy`, `matplotlib`, `nbformat`, `nbconvert`, `ipykernel` recorded alongside `optimizer/requirements.txt`.
+
+### Remaining for Week 04 (Payload, RF & OBSW)
+
+- Simulated Pakistan optical payload scheduling & footprint acquisition with `C11` KissCAM FOV (`D08-A`/`D05-B`), cloud/sunlit gating, and onboard storage queue management.
+- Time-varying RF downlink budget, packetization, and imagery queue drain over real `IST-GS-01` passes (`D05-C`).
+- End-to-end OBSW mission-mode state machine (`SAFE`, `NOMINAL`, `IMAGING`, `DOWNLINK`) with finalized `D07` `DIF-01..08` telemetry/telecommand contracts.

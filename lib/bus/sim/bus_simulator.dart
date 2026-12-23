@@ -328,6 +328,7 @@ final class BusSimulationSession {
       final pct =
           (config.faultProfile.injectedSocPct ?? 20.0).clamp(0.0, 100.0);
       final newEnergyWh = config.batteryCapacityWh * (pct / 100.0);
+      _startBatteryWh += newEnergyWh - _batteryWh;
       _batteryWh = newEnergyWh;
       eventLog.record(
         ObswEventEntry(

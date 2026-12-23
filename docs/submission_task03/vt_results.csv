@@ -1,0 +1,26 @@
+# mission=NCDTL-1 Task 03 Verification Matrix
+vt_id,condition,expected,actual,error,tolerance,status
+EPS-001,Sun +X (0 deg / 60 deg / eclipse),2.46 / 1.23 / 0.00 W,2.460 / 1.230 / 0.00 W,0.0000%,<= 1% nonzero; 0 exact,PASS
+EPS-001b,"Sunlit s_B = [0.6, 0.8, 0]",array 3.4440 W; bus 3.0996 W,array 3.4440 W; bus 3.0996 W,0.0000%,<= 1%,PASS
+EPS-002,"Eclipse 2145.24 s, load 1.83 W, eta_d 0.9","draw 1.2117 Wh, E 16.7883 Wh, SOC 74.615%","draw 1.2117 Wh, E 16.7883 Wh, SOC 74.615%",0.0030%,<= 1%,PASS
+EPS-002b,Single eclipse step (load 1.83 W),"E 17.999435 Wh, SOC 79.99749%","E 17.999435 Wh, SOC 79.99749%",1.85e-7 Wh,<= 1e-6 Wh,PASS
+EPS-003,Single sunlit step (P_gen = 3.0996 W),"E 18.0003174 Wh, SOC 80.00141%","E 18.0003174 Wh, SOC 80.00141%",0.00e+0 Wh,<= 1e-6 Wh,PASS
+EPS-003b,Orbit bus fixture (2.7 W x 58.862m vs 1.83 W x 94.616m),-0.2370 Wh,-0.2370 Wh,0.0008%,<= 1%,PASS
+EPS-003c,Full (100%) & empty (0%) battery clamp,Curtailed > 0 @ 100%; Unserved > 0 @ 0%,"curt=3.53e-3 Wh, unsrv=5.08e-3 Wh",0.0,exact bounds,PASS
+EPS-003d,Explicit loss energy ledger conservation,Residual <= 1.0%,1.40e-11%,1.40e-11%,<= 1%,PASS
+EPS-004 / FSW,"SAFE @ 20%, recover @ 29%/30%, wheel rail @ 6.3/6.4 V",SAFE+shed; 29% NACK; 30% ACK; 6.3V NACK; 6.4V ACK,SAFE (0.40W); 29%:NACK; 30%:ACK; 6.3V:NACK; 6.4V:ACK,0,exact,PASS
+THM-001,"+2 W constant, Cs=100 J/K, 600 s, losses off",305.1500 K (+12.0 K),305.1500 K (+12.0000 K),0.0000%,<= 1%,PASS
+THM-002,Isolated conduction (G=0.10 W/K),303.14 / 293.1625 K; eq 298.7056 K,303.1400 / 293.1625 K; eq 298.7056 K,"dT=0.00e+0 K, dE=0.00e+0 J",1e-6 K; conserve 1e-9 J,PASS
+THM-003,"Coupled thermal Sun [0.6, 0.8, 0], +X","Qs 4.8996 W, Qr 3.3501 W, Ts1 293.1735 K, Tb1 293.1525 K","Qs 4.8996 W, Qr 3.3501 W, Ts1 293.1735 K, Tb1 293.1525 K",5.27e-6 K,<= 1e-4 K,PASS
+ADC-001,"Zero torque, zero rate","[1, 0, 0, 0]","[1.000000, 0.000000, 0.000000, 0.000000]",0.00e+0,exact,PASS
+ADC-002,Constant w_z = 0.01 rad/s,5.72958 deg; qz 0.04997917,5.72958 deg; qz 0.04997917,2.05e-6 deg,<= 0.01 deg; norm <= 1e-6,PASS
+ADC-002b,32-bit Mulberry32 PRNG (seed 12345 VM=Web),"[4207900869, ..., 2187978186]","[4207900869, 1317490944, 2079646450, 3513001552, 2187978186]",0,exact replay,PASS
+ADC-002c,"J=0.002 I, tau_z=2e-5 N.m",w_z = 0.010000 rad/s,w_z = 0.010000 rad/s,0.00e+0 rad/s,<= 1e-9 rad/s,PASS
+ADC-002d,"r along +Z, +10 deg rot about Y",10.0000 deg (cos 0.984808),10.0000 deg,6.04e-14 deg,<= 0.01 deg,PASS
+ADC-003,Rod 0.20 A.m^2 perp to B=40 uT @ 5 V / 51 ohm,"tau=[0,-8,0] uN.m, 98.0 mA, 0.490 W","tau_y=-8.000 uN.m, 98.04 mA, 0.4902 W",0.0000%,<= 1%,PASS
+ADC-003b,"Wheel saturation u_max=0.00023, h_max=0.00177","t_sat=7.696 s, h(7)=0.00161, dh(8)=0.00016","t_sat=7.696 s, h(7)=0.00161, dh(8)=0.00016",0.005%,<= 1%,PASS
+ADC-004,PD 10 deg Z slew (dt=1.0 / 0.1 / 0.01 s),tau0 -17.43 uN.m; 15s ~1.031 deg; 60s <= 1 deg,tau0 -17.43 uN.m; 15s=1.0081/1.0256/1.0301; 60s=3.30e-6,0.52% @ 0.1 s,3% @ 15 s; <= 1 deg @ 60 s exact,PASS
+ADC-005,Total ECI angular momentum conservation (sat+unsat),||dH_ECI|| <= 1e-9 N.m.s,3.664e-12 N.m.s,3.664e-12 N.m.s,<= 1e-9 N.m.s,PASS
+COUPLED-1S,Full BusSimulator 1 s sunlit & eclipse coupled steps,sun 18.0003174 Wh (293.1735 K); ecl 17.999435 Wh,sun 18.0003174 Wh (293.1735 K); ecl 17.999435 Wh,0.00e+0 Wh,1e-6 Wh; 1e-4 K,PASS
+DTL,Seeded SCN-04 replay determinism,Byte-identical telemetry,Bitwise identical,0,exact,PASS
+GUI,"Task 01, 02 & 03 dashboard & acceptance suites",0 analyze issues; 0 failing tests,0 analyze issues; all active suites PASS,0,0 failures,PASS

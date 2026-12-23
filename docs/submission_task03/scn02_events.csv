@@ -1,0 +1,3 @@
+# mission=NCDTL-1
+# obsw_events=0
+t_s,utc,mode,command_id,decision,reason,inhibited_loads
