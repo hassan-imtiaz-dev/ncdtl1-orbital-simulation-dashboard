@@ -22,12 +22,13 @@ void main() {
     }
     expect(report.scenarios.length, 4);
 
-    // 2. Verify docs/parameters.md matches BusParameters.catalog exactly
+    // 2. Verify docs/parameters.md matches BusParameters.catalog exactly (CRLF-safe)
     final paramsFile = File('docs/parameters.md');
     expect(paramsFile.existsSync(), isTrue);
+    final actualParams = (await paramsFile.readAsString()).replaceAll('\r\n', '\n');
     expect(
-      await paramsFile.readAsString(),
-      equals(BusVtRunner.renderParametersMarkdown()),
+      actualParams,
+      equals(BusVtRunner.renderParametersMarkdown().replaceAll('\r\n', '\n')),
     );
 
     // 3. Re-verify Task 01 Astropy acceptance (matched tolerances, never loosened)
