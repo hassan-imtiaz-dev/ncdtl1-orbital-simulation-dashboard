@@ -3,8 +3,8 @@
 - **Project**: `orbital_simulation_dashboard` (NCGSA CubeSat Digital Twin Laboratory — Tasks 01, 02 & 03)
 - **Branch**: `task03` (branched from `main` after `task02-submission`)
 - **Final Tag**: `task03-submission` (points to the submission manifest commit on `task03`; not merged into `main`)
-- **Code, Tests, Docs & Telemetry Bundle Commit**: `f67ea1ed80ae0f3dc07d0449cced05119da1b8ea` (`f67ea1e`)
-  *(Git commit hashes depend on the commit tree, so `SUBMISSION03.md` records the immutable `f67ea1e` code/data commit above, while this manifest commit carries `task03-submission`.)*
+- **Code, Tests, Docs & Telemetry Bundle Commit**: `2a7aab485f1aaa313d2ec9aa89088c0a870e1754` (`2a7aab4`)
+  *(Git commit hashes depend on the commit tree, so `SUBMISSION03.md` records the immutable `2a7aab4` code/data commit above, while this manifest commit carries `task03-submission`.)*
 
 ---
 
