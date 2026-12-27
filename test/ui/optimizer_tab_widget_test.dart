@@ -2,6 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orbital_simulation_dashboard/main.dart';
+import 'package:orbital_simulation_dashboard/optimizer_view/optimizer_providers.dart';
+import 'package:orbital_simulation_dashboard/ui/state/simulation_providers.dart';
+
+Future<void> _waitUntilRealAsyncDone(
+  WidgetTester tester,
+  bool Function() predicate,
+) async {
+  await tester.runAsync(() async {
+    final sw = Stopwatch()..start();
+    while (sw.elapsed < const Duration(seconds: 15)) {
+      if (predicate()) break;
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    }
+  });
+  await tester.pump();
+}
 
 void main() {
   testWidgets(
@@ -15,14 +31,23 @@ void main() {
       await tester.pumpWidget(
         const ProviderScope(child: OrbitalDashboardApp()),
       );
-      await tester.pump(const Duration(milliseconds: 50));
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(OrbitalDashboardApp)),
+      );
+      await _waitUntilRealAsyncDone(
+        tester,
+        () => container.read(simulationProvider).hasValue,
+      );
       await tester.pumpAndSettle(const Duration(seconds: 5));
 
-      // Switch to Optimizer tab
+      // Switch to Optimizer tab and await real asset bundle I/O cleanly
       await tester.tap(find.byKey(const Key('tab-optimizer')));
       await tester.pump();
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-      await tester.pumpAndSettle(const Duration(seconds: 2));
+      await _waitUntilRealAsyncDone(
+        tester,
+        () => container.read(optimizerBundleProvider).hasValue,
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 5));
 
       expect(
         find.text('Pakistan Optical Revisit Orbit Optimizer'),
@@ -71,7 +96,13 @@ void main() {
 
       // Apply Best (REF-2037) to simulator -> switches back to Orbit Simulation tab
       await tester.tap(find.byKey(const Key('apply-best-candidate-btn')));
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump();
+      await _waitUntilRealAsyncDone(
+        tester,
+        () =>
+            container.read(simulationProvider).asData?.value.config.elements.altitudeKm ==
+            670.0,
+      );
       await tester.pumpAndSettle(const Duration(seconds: 5));
 
       // Verify Orbit Editor updated with 670.00 km and 98.5000 deg

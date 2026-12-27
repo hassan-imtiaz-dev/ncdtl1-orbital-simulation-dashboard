@@ -78,7 +78,7 @@ final class ComponentBandEvidence {
 
     final notes = <String>[
       if (c09Vhf && c09Uhf)
-        'C09 TRXVU verified via ISIS-CDP-DSH-0001: VHF uplink 145.8-146 MHz (order option), UHF downlink 435-438 MHz (order option).',
+        'C09 TRXVU (ISIS-CDP-DSH-0001): VHF uplink 145.8-146 MHz & UHF downlink 435-438 MHz (A - band option to be specified at order).',
       if (!c09Vhf || !c10Vhf)
         'VHF 145.9 MHz uplink evidence missing for: ${[if (!c09Vhf) 'C09', if (!c10Vhf) 'C10'].join(', ')} (s46).',
       if (!c09Uhf || !c10Uhf)

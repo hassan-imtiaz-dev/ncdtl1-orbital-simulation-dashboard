@@ -3,7 +3,7 @@
 1. **Launch Dashboard & Inspect Mission Ops Disclosures**:
    - Run `flutter run -d chrome` and click the **Mission Ops** tab.
    - Verify honest disclosures banner:
-     - `C09 TRXVU`: verified via `ISIS-CDP-DSH-0001` (`145.8-146 MHz` UL / `435-438 MHz` DL, order option).
+     - `C09 TRXVU`: `ISIS-CDP-DSH-0001` lists `145.8-146 MHz` UL / `435-438 MHz` DL (**`A - band option to be specified at order`**).
      - `C10 Antenna`: unverified (`EVIDENCE` blocks all 41 passes).
      - `XCAM C3D` reference optics swap mass delta (`1268.5 g` known, `-98.5 g` reserve balance).
      - `C02 EPS` cold-limit thermal violation (`-20.0 °C` crossed down to `-23.40 °C`).

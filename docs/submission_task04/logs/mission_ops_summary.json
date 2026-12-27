@@ -1,6 +1,6 @@
 {
   "c09_c10_evidence": {
-    "c09_notes": "27 dBm TX; 9.6 kbps max reference. ISIS-CDP-DSH-0001 lists VHF uplink 145.8-146 MHz (supports 145.9 MHz) and UHF downlink 435-438 MHz (supports 437.0 MHz); band is an order option and confirmed for our C09. C10 antenna band/connector compatibility remains unverified.",
+    "c09_notes": "27 dBm TX; 9.6 kbps max reference. ISIS-CDP-DSH-0001 lists VHF uplink 145.8-146 MHz (covers 145.9 MHz) and UHF downlink 435-438 MHz (covers 437.0 MHz): A - band option to be specified at order. C10 antenna band/connector compatibility remains unverified.",
     "c09_limits": {
       "tx_power_dbm": 27.0,
       "max_data_rate_bps": 9600,
@@ -12,7 +12,7 @@
         435.0,
         438.0
       ],
-      "band_selection_note": "Order option per ISIS-CDP-DSH-0001; confirmed applicable to C09"
+      "band_selection_note": "A - band option to be specified at order (ISIS-CDP-DSH-0001)"
     },
     "c09_supports_437_mhz": true,
     "c09_supports_145_9_mhz": true,
@@ -28,13 +28,13 @@
     "c10_supports_437_mhz": false,
     "c10_supports_145_9_mhz": false,
     "evidence_notes": [
-      "C09 TRXVU verified via ISIS-CDP-DSH-0001: VHF uplink 145.8-146 MHz (order option), UHF downlink 435-438 MHz (order option).",
+      "C09 TRXVU (ISIS-CDP-DSH-0001): VHF uplink 145.8-146 MHz & UHF downlink 435-438 MHz (A - band option to be specified at order).",
       "VHF 145.9 MHz uplink evidence missing for: C10 (s46).",
       "UHF 437.0 MHz downlink & connector evidence missing for: C10 (s46, ISS-10)."
     ]
   },
   "evidence": {
-    "runtime_ms": 41260.823,
+    "runtime_ms": 45307.453,
     "evidence_mode": "evidence",
     "sc_antenna_pattern": "dipoleZ",
     "ist_passes": 41,
@@ -1545,7 +1545,7 @@
     "byte_balance_ok": true
   },
   "feasible_test": {
-    "runtime_ms": 29398.403,
+    "runtime_ms": 41511.337,
     "evidence_mode": "feasibleTest",
     "sc_antenna_pattern": "isotropicZeroDbi",
     "ist_passes": 41,

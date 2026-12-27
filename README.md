@@ -202,7 +202,7 @@ All constants live in [lib/core/constants/mission_constants.dart](lib/core/const
   flutter test test/task04_report_test.dart
   ```
 - **Verified Component Evidence & Honest Accounting**:
-  - **C09 TRXVU**: Confirmed via `ISIS-CDP-DSH-0001` (`VHF` uplink `145.8-146 MHz` covering `145.9 MHz`, `UHF` downlink `435-438 MHz` covering `437 MHz`; band is an order option and applies to `C09`).
+  - **C09 TRXVU (`ISIS-CDP-DSH-0001`)**: Datasheet lists `VHF` uplink `145.8-146 MHz` (covers `145.9 MHz`) and `UHF` downlink `435-438 MHz` (covers `437 MHz`) as an **`A - band option to be specified at order`** (not yet confirmed on order). `C10` antenna remains unverified.
   - **C10 Antenna**: Still unverified (no datasheet recorded); `EVIDENCE` mode honestly blocks all 41 passes.
   - **C3D Adopted Flight Camera vs Named L02 Fixture (`C11`)**: `XCAM C3D` (`assets/components/C3D.json`, `85 g`, `95x91x27 mm`, `1280x1024`, `f=9.6 mm`, `5.3 um`, `0.845 W` peak, `I2C/SPI`) is the active flight camera across BOM, 3D assembly, budgets, and Mission Ops (`1268.5 g` known mass, **`-98.5 g`** 10%-reserve balance, `846,332.65 mm3` / `74.57%` fill, `25.65 mm` compressed ADCS bay with honest `C06`/`C07` AABB collisions logged in `ISS-30..ISS-33`). `C11 KissCAM` (`1193.5 g`, `-23.5 g`, `625,837.65 mm3`, `1,228,800 B`) is preserved via the named **`L02 Fixture`** preset.
   - **C02 Cold Limit Excursions (`ISS-28`)**: Structure `Ts` violates the `C02 EPS` `-20.0 degC` cold limit down to `-23.40 degC` (`173,089 s` in `EVIDENCE`, `124,210 s` in `FEASIBLE_TEST`); limits are preserved and never hidden.

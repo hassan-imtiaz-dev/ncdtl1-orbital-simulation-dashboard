@@ -257,7 +257,7 @@ class _MissionOpsTabState extends ConsumerState<MissionOpsTab> {
           ),
           const SizedBox(height: 4),
           Text(
-            '• C09 TRXVU: ${ev.c09Supports145_9Mhz && ev.c09Supports437Mhz ? "VERIFIED via ISIS-CDP-DSH-0001 (145.8-146 MHz UL, 435-438 MHz DL, order option)" : "UNVERIFIED"} | '
+            '• C09 TRXVU: ${ev.c09Supports145_9Mhz && ev.c09Supports437Mhz ? "ISIS-CDP-DSH-0001 lists 145.8-146 MHz UL / 435-438 MHz DL (A - band option to be specified at order)" : "UNVERIFIED"} | '
             'C10 Antenna: ${ev.c10Supports145_9Mhz && ev.c10Supports437Mhz ? "VERIFIED" : "UNVERIFIED (datasheet open -> EVIDENCE blocks links)"}',
             style: const TextStyle(fontSize: 10, color: Color(0xFFFDE68A)),
           ),

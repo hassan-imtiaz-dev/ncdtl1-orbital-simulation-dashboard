@@ -63,7 +63,8 @@ def main():
             "• Power & Data / ICD: C3D adds +0.845 W peak capture power (2.675 W before radio TX; avg W pending duty cycle), grows\n"
             "  raw frame 1,228,800 B -> 1,310,720 B (6 -> 7 ideal passes at L02 60% eff), and shifts PICD-02 to I2C/SPI.\n\n"
             "3. COMPONENT RF EVIDENCE & THERMAL HONESTY (L04 s45-s46)\n"
-            f"• C09 TRXVU: Verified via ISIS-CDP-DSH-0001 (VHF UL 145.8-146 MHz, UHF DL 435-438 MHz, order option; applies to our C09).\n"
+            "• C09 TRXVU (ISIS-CDP-DSH-0001): VHF UL 145.8-146 MHz & UHF DL 435-438 MHz listed\n"
+            "  — tagged 'A - band option to be specified at order' (not yet confirmed on order).\n"
             f"• C10 Antenna: UNVERIFIED ({c09_ev['c10_notes']}). EVIDENCE keeps all 41 passes blocked.\n"
             "• Thermal Cold Limit Violation (NOT HIDDEN, ISS-28): Structure Ts drops below C02 EPS limit (-20.0 degC):\n"
             f"  EVIDENCE min Ts={ev['min_ts_degC']:.2f} degC ({ev['thermal_violation_episodes']} episodes, {ev['thermal_violation_total_s']:,} s);\n"
@@ -148,11 +149,20 @@ def main():
             "  produced an unphysical 302 dB loss (-288.74 dB DL / -124.13 dB UL margin).\n"
             "• Fix: Look-ahead pass pre-positioning into [360, 400] deg + documented 20.0 dB (A) side-lobe floor.\n"
             "  All 7 North-crossing passes dropped from 29-47 s negDL to 0 s negDL; all 41 passes have 0 s negUL.\n"
-            "  Steep Passes 15 & 29 (starting at az ~160-164 deg -> crossing North CCW) keep 39 s and 47 s negDL.\n\n"
+            "• Steep Overhead Passes 15 & 29: Pass 15 (aosAz 164.3 -> 350.9 deg, maxEl 80.5 deg) and Pass 29\n"
+            "  (aosAz 160.0 -> 354.0 deg, maxEl 68.8 deg) cross North CCW starting past the 400 deg overlap\n"
+            "  bound (aosAz + 360 > 400 deg), forcing a mid-pass 0->359 deg cable unwrap slew at 6 deg/s\n"
+            "  (retaining 39 s negDL min -2.40 dB on Pass 15, and 47 s negDL min -5.68 dB on Pass 29).\n\n"
             "2. FEASIBLE_TEST AFTER-FIX PASS SUMMARY (FOR ALL 9 ORIGINALLY AFFECTED PASSES)\n"
             + "\n".join("  " + s for s in neg_rows)
-            + f"\n\n3. THERMAL LIMIT VIOLATIONS (FIRST 12 OF {len(fe_thm)} EPISODES, TOTAL {fe['thermal_violation_total_s']} s)\n"
-            + "\n".join("  " + s for s in thm_sample)
+            + f"\n\n3. THERMAL COLD LIMIT EXCURSIONS (FIRST 10 OF {len(fe_thm)} EPISODES, TOTAL {fe['thermal_violation_total_s']} s)\n"
+            + "\n".join("  " + s for s in thm_sample[:10])
+            + "\n\n4. PROPOSED MITIGATION FOR C02 COLD VIOLATION (NOT YET VERIFIED)\n"
+            "• Root Cause: During long eclipse & target-slews, radiative cooling (eps=0.80, A=0.01 m2) exceeds\n"
+            "  0.8 W internal structure heat + Earth-IR/albedo (disabled A), driving Ts to -23.40 degC.\n"
+            "• Proposed Mitigation (ASSUMED / NOT YET VERIFIED): Add a thermostatic survival heater (>=0.35 W A)\n"
+            "  on C02/Structure below -15 degC, or reduce effective outer emissivity/radiating area and include\n"
+            "  verified Earth-IR/albedo terms from D05 thermal analysis before next flight review (ISS-28)."
         )
         fig.text(0.08, 0.89, page3_txt, fontsize=8.3, va="top", family="monospace", linespacing=1.35)
         fig.text(0.08, 0.04, "Page 3/4 — Mount Pre-Positioning & Thermal Excursions", fontsize=8, color="#64748B")
