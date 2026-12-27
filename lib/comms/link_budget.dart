@@ -99,14 +99,22 @@ abstract final class RfLinkBudget {
   /// Linear-to-circular polarization loss = 10 log10(2) = 3.0103 dB (`RF-08`).
   static double polarizationLossLinearToCircularDb() => 10.0 * _log10(2.0);
 
-  /// Parabolic / Yagi approximation `L_pt = 12 * (theta / HPBW)^2` dB (`RF-08`).
+  /// Default Yagi side-lobe/back-lobe pointing loss ceiling (`20.0 dB`, **A**).
+  ///
+  /// The parabolic formula `12 * (theta / HPBW)^2` only applies inside/near the
+  /// main lobe (`theta <= 1.291 * HPBW`); far off-axis angles clamp to `-20 dB`
+  /// side-lobe envelope instead of producing unphysical `-280 dB` losses.
+  static const double defaultSideLobeFloorLossDb = 20.0; // (A)
+
+  /// Parabolic main-lobe approximation `min(maxSideLobeLossDb, 12 * (theta / HPBW)^2)` dB (`RF-08`).
   static double yagiPointingLossDb({
     required double offAxisDeg,
     required double hpbwDeg,
+    double maxSideLobeLossDb = defaultSideLobeFloorLossDb,
   }) {
     if (hpbwDeg <= 0.0) return 0.0;
     final ratio = offAxisDeg.abs() / hpbwDeg;
-    return 12.0 * ratio * ratio;
+    return math.min(maxSideLobeLossDb, 12.0 * ratio * ratio);
   }
 
   /// Effective ground antenna gain after polarization & pointing loss (`RF-08`).

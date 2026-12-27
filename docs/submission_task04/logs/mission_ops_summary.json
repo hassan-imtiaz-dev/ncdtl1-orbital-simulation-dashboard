@@ -1,12 +1,21 @@
 {
   "c09_c10_evidence": {
-    "c09_notes": "27 dBm TX; 9.6 kbps max reference.",
+    "c09_notes": "27 dBm TX; 9.6 kbps max reference. ISIS-CDP-DSH-0001 lists VHF uplink 145.8-146 MHz (supports 145.9 MHz) and UHF downlink 435-438 MHz (supports 437.0 MHz); band is an order option and confirmed for our C09. C10 antenna band/connector compatibility remains unverified.",
     "c09_limits": {
       "tx_power_dbm": 27.0,
-      "max_data_rate_bps": 9600
+      "max_data_rate_bps": 9600,
+      "vhf_uplink_mhz": [
+        145.8,
+        146.0
+      ],
+      "uhf_downlink_mhz": [
+        435.0,
+        438.0
+      ],
+      "band_selection_note": "Order option per ISIS-CDP-DSH-0001; confirmed applicable to C09"
     },
-    "c09_supports_437_mhz": false,
-    "c09_supports_145_9_mhz": false,
+    "c09_supports_437_mhz": true,
+    "c09_supports_145_9_mhz": true,
     "c10_notes": "Nominal 0 dBi. Mounted on zenith (+Z) face. RF connector and band compatibility with C09 open.",
     "c10_limits": {
       "gain_dbi": 0.0,
@@ -19,12 +28,13 @@
     "c10_supports_437_mhz": false,
     "c10_supports_145_9_mhz": false,
     "evidence_notes": [
-      "C09/C10 component JSONs lack verified 145.9 MHz VHF uplink support (s46).",
-      "C09/C10 component JSONs lack verified 437 MHz UHF downlink & connector support (s46, ISS-10)."
+      "C09 TRXVU verified via ISIS-CDP-DSH-0001: VHF uplink 145.8-146 MHz (order option), UHF downlink 435-438 MHz (order option).",
+      "VHF 145.9 MHz uplink evidence missing for: C10 (s46).",
+      "UHF 437.0 MHz downlink & connector evidence missing for: C10 (s46, ISS-10)."
     ]
   },
   "evidence": {
-    "runtime_ms": 25897.574,
+    "runtime_ms": 41260.823,
     "evidence_mode": "evidence",
     "sc_antenna_pattern": "dipoleZ",
     "ist_passes": 41,
@@ -36,10 +46,11 @@
       "EVIDENCE blocked: 437 MHz compatibility unverified in C09/C10 (s46)": 41
     },
     "capture_opportunities": 82,
-    "capture_attempts": 13,
+    "capture_attempts": 82,
     "capture_successes": 12,
     "abort_counts_by_reason": {
-      "Boresight > 1 deg": 1
+      "Boresight > 1 deg": 1,
+      "Insufficient storage": 69
     },
     "images_generated": 12,
     "images_delivered": 0,
@@ -50,6 +61,1480 @@
     "max_ts_degC": 23.595471111304562,
     "min_tb_degC": -18.02360480163145,
     "max_tb_degC": 21.734178288980956,
+    "thermal_violation_episodes": 210,
+    "thermal_violation_total_s": 173089,
+    "thermal_violations": [
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T04:56:29.000Z",
+        "end_utc": "2026-11-23T05:04:22.000Z",
+        "duration_s": 473,
+        "extreme_temp_degC": -21.7898904969166
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T06:28:05.000Z",
+        "end_utc": "2026-11-23T06:39:31.000Z",
+        "duration_s": 686,
+        "extreme_temp_degC": -22.56624181952293
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T08:01:35.000Z",
+        "end_utc": "2026-11-23T08:14:22.000Z",
+        "duration_s": 767,
+        "extreme_temp_degC": -22.85650645957915
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T09:35:36.000Z",
+        "end_utc": "2026-11-23T09:49:09.000Z",
+        "duration_s": 813,
+        "extreme_temp_degC": -23.01845361507634
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T11:08:43.000Z",
+        "end_utc": "2026-11-23T11:24:03.000Z",
+        "duration_s": 920,
+        "extreme_temp_degC": -23.400038125848454
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T12:44:21.000Z",
+        "end_utc": "2026-11-23T12:58:36.000Z",
+        "duration_s": 855,
+        "extreme_temp_degC": -23.169143232486533
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T14:19:24.000Z",
+        "end_utc": "2026-11-23T14:33:14.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.081891353686643
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T15:54:13.000Z",
+        "end_utc": "2026-11-23T16:07:54.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.048773092669848
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T17:28:57.000Z",
+        "end_utc": "2026-11-23T17:42:35.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.04010548058207
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T19:03:38.000Z",
+        "end_utc": "2026-11-23T19:17:16.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.041043669342457
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T20:38:19.000Z",
+        "end_utc": "2026-11-23T20:51:57.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.041154425785834
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T22:13:00.000Z",
+        "end_utc": "2026-11-23T22:26:38.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.04096496555951
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T23:47:41.000Z",
+        "end_utc": "2026-11-24T00:01:19.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.040673660449755
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T01:22:22.000Z",
+        "end_utc": "2026-11-24T01:36:00.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.040355158849422
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T02:57:03.000Z",
+        "end_utc": "2026-11-24T03:10:41.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.040037556732017
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T04:31:28.000Z",
+        "end_utc": "2026-11-24T04:45:25.000Z",
+        "duration_s": 837,
+        "extreme_temp_degC": -23.10519399282657
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T06:06:19.000Z",
+        "end_utc": "2026-11-24T06:20:04.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.064074130469947
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T07:41:04.000Z",
+        "end_utc": "2026-11-24T07:54:45.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.048435067383025
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T09:15:39.000Z",
+        "end_utc": "2026-11-24T09:29:27.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.072229524397414
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T10:49:16.000Z",
+        "end_utc": "2026-11-24T11:04:17.000Z",
+        "duration_s": 901,
+        "extreme_temp_degC": -23.33013856439942
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T12:24:43.000Z",
+        "end_utc": "2026-11-24T12:38:51.000Z",
+        "duration_s": 848,
+        "extreme_temp_degC": -23.148184620379567
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T13:59:40.000Z",
+        "end_utc": "2026-11-24T14:13:30.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.079547444675995
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T15:34:28.000Z",
+        "end_utc": "2026-11-24T15:48:10.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05360310216699
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T17:09:11.000Z",
+        "end_utc": "2026-11-24T17:22:51.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.043742895386686
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T18:43:53.000Z",
+        "end_utc": "2026-11-24T18:57:31.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.03994688481754
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T20:18:35.000Z",
+        "end_utc": "2026-11-24T20:32:12.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.038443917681747
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T21:53:16.000Z",
+        "end_utc": "2026-11-24T22:06:53.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.037814957282762
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T23:27:57.000Z",
+        "end_utc": "2026-11-24T23:41:34.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03752608497402
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T01:02:38.000Z",
+        "end_utc": "2026-11-25T01:16:15.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.037376423079053
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T02:37:19.000Z",
+        "end_utc": "2026-11-25T02:50:56.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03729040120689
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T04:12:26.000Z",
+        "end_utc": "2026-11-25T04:25:34.000Z",
+        "duration_s": 788,
+        "extreme_temp_degC": -22.93216410248789
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T05:46:51.000Z",
+        "end_utc": "2026-11-25T06:00:17.000Z",
+        "duration_s": 806,
+        "extreme_temp_degC": -22.997681947698936
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T07:21:26.000Z",
+        "end_utc": "2026-11-25T07:34:59.000Z",
+        "duration_s": 813,
+        "extreme_temp_degC": -23.022324407346076
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T08:56:04.000Z",
+        "end_utc": "2026-11-25T09:09:40.000Z",
+        "duration_s": 816,
+        "extreme_temp_degC": -23.03160982968228
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T10:30:44.000Z",
+        "end_utc": "2026-11-25T10:44:21.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.035129911220082
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T12:05:25.000Z",
+        "end_utc": "2026-11-25T12:19:02.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.036492336649218
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T13:40:06.000Z",
+        "end_utc": "2026-11-25T13:53:43.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03705431432951
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T15:14:47.000Z",
+        "end_utc": "2026-11-25T15:28:24.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.037326467420343
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T16:49:28.000Z",
+        "end_utc": "2026-11-25T17:03:05.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.037500918689403
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T18:24:09.000Z",
+        "end_utc": "2026-11-25T18:37:46.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03764996087577
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T19:58:50.000Z",
+        "end_utc": "2026-11-25T20:12:27.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03780080216802
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T21:33:31.000Z",
+        "end_utc": "2026-11-25T21:47:08.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.037963688143492
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T23:08:12.000Z",
+        "end_utc": "2026-11-25T23:21:49.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.038142482360087
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T00:42:53.000Z",
+        "end_utc": "2026-11-26T00:56:30.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.038338647182684
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T02:17:34.000Z",
+        "end_utc": "2026-11-26T02:31:11.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.038552741552422
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T03:52:14.000Z",
+        "end_utc": "2026-11-26T04:05:52.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.038784984502342
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T05:26:55.000Z",
+        "end_utc": "2026-11-26T05:40:33.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.039035467181918
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T07:01:36.000Z",
+        "end_utc": "2026-11-26T07:15:14.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.039304232625398
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T08:36:17.000Z",
+        "end_utc": "2026-11-26T08:49:55.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.039591305766265
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T10:10:58.000Z",
+        "end_utc": "2026-11-26T10:24:36.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.0398967047266
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T11:45:39.000Z",
+        "end_utc": "2026-11-26T11:59:17.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.040220445075875
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T13:20:20.000Z",
+        "end_utc": "2026-11-26T13:33:59.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.040562541416932
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T14:55:01.000Z",
+        "end_utc": "2026-11-26T15:08:40.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.040923007996184
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T16:29:42.000Z",
+        "end_utc": "2026-11-26T16:43:21.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.041301858927028
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T18:04:23.000Z",
+        "end_utc": "2026-11-26T18:18:02.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.04169910827511
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T19:39:04.000Z",
+        "end_utc": "2026-11-26T19:52:43.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.042114770089427
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T21:13:45.000Z",
+        "end_utc": "2026-11-26T21:27:24.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.042548858419053
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T22:48:25.000Z",
+        "end_utc": "2026-11-26T23:02:05.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.043001387311847
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T00:23:06.000Z",
+        "end_utc": "2026-11-27T00:36:46.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.043472370818535
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T01:57:47.000Z",
+        "end_utc": "2026-11-27T02:11:27.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.043961822996607
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T03:32:28.000Z",
+        "end_utc": "2026-11-27T03:46:08.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.044469757904096
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T05:07:09.000Z",
+        "end_utc": "2026-11-27T05:20:49.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04499618960523
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T06:41:50.000Z",
+        "end_utc": "2026-11-27T06:55:30.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.045541132169546
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T08:16:31.000Z",
+        "end_utc": "2026-11-27T08:30:11.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04610459966767
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T09:51:12.000Z",
+        "end_utc": "2026-11-27T10:04:52.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.046686606180685
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T11:25:52.000Z",
+        "end_utc": "2026-11-27T11:39:32.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04322975614039
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T13:00:35.000Z",
+        "end_utc": "2026-11-27T13:14:13.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.037873907167352
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T14:35:16.000Z",
+        "end_utc": "2026-11-27T14:48:53.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.036263543324054
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T16:09:57.000Z",
+        "end_utc": "2026-11-27T16:23:34.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.036074026912814
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T17:44:38.000Z",
+        "end_utc": "2026-11-27T17:58:16.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.03643070722933
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T19:19:19.000Z",
+        "end_utc": "2026-11-27T19:32:57.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.03700450984894
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T20:54:00.000Z",
+        "end_utc": "2026-11-27T21:07:38.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.0376716318454
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T22:28:41.000Z",
+        "end_utc": "2026-11-27T22:42:19.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.038385501978155
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T00:03:21.000Z",
+        "end_utc": "2026-11-28T00:17:00.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.03912860679688
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T01:38:02.000Z",
+        "end_utc": "2026-11-28T01:51:41.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.039894365684177
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T03:12:43.000Z",
+        "end_utc": "2026-11-28T03:26:22.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.040680311474233
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T04:47:24.000Z",
+        "end_utc": "2026-11-28T05:01:03.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.041485524697492
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T06:22:05.000Z",
+        "end_utc": "2026-11-28T06:35:44.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.042309668218422
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T07:56:45.000Z",
+        "end_utc": "2026-11-28T08:10:25.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04315262401198
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T09:31:26.000Z",
+        "end_utc": "2026-11-28T09:45:06.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04401435650246
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T11:06:07.000Z",
+        "end_utc": "2026-11-28T11:19:47.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04489486113627
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T12:40:48.000Z",
+        "end_utc": "2026-11-28T12:54:28.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04579414504184
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T14:15:29.000Z",
+        "end_utc": "2026-11-28T14:29:09.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04671221974263
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T15:50:09.000Z",
+        "end_utc": "2026-11-28T16:03:50.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.047649098422625
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T17:24:50.000Z",
+        "end_utc": "2026-11-28T17:38:31.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.04860479489446
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T18:59:31.000Z",
+        "end_utc": "2026-11-28T19:13:12.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.049579323209457
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T20:34:12.000Z",
+        "end_utc": "2026-11-28T20:47:53.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.05057269751447
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T22:08:52.000Z",
+        "end_utc": "2026-11-28T22:22:34.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05158493199363
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T23:43:33.000Z",
+        "end_utc": "2026-11-28T23:57:15.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.052616040853593
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T01:18:14.000Z",
+        "end_utc": "2026-11-29T01:31:56.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05366603830879
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T02:52:55.000Z",
+        "end_utc": "2026-11-29T03:06:36.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.050678600637326
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T04:27:37.000Z",
+        "end_utc": "2026-11-29T04:41:17.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04579710884954
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T06:02:18.000Z",
+        "end_utc": "2026-11-29T06:15:58.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04465716254171
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T07:36:59.000Z",
+        "end_utc": "2026-11-29T07:50:39.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.044936985728867
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T09:11:40.000Z",
+        "end_utc": "2026-11-29T09:25:20.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.045762886783507
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T10:46:21.000Z",
+        "end_utc": "2026-11-29T11:00:01.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.04680610564961
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T12:21:01.000Z",
+        "end_utc": "2026-11-29T12:34:42.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.047942939406482
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T13:55:42.000Z",
+        "end_utc": "2026-11-29T14:09:23.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.049126847304308
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T15:30:23.000Z",
+        "end_utc": "2026-11-29T15:44:04.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.050340324619384
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T17:05:03.000Z",
+        "end_utc": "2026-11-29T17:18:45.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.051576792996002
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T18:39:44.000Z",
+        "end_utc": "2026-11-29T18:53:26.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.052833785784827
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T20:14:25.000Z",
+        "end_utc": "2026-11-29T20:28:07.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05411038363829
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T21:49:05.000Z",
+        "end_utc": "2026-11-29T22:02:48.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.05540624949677
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T23:23:46.000Z",
+        "end_utc": "2026-11-29T23:37:29.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.056721265443684
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T00:58:27.000Z",
+        "end_utc": "2026-11-30T01:12:10.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.05805539603159
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T02:33:07.000Z",
+        "end_utc": "2026-11-30T02:46:51.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.059408636856404
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T04:07:48.000Z",
+        "end_utc": "2026-11-30T04:21:31.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.056725545173293
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T05:42:30.000Z",
+        "end_utc": "2026-11-30T05:56:12.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05215351030526
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T07:17:11.000Z",
+        "end_utc": "2026-11-30T07:30:53.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.051319686693603
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T08:51:52.000Z",
+        "end_utc": "2026-11-30T09:05:34.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.05190467937743
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T10:26:33.000Z",
+        "end_utc": "2026-11-30T10:40:15.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.053035594540432
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T12:01:14.000Z",
+        "end_utc": "2026-11-30T12:14:56.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.054383933974293
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T13:35:54.000Z",
+        "end_utc": "2026-11-30T13:49:37.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.055826078354443
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T15:10:35.000Z",
+        "end_utc": "2026-11-30T15:24:19.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.057315512605214
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T16:45:16.000Z",
+        "end_utc": "2026-11-30T16:59:00.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.058834739462526
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T18:19:56.000Z",
+        "end_utc": "2026-11-30T18:33:41.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.060377182571756
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T19:54:37.000Z",
+        "end_utc": "2026-11-30T20:08:22.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.061940375767023
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T21:29:17.000Z",
+        "end_utc": "2026-11-30T21:43:03.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.063523399833116
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T23:03:58.000Z",
+        "end_utc": "2026-11-30T23:17:44.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.06512569194018
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T00:38:39.000Z",
+        "end_utc": "2026-12-01T00:52:24.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.06269231166408
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T02:13:21.000Z",
+        "end_utc": "2026-12-01T02:27:05.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.05837430330203
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T03:48:02.000Z",
+        "end_utc": "2026-12-01T04:01:46.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.05779111596891
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T05:22:43.000Z",
+        "end_utc": "2026-12-01T05:36:27.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.058625732580225
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T06:57:23.000Z",
+        "end_utc": "2026-12-01T07:11:08.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.06000605766829
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T08:32:04.000Z",
+        "end_utc": "2026-12-01T08:45:49.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.061603855970986
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T10:06:44.000Z",
+        "end_utc": "2026-12-01T10:20:30.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.06329559259865
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T11:41:25.000Z",
+        "end_utc": "2026-12-01T11:55:11.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.0650347786613
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T13:16:06.000Z",
+        "end_utc": "2026-12-01T13:29:52.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.066803924621155
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T14:50:46.000Z",
+        "end_utc": "2026-12-01T15:04:33.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.06859645625198
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T16:25:27.000Z",
+        "end_utc": "2026-12-01T16:39:14.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.070409907928394
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T18:00:07.000Z",
+        "end_utc": "2026-12-01T18:13:54.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.068189574790665
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T19:34:49.000Z",
+        "end_utc": "2026-12-01T19:48:35.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.0640893696702
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T21:09:30.000Z",
+        "end_utc": "2026-12-01T21:23:16.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.063720856682238
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T22:44:11.000Z",
+        "end_utc": "2026-12-01T22:57:57.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.064769214326958
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T00:18:52.000Z",
+        "end_utc": "2026-12-02T00:32:38.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.066363083354446
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T01:53:32.000Z",
+        "end_utc": "2026-12-02T02:07:19.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.068174470677093
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T03:28:13.000Z",
+        "end_utc": "2026-12-02T03:42:00.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.070079919062692
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T05:02:53.000Z",
+        "end_utc": "2026-12-02T05:16:41.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.07203289965136
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T06:37:34.000Z",
+        "end_utc": "2026-12-02T06:51:22.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.07401526040499
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T08:12:14.000Z",
+        "end_utc": "2026-12-02T08:26:03.000Z",
+        "duration_s": 829,
+        "extreme_temp_degC": -23.076020877670373
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T09:46:55.000Z",
+        "end_utc": "2026-12-02T10:00:43.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.07399451203227
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T11:21:37.000Z",
+        "end_utc": "2026-12-02T11:35:24.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.070092772236848
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T12:56:18.000Z",
+        "end_utc": "2026-12-02T13:10:05.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.069919639279533
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T14:30:59.000Z",
+        "end_utc": "2026-12-02T14:44:46.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.07116244822018
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T16:05:39.000Z",
+        "end_utc": "2026-12-02T16:19:27.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.072950557766973
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T17:40:20.000Z",
+        "end_utc": "2026-12-02T17:54:08.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.07495620886172
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T19:15:00.000Z",
+        "end_utc": "2026-12-02T19:28:50.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.07705601842335
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T20:49:41.000Z",
+        "end_utc": "2026-12-02T21:03:31.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.079203544177062
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T22:24:21.000Z",
+        "end_utc": "2026-12-02T22:38:12.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.081381310149425
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T23:59:01.000Z",
+        "end_utc": "2026-12-03T00:12:52.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.07953060624851
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T01:33:43.000Z",
+        "end_utc": "2026-12-03T01:47:33.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.07580967722066
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T03:08:24.000Z",
+        "end_utc": "2026-12-03T03:22:14.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.0758145606263
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T04:43:05.000Z",
+        "end_utc": "2026-12-03T04:56:55.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.077234560798132
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T06:17:46.000Z",
+        "end_utc": "2026-12-03T06:31:36.000Z",
+        "duration_s": 830,
+        "extreme_temp_degC": -23.079199345659248
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T07:52:26.000Z",
+        "end_utc": "2026-12-03T08:06:17.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.081381005448776
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T09:27:06.000Z",
+        "end_utc": "2026-12-03T09:40:58.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.083656652372753
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T11:01:47.000Z",
+        "end_utc": "2026-12-03T11:15:39.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.085980025446645
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T12:36:27.000Z",
+        "end_utc": "2026-12-03T12:50:19.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.08428226497901
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T14:11:09.000Z",
+        "end_utc": "2026-12-03T14:25:00.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.080721050053455
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T15:45:50.000Z",
+        "end_utc": "2026-12-03T15:59:41.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.08088339060771
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T17:20:31.000Z",
+        "end_utc": "2026-12-03T17:34:22.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.082460190803232
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T18:55:11.000Z",
+        "end_utc": "2026-12-03T19:09:03.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.084581982854957
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T20:29:52.000Z",
+        "end_utc": "2026-12-03T20:43:44.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.086921383898897
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T22:04:32.000Z",
+        "end_utc": "2026-12-03T22:18:25.000Z",
+        "duration_s": 833,
+        "extreme_temp_degC": -23.089355127252816
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T23:39:12.000Z",
+        "end_utc": "2026-12-03T23:53:06.000Z",
+        "duration_s": 834,
+        "extreme_temp_degC": -23.09183680481442
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T01:13:53.000Z",
+        "end_utc": "2026-12-04T01:27:46.000Z",
+        "duration_s": 833,
+        "extreme_temp_degC": -23.09029837310908
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T02:48:35.000Z",
+        "end_utc": "2026-12-04T03:02:27.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.086900416697148
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T04:23:16.000Z",
+        "end_utc": "2026-12-04T04:37:08.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.087222118807063
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T05:57:56.000Z",
+        "end_utc": "2026-12-04T06:11:49.000Z",
+        "duration_s": 833,
+        "extreme_temp_degC": -23.088956826999123
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T07:32:37.000Z",
+        "end_utc": "2026-12-04T07:46:30.000Z",
+        "duration_s": 833,
+        "extreme_temp_degC": -23.091236102348148
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T09:07:17.000Z",
+        "end_utc": "2026-12-04T09:21:11.000Z",
+        "duration_s": 834,
+        "extreme_temp_degC": -23.093732912518476
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T10:41:57.000Z",
+        "end_utc": "2026-12-04T10:55:53.000Z",
+        "duration_s": 836,
+        "extreme_temp_degC": -23.09632410869375
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T12:16:38.000Z",
+        "end_utc": "2026-12-04T12:30:33.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.094913414589
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T13:51:19.000Z",
+        "end_utc": "2026-12-04T14:05:14.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.091654013571656
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T15:26:00.000Z",
+        "end_utc": "2026-12-04T15:39:55.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.09211443143252
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T17:00:41.000Z",
+        "end_utc": "2026-12-04T17:14:36.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.09398831014164
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T18:35:21.000Z",
+        "end_utc": "2026-12-04T18:49:17.000Z",
+        "duration_s": 836,
+        "extreme_temp_degC": -23.09640703887831
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T20:10:02.000Z",
+        "end_utc": "2026-12-04T20:23:58.000Z",
+        "duration_s": 836,
+        "extreme_temp_degC": -23.09904349060193
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T21:44:42.000Z",
+        "end_utc": "2026-12-04T21:58:39.000Z",
+        "duration_s": 837,
+        "extreme_temp_degC": -23.10177446931408
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T23:19:22.000Z",
+        "end_utc": "2026-12-04T23:33:19.000Z",
+        "duration_s": 837,
+        "extreme_temp_degC": -23.10050370660298
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T00:54:04.000Z",
+        "end_utc": "2026-12-05T01:08:00.000Z",
+        "duration_s": 836,
+        "extreme_temp_degC": -23.097387523394588
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T02:28:45.000Z",
+        "end_utc": "2026-12-05T02:42:41.000Z",
+        "duration_s": 836,
+        "extreme_temp_degC": -23.097987847173243
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T04:03:25.000Z",
+        "end_utc": "2026-12-05T04:17:22.000Z",
+        "duration_s": 837,
+        "extreme_temp_degC": -23.100000585113236
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T05:38:06.000Z",
+        "end_utc": "2026-12-05T05:52:03.000Z",
+        "duration_s": 837,
+        "extreme_temp_degC": -23.10255788921097
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T07:12:46.000Z",
+        "end_utc": "2026-12-05T07:26:44.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.105332885071675
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T08:47:26.000Z",
+        "end_utc": "2026-12-05T09:01:25.000Z",
+        "duration_s": 839,
+        "extreme_temp_degC": -23.108202458584998
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T10:22:07.000Z",
+        "end_utc": "2026-12-05T10:36:05.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.10707210193098
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T11:56:48.000Z",
+        "end_utc": "2026-12-05T12:10:46.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.104100600423493
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T13:31:29.000Z",
+        "end_utc": "2026-12-05T13:45:27.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.104842870007076
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T15:06:10.000Z",
+        "end_utc": "2026-12-05T15:20:08.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.106996753025527
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T16:40:50.000Z",
+        "end_utc": "2026-12-05T16:54:49.000Z",
+        "duration_s": 839,
+        "extreme_temp_degC": -23.10969422850397
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T18:15:30.000Z",
+        "end_utc": "2026-12-05T18:29:30.000Z",
+        "duration_s": 840,
+        "extreme_temp_degC": -23.11260866503568
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T19:50:11.000Z",
+        "end_utc": "2026-12-05T20:04:11.000Z",
+        "duration_s": 840,
+        "extreme_temp_degC": -23.111569977878503
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T21:24:52.000Z",
+        "end_utc": "2026-12-05T21:38:51.000Z",
+        "duration_s": 839,
+        "extreme_temp_degC": -23.108711675731797
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T22:59:33.000Z",
+        "end_utc": "2026-12-05T23:13:32.000Z",
+        "duration_s": 839,
+        "extreme_temp_degC": -23.10957058363266
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T00:34:14.000Z",
+        "end_utc": "2026-12-06T00:48:14.000Z",
+        "duration_s": 840,
+        "extreme_temp_degC": -23.111842569436618
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T02:08:54.000Z",
+        "end_utc": "2026-12-06T02:22:55.000Z",
+        "duration_s": 841,
+        "extreme_temp_degC": -23.11465959144809
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T03:43:34.000Z",
+        "end_utc": "2026-12-06T03:57:36.000Z",
+        "duration_s": 842,
+        "extreme_temp_degC": -23.117694633768593
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T05:18:14.000Z",
+        "end_utc": "2026-12-06T05:32:16.000Z",
+        "duration_s": 842,
+        "extreme_temp_degC": -23.116777768460082
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T06:52:56.000Z",
+        "end_utc": "2026-12-06T07:06:57.000Z",
+        "duration_s": 841,
+        "extreme_temp_degC": -23.114045385085205
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T08:27:37.000Z",
+        "end_utc": "2026-12-06T08:41:38.000Z",
+        "duration_s": 841,
+        "extreme_temp_degC": -23.115026645106497
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T10:02:17.000Z",
+        "end_utc": "2026-12-06T10:16:19.000Z",
+        "duration_s": 842,
+        "extreme_temp_degC": -23.117419077542166
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T11:36:57.000Z",
+        "end_utc": "2026-12-06T11:51:00.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.120355926835174
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T13:11:38.000Z",
+        "end_utc": "2026-12-06T13:25:41.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.123510628880894
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T14:46:18.000Z",
+        "end_utc": "2026-12-06T15:00:21.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.12271427496316
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T16:20:59.000Z",
+        "end_utc": "2026-12-06T16:35:02.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.12010607925052
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T17:55:40.000Z",
+        "end_utc": "2026-12-06T18:09:43.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.121209115185906
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T19:30:21.000Z",
+        "end_utc": "2026-12-06T19:44:24.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.12372336808471
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T21:05:01.000Z",
+        "end_utc": "2026-12-06T21:19:05.000Z",
+        "duration_s": 844,
+        "extreme_temp_degC": -23.126782167987727
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T22:39:41.000Z",
+        "end_utc": "2026-12-06T22:53:45.000Z",
+        "duration_s": 844,
+        "extreme_temp_degC": -23.126013552332637
+      }
+    ],
     "max_capture_pointing_error_deg": 0.28245233501195005,
     "max_wheel_momentum_nms": 0.0001263962610445646,
     "energy_conservation_residual_ratio": 3.5277646753853266e-12,
@@ -60,7 +1545,7 @@
     "byte_balance_ok": true
   },
   "feasible_test": {
-    "runtime_ms": 31782.453,
+    "runtime_ms": 29398.403,
     "evidence_mode": "feasibleTest",
     "sc_antenna_pattern": "isotropicZeroDbi",
     "ist_passes": 41,
@@ -68,27 +1553,26 @@
     "hk_downlink_closed_passes": 41,
     "img_downlink_closed_passes": 41,
     "pass_block_reasons": {
-      "Transient negative downlink margin (< 0 dB during mount slew lag)": 9,
-      "Transient negative uplink margin (< 0 dB during mount slew lag)": 8
+      "Transient negative downlink margin (< 0 dB during mount slew lag)": 2
     },
     "capture_opportunities": 82,
-    "capture_attempts": 13,
-    "capture_successes": 12,
+    "capture_attempts": 82,
+    "capture_successes": 21,
     "abort_counts_by_reason": {
-      "Boresight > 1 deg": 1
+      "Boresight > 1 deg": 3,
+      "Insufficient storage": 58
     },
-    "images_generated": 12,
+    "images_generated": 21,
     "images_delivered": 9,
     "first_delivered_image": {
       "image_id": "IMG-0001",
       "capture_utc": "2026-11-23T04:18:07.000Z",
-      "delivery_utc": "2026-11-25T03:04:52.000Z",
+      "delivery_utc": "2026-11-24T15:37:03.000Z",
       "passes_used": [
         3,
         4,
         5,
-        6,
-        7
+        6
       ],
       "unique_bytes": 1310720,
       "total_chunks": 20480,
@@ -102,12 +1586,1353 @@
     "max_ts_degC": 23.595471111304562,
     "min_tb_degC": -17.961989256665987,
     "max_tb_degC": 21.734178288980956,
-    "max_capture_pointing_error_deg": 0.28245233501195005,
-    "max_wheel_momentum_nms": 0.0001263962610445646,
-    "energy_conservation_residual_ratio": 2.3794554965532154e-12,
-    "total_bytes_generated": 15728640,
-    "total_bytes_downlinked": 12039296,
-    "total_bytes_received_on_ground": 12039296,
+    "thermal_violation_episodes": 191,
+    "thermal_violation_total_s": 124210,
+    "thermal_violations": [
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T06:32:12.000Z",
+        "end_utc": "2026-11-23T06:38:54.000Z",
+        "duration_s": 402,
+        "extreme_temp_degC": -21.526911869632414
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T08:03:10.000Z",
+        "end_utc": "2026-11-23T08:14:08.000Z",
+        "duration_s": 658,
+        "extreme_temp_degC": -22.467782329408493
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T09:36:12.000Z",
+        "end_utc": "2026-11-23T09:49:04.000Z",
+        "duration_s": 772,
+        "extreme_temp_degC": -22.872444581153786
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T11:08:57.000Z",
+        "end_utc": "2026-11-23T11:24:01.000Z",
+        "duration_s": 904,
+        "extreme_temp_degC": -23.344891997246606
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T12:44:26.000Z",
+        "end_utc": "2026-11-23T12:58:35.000Z",
+        "duration_s": 849,
+        "extreme_temp_degC": -23.148354749392098
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T16:02:28.000Z",
+        "end_utc": "2026-11-23T16:06:40.000Z",
+        "duration_s": 252,
+        "extreme_temp_degC": -20.962763385945834
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T17:32:06.000Z",
+        "end_utc": "2026-11-23T17:42:08.000Z",
+        "duration_s": 602,
+        "extreme_temp_degC": -22.260224656628623
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T19:04:50.000Z",
+        "end_utc": "2026-11-23T19:17:06.000Z",
+        "duration_s": 736,
+        "extreme_temp_degC": -22.748287338062198
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T20:38:46.000Z",
+        "end_utc": "2026-11-23T20:51:54.000Z",
+        "duration_s": 788,
+        "extreme_temp_degC": -22.931098230949658
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T22:13:10.000Z",
+        "end_utc": "2026-11-23T22:26:37.000Z",
+        "duration_s": 807,
+        "extreme_temp_degC": -22.99956902056158
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-23T23:47:45.000Z",
+        "end_utc": "2026-11-24T00:01:19.000Z",
+        "duration_s": 814,
+        "extreme_temp_degC": -23.02510008954647
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T01:22:24.000Z",
+        "end_utc": "2026-11-24T01:36:00.000Z",
+        "duration_s": 816,
+        "extreme_temp_degC": -23.034495799173612
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T02:57:04.000Z",
+        "end_utc": "2026-11-24T03:10:41.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.03783299206114
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T04:42:33.000Z",
+        "end_utc": "2026-11-24T04:43:44.000Z",
+        "duration_s": 71,
+        "extreme_temp_degC": -20.27789950727555
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T06:10:34.000Z",
+        "end_utc": "2026-11-24T06:19:27.000Z",
+        "duration_s": 533,
+        "extreme_temp_degC": -22.008830581702995
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T07:42:41.000Z",
+        "end_utc": "2026-11-24T07:54:31.000Z",
+        "duration_s": 710,
+        "extreme_temp_degC": -22.652586532713627
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T09:16:16.000Z",
+        "end_utc": "2026-11-24T09:29:21.000Z",
+        "duration_s": 785,
+        "extreme_temp_degC": -22.92340947077139
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T10:49:30.000Z",
+        "end_utc": "2026-11-24T11:04:15.000Z",
+        "duration_s": 885,
+        "extreme_temp_degC": -23.27397568486279
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T12:24:48.000Z",
+        "end_utc": "2026-11-24T12:38:51.000Z",
+        "duration_s": 843,
+        "extreme_temp_degC": -23.127020459025687
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T17:16:49.000Z",
+        "end_utc": "2026-11-24T17:21:42.000Z",
+        "duration_s": 293,
+        "extreme_temp_degC": -21.123050312968104
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T18:46:48.000Z",
+        "end_utc": "2026-11-24T18:57:06.000Z",
+        "duration_s": 618,
+        "extreme_temp_degC": -22.321388840621523
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T20:19:41.000Z",
+        "end_utc": "2026-11-24T20:32:03.000Z",
+        "duration_s": 742,
+        "extreme_temp_degC": -22.76866600201666
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T21:53:41.000Z",
+        "end_utc": "2026-11-24T22:06:50.000Z",
+        "duration_s": 789,
+        "extreme_temp_degC": -22.936394312443156
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-24T23:28:06.000Z",
+        "end_utc": "2026-11-24T23:41:33.000Z",
+        "duration_s": 807,
+        "extreme_temp_degC": -22.999378935769982
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T01:02:41.000Z",
+        "end_utc": "2026-11-25T01:16:15.000Z",
+        "duration_s": 814,
+        "extreme_temp_degC": -23.02302553557155
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T02:37:20.000Z",
+        "end_utc": "2026-11-25T02:50:56.000Z",
+        "duration_s": 816,
+        "extreme_temp_degC": -23.031891246097842
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T04:22:21.000Z",
+        "end_utc": "2026-11-25T04:24:04.000Z",
+        "duration_s": 103,
+        "extreme_temp_degC": -20.397994254961475
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T05:50:39.000Z",
+        "end_utc": "2026-11-25T05:59:43.000Z",
+        "duration_s": 544,
+        "extreme_temp_degC": -22.052016851934184
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T07:22:52.000Z",
+        "end_utc": "2026-11-25T07:34:46.000Z",
+        "duration_s": 714,
+        "extreme_temp_degC": -22.667621177528844
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T08:56:37.000Z",
+        "end_utc": "2026-11-25T09:09:35.000Z",
+        "duration_s": 778,
+        "extreme_temp_degC": -22.898320425979165
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T10:30:57.000Z",
+        "end_utc": "2026-11-25T10:44:20.000Z",
+        "duration_s": 803,
+        "extreme_temp_degC": -22.985014391045553
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T12:05:30.000Z",
+        "end_utc": "2026-11-25T12:19:02.000Z",
+        "duration_s": 812,
+        "extreme_temp_degC": -23.01765171954554
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T16:58:29.000Z",
+        "end_utc": "2026-11-25T17:01:44.000Z",
+        "duration_s": 195,
+        "extreme_temp_degC": -20.751094828990944
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T18:27:36.000Z",
+        "end_utc": "2026-11-25T18:37:16.000Z",
+        "duration_s": 580,
+        "extreme_temp_degC": -22.183238042315224
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T20:00:08.000Z",
+        "end_utc": "2026-11-25T20:12:16.000Z",
+        "duration_s": 728,
+        "extreme_temp_degC": -22.717160019316225
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T21:34:00.000Z",
+        "end_utc": "2026-11-25T21:47:04.000Z",
+        "duration_s": 784,
+        "extreme_temp_degC": -22.917450666599734
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-25T23:08:23.000Z",
+        "end_utc": "2026-11-25T23:21:48.000Z",
+        "duration_s": 805,
+        "extreme_temp_degC": -22.992827868106986
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T00:42:57.000Z",
+        "end_utc": "2026-11-26T00:56:30.000Z",
+        "duration_s": 813,
+        "extreme_temp_degC": -23.02130321630105
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T02:17:35.000Z",
+        "end_utc": "2026-11-26T02:31:11.000Z",
+        "duration_s": 816,
+        "extreme_temp_degC": -23.032155311099046
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T04:02:22.000Z",
+        "end_utc": "2026-11-26T04:04:21.000Z",
+        "duration_s": 119,
+        "extreme_temp_degC": -20.460448202598542
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T05:35:28.000Z",
+        "end_utc": "2026-11-26T05:39:17.000Z",
+        "duration_s": 229,
+        "extreme_temp_degC": -20.879054812784148
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T07:04:52.000Z",
+        "end_utc": "2026-11-26T07:14:46.000Z",
+        "duration_s": 594,
+        "extreme_temp_degC": -22.231828117957036
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T08:37:31.000Z",
+        "end_utc": "2026-11-26T08:49:45.000Z",
+        "duration_s": 734,
+        "extreme_temp_degC": -22.73651430011722
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T10:11:26.000Z",
+        "end_utc": "2026-11-26T10:24:32.000Z",
+        "duration_s": 786,
+        "extreme_temp_degC": -22.9259765586163
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T11:45:50.000Z",
+        "end_utc": "2026-11-26T11:59:16.000Z",
+        "duration_s": 806,
+        "extreme_temp_degC": -22.99738362438913
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T13:20:24.000Z",
+        "end_utc": "2026-11-26T13:33:58.000Z",
+        "duration_s": 814,
+        "extreme_temp_degC": -23.024458968024987
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T16:38:00.000Z",
+        "end_utc": "2026-11-26T16:42:06.000Z",
+        "duration_s": 246,
+        "extreme_temp_degC": -20.94158149402827
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T18:07:33.000Z",
+        "end_utc": "2026-11-26T18:17:34.000Z",
+        "duration_s": 601,
+        "extreme_temp_degC": -22.256565838398984
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T19:40:16.000Z",
+        "end_utc": "2026-11-26T19:52:32.000Z",
+        "duration_s": 736,
+        "extreme_temp_degC": -22.74739293239753
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T21:14:12.000Z",
+        "end_utc": "2026-11-26T21:27:20.000Z",
+        "duration_s": 788,
+        "extreme_temp_degC": -22.931762180681915
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-26T22:48:36.000Z",
+        "end_utc": "2026-11-26T23:02:03.000Z",
+        "duration_s": 807,
+        "extreme_temp_degC": -23.001340927057583
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T00:23:10.000Z",
+        "end_utc": "2026-11-27T00:36:45.000Z",
+        "duration_s": 815,
+        "extreme_temp_degC": -23.027810555319633
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T01:57:49.000Z",
+        "end_utc": "2026-11-27T02:11:26.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.038081034918775
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T03:40:16.000Z",
+        "end_utc": "2026-11-27T03:44:58.000Z",
+        "duration_s": 282,
+        "extreme_temp_degC": -21.079050753663836
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T05:18:31.000Z",
+        "end_utc": "2026-11-27T05:19:05.000Z",
+        "duration_s": 34,
+        "extreme_temp_degC": -20.134863354449152
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T06:46:12.000Z",
+        "end_utc": "2026-11-27T06:54:51.000Z",
+        "duration_s": 519,
+        "extreme_temp_degC": -21.959947551892327
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T08:18:10.000Z",
+        "end_utc": "2026-11-27T08:29:56.000Z",
+        "duration_s": 706,
+        "extreme_temp_degC": -22.638930465751088
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T09:51:49.000Z",
+        "end_utc": "2026-11-27T10:04:46.000Z",
+        "duration_s": 777,
+        "extreme_temp_degC": -22.89366557261593
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T11:26:07.000Z",
+        "end_utc": "2026-11-27T11:39:30.000Z",
+        "duration_s": 803,
+        "extreme_temp_degC": -22.98567777763313
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T13:00:40.000Z",
+        "end_utc": "2026-11-27T13:14:12.000Z",
+        "duration_s": 812,
+        "extreme_temp_degC": -23.016235298948033
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T16:17:45.000Z",
+        "end_utc": "2026-11-27T16:22:25.000Z",
+        "duration_s": 280,
+        "extreme_temp_degC": -21.068825786524457
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T17:47:37.000Z",
+        "end_utc": "2026-11-27T17:57:49.000Z",
+        "duration_s": 612,
+        "extreme_temp_degC": -22.30057941212442
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T19:20:27.000Z",
+        "end_utc": "2026-11-27T19:32:47.000Z",
+        "duration_s": 740,
+        "extreme_temp_degC": -22.760755204648717
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T20:54:25.000Z",
+        "end_utc": "2026-11-27T21:07:34.000Z",
+        "duration_s": 789,
+        "extreme_temp_degC": -22.933828315082025
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-27T22:28:50.000Z",
+        "end_utc": "2026-11-27T22:42:17.000Z",
+        "duration_s": 807,
+        "extreme_temp_degC": -22.999337459835374
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T00:03:25.000Z",
+        "end_utc": "2026-11-28T00:16:59.000Z",
+        "duration_s": 814,
+        "extreme_temp_degC": -23.024449991291846
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T01:38:04.000Z",
+        "end_utc": "2026-11-28T01:51:40.000Z",
+        "duration_s": 816,
+        "extreme_temp_degC": -23.03438359246138
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T03:12:44.000Z",
+        "end_utc": "2026-11-28T03:26:22.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.03861888465562
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T04:57:48.000Z",
+        "end_utc": "2026-11-28T04:59:28.000Z",
+        "duration_s": 100,
+        "extreme_temp_degC": -20.387285461972027
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T06:26:04.000Z",
+        "end_utc": "2026-11-28T06:35:09.000Z",
+        "duration_s": 545,
+        "extreme_temp_degC": -22.051469492643065
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T07:58:16.000Z",
+        "end_utc": "2026-11-28T08:10:12.000Z",
+        "duration_s": 716,
+        "extreme_temp_degC": -22.671420197987317
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T09:32:01.000Z",
+        "end_utc": "2026-11-28T09:45:01.000Z",
+        "duration_s": 780,
+        "extreme_temp_degC": -22.90430099107985
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T11:06:20.000Z",
+        "end_utc": "2026-11-28T11:19:45.000Z",
+        "duration_s": 805,
+        "extreme_temp_degC": -22.9923552776402
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T12:40:53.000Z",
+        "end_utc": "2026-11-28T12:54:27.000Z",
+        "duration_s": 814,
+        "extreme_temp_degC": -23.026038878269162
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T15:58:13.000Z",
+        "end_utc": "2026-11-28T16:02:38.000Z",
+        "duration_s": 265,
+        "extreme_temp_degC": -21.013035851295626
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T17:27:55.000Z",
+        "end_utc": "2026-11-28T17:38:04.000Z",
+        "duration_s": 609,
+        "extreme_temp_degC": -22.287568019299073
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T19:00:41.000Z",
+        "end_utc": "2026-11-28T19:13:02.000Z",
+        "duration_s": 741,
+        "extreme_temp_degC": -22.76384220654822
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T20:34:38.000Z",
+        "end_utc": "2026-11-28T20:47:49.000Z",
+        "duration_s": 791,
+        "extreme_temp_degC": -22.943144941907605
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T22:09:02.000Z",
+        "end_utc": "2026-11-28T22:22:33.000Z",
+        "duration_s": 811,
+        "extreme_temp_degC": -23.011181343049884
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-28T23:43:37.000Z",
+        "end_utc": "2026-11-28T23:57:15.000Z",
+        "duration_s": 818,
+        "extreme_temp_degC": -23.037424732867237
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T01:18:15.000Z",
+        "end_utc": "2026-11-29T01:31:56.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.047961503457998
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T02:52:55.000Z",
+        "end_utc": "2026-11-29T03:06:36.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.048543809224327
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T04:38:40.000Z",
+        "end_utc": "2026-11-29T04:39:36.000Z",
+        "duration_s": 56,
+        "extreme_temp_degC": -20.21591933471626
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T06:06:33.000Z",
+        "end_utc": "2026-11-29T06:15:20.000Z",
+        "duration_s": 527,
+        "extreme_temp_degC": -21.988718281929465
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T07:38:36.000Z",
+        "end_utc": "2026-11-29T07:50:25.000Z",
+        "duration_s": 709,
+        "extreme_temp_degC": -22.64883622672062
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T09:12:16.000Z",
+        "end_utc": "2026-11-29T09:25:15.000Z",
+        "duration_s": 779,
+        "extreme_temp_degC": -22.896893211900647
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T10:46:34.000Z",
+        "end_utc": "2026-11-29T10:59:59.000Z",
+        "duration_s": 805,
+        "extreme_temp_degC": -22.990821207477637
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T12:21:06.000Z",
+        "end_utc": "2026-11-29T12:34:41.000Z",
+        "duration_s": 815,
+        "extreme_temp_degC": -23.026890706479037
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T17:13:13.000Z",
+        "end_utc": "2026-11-29T17:17:32.000Z",
+        "duration_s": 259,
+        "extreme_temp_degC": -20.9924268112739
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T18:42:51.000Z",
+        "end_utc": "2026-11-29T18:52:59.000Z",
+        "duration_s": 608,
+        "extreme_temp_degC": -22.2826062176471
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T20:15:36.000Z",
+        "end_utc": "2026-11-29T20:27:57.000Z",
+        "duration_s": 741,
+        "extreme_temp_degC": -22.764903419392766
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T21:49:32.000Z",
+        "end_utc": "2026-11-29T22:02:44.000Z",
+        "duration_s": 792,
+        "extreme_temp_degC": -22.94666455114543
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-29T23:23:56.000Z",
+        "end_utc": "2026-11-29T23:37:28.000Z",
+        "duration_s": 812,
+        "extreme_temp_degC": -23.015819638820602
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T00:58:31.000Z",
+        "end_utc": "2026-11-30T01:12:10.000Z",
+        "duration_s": 819,
+        "extreme_temp_degC": -23.04267538507014
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T02:33:09.000Z",
+        "end_utc": "2026-11-30T02:46:51.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.053632778821253
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T04:18:41.000Z",
+        "end_utc": "2026-11-30T04:19:52.000Z",
+        "duration_s": 71,
+        "extreme_temp_degC": -20.277628369698306
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T05:46:41.000Z",
+        "end_utc": "2026-11-30T05:55:35.000Z",
+        "duration_s": 534,
+        "extreme_temp_degC": -22.014862906286425
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T07:18:47.000Z",
+        "end_utc": "2026-11-30T07:30:39.000Z",
+        "duration_s": 712,
+        "extreme_temp_degC": -22.662145476231956
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T08:52:28.000Z",
+        "end_utc": "2026-11-30T09:05:29.000Z",
+        "duration_s": 781,
+        "extreme_temp_degC": -22.905618207339586
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T10:26:47.000Z",
+        "end_utc": "2026-11-30T10:40:13.000Z",
+        "duration_s": 806,
+        "extreme_temp_degC": -22.998015345925864
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T12:01:19.000Z",
+        "end_utc": "2026-11-30T12:14:56.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.033692002847857
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T13:35:56.000Z",
+        "end_utc": "2026-11-30T13:36:02.000Z",
+        "duration_s": 6,
+        "extreme_temp_degC": -20.023836955904528
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T16:54:15.000Z",
+        "end_utc": "2026-11-30T16:57:38.000Z",
+        "duration_s": 203,
+        "extreme_temp_degC": -20.781841284684333
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T18:23:23.000Z",
+        "end_utc": "2026-11-30T18:33:10.000Z",
+        "duration_s": 587,
+        "extreme_temp_degC": -22.209096814046177
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T19:55:55.000Z",
+        "end_utc": "2026-11-30T20:08:10.000Z",
+        "duration_s": 735,
+        "extreme_temp_degC": -22.74232980602426
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T21:29:47.000Z",
+        "end_utc": "2026-11-30T21:42:58.000Z",
+        "duration_s": 791,
+        "extreme_temp_degC": -22.94334187469758
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-11-30T23:04:09.000Z",
+        "end_utc": "2026-11-30T23:17:42.000Z",
+        "duration_s": 813,
+        "extreme_temp_degC": -23.019914456290564
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T00:38:43.000Z",
+        "end_utc": "2026-12-01T00:52:23.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.045685465415858
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T02:13:22.000Z",
+        "end_utc": "2026-12-01T02:27:04.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.051985837233815
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T03:57:44.000Z",
+        "end_utc": "2026-12-01T04:00:18.000Z",
+        "duration_s": 154,
+        "extreme_temp_degC": -20.592011757693456
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T05:32:16.000Z",
+        "end_utc": "2026-12-01T05:35:00.000Z",
+        "duration_s": 164,
+        "extreme_temp_degC": -20.630056848200297
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T07:01:03.000Z",
+        "end_utc": "2026-12-01T07:10:35.000Z",
+        "duration_s": 572,
+        "extreme_temp_degC": -22.152466021035764
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T08:33:27.000Z",
+        "end_utc": "2026-12-01T08:45:37.000Z",
+        "duration_s": 730,
+        "extreme_temp_degC": -22.72092059812053
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T10:07:16.000Z",
+        "end_utc": "2026-12-01T10:20:25.000Z",
+        "duration_s": 789,
+        "extreme_temp_degC": -22.93519513694804
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T11:41:37.000Z",
+        "end_utc": "2026-12-01T11:55:09.000Z",
+        "duration_s": 812,
+        "extreme_temp_degC": -23.016844169477395
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T13:16:10.000Z",
+        "end_utc": "2026-12-01T13:29:51.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.04867832739629
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T16:33:50.000Z",
+        "end_utc": "2026-12-01T16:37:59.000Z",
+        "duration_s": 249,
+        "extreme_temp_degC": -20.952654688267927
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T18:03:20.000Z",
+        "end_utc": "2026-12-01T18:13:26.000Z",
+        "duration_s": 606,
+        "extreme_temp_degC": -22.27579530951462
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T19:36:02.000Z",
+        "end_utc": "2026-12-01T19:48:24.000Z",
+        "duration_s": 742,
+        "extreme_temp_degC": -22.766511433670416
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T21:09:58.000Z",
+        "end_utc": "2026-12-01T21:23:12.000Z",
+        "duration_s": 794,
+        "extreme_temp_degC": -22.95181213310056
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-01T22:44:21.000Z",
+        "end_utc": "2026-12-01T22:57:56.000Z",
+        "duration_s": 815,
+        "extreme_temp_degC": -23.022668543817844
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T00:18:56.000Z",
+        "end_utc": "2026-12-02T00:32:37.000Z",
+        "duration_s": 821,
+        "extreme_temp_degC": -23.050529099856362
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T01:53:34.000Z",
+        "end_utc": "2026-12-02T02:07:19.000Z",
+        "duration_s": 825,
+        "extreme_temp_degC": -23.06222688935142
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T03:35:07.000Z",
+        "end_utc": "2026-12-02T03:40:58.000Z",
+        "duration_s": 351,
+        "extreme_temp_degC": -21.336549824644607
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T05:14:26.000Z",
+        "end_utc": "2026-12-02T05:14:56.000Z",
+        "duration_s": 30,
+        "extreme_temp_degC": -20.115400419840995
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T06:42:01.000Z",
+        "end_utc": "2026-12-02T06:50:43.000Z",
+        "duration_s": 522,
+        "extreme_temp_degC": -21.970618994060203
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T08:13:56.000Z",
+        "end_utc": "2026-12-02T08:25:49.000Z",
+        "duration_s": 713,
+        "extreme_temp_degC": -22.661955054122103
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T09:47:33.000Z",
+        "end_utc": "2026-12-02T10:00:38.000Z",
+        "duration_s": 785,
+        "extreme_temp_degC": -22.918272681220714
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T11:21:51.000Z",
+        "end_utc": "2026-12-02T11:35:22.000Z",
+        "duration_s": 811,
+        "extreme_temp_degC": -23.011506175825076
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T12:56:23.000Z",
+        "end_utc": "2026-12-02T13:10:05.000Z",
+        "duration_s": 822,
+        "extreme_temp_degC": -23.04788007487116
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T16:13:13.000Z",
+        "end_utc": "2026-12-02T16:18:19.000Z",
+        "duration_s": 306,
+        "extreme_temp_degC": -21.170236675920535
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T17:43:13.000Z",
+        "end_utc": "2026-12-02T17:53:43.000Z",
+        "duration_s": 630,
+        "extreme_temp_degC": -22.362611681277087
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T19:16:06.000Z",
+        "end_utc": "2026-12-02T19:28:40.000Z",
+        "duration_s": 754,
+        "extreme_temp_degC": -22.809421587444803
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T20:50:05.000Z",
+        "end_utc": "2026-12-02T21:03:27.000Z",
+        "duration_s": 802,
+        "extreme_temp_degC": -22.978523053042153
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T22:24:30.000Z",
+        "end_utc": "2026-12-02T22:38:10.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.043495100689398
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-02T23:59:05.000Z",
+        "end_utc": "2026-12-03T00:12:51.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.06527724785704
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T01:33:45.000Z",
+        "end_utc": "2026-12-03T01:47:32.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.070456688948298
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T03:08:25.000Z",
+        "end_utc": "2026-12-03T03:22:14.000Z",
+        "duration_s": 829,
+        "extreme_temp_degC": -23.07381262070274
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T04:53:41.000Z",
+        "end_utc": "2026-12-03T04:55:18.000Z",
+        "duration_s": 97,
+        "extreme_temp_degC": -20.374972551549888
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T06:21:50.000Z",
+        "end_utc": "2026-12-03T06:31:00.000Z",
+        "duration_s": 550,
+        "extreme_temp_degC": -22.069856763150312
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T07:53:59.000Z",
+        "end_utc": "2026-12-03T08:06:03.000Z",
+        "duration_s": 724,
+        "extreme_temp_degC": -22.702457267102915
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T09:27:41.000Z",
+        "end_utc": "2026-12-03T09:40:53.000Z",
+        "duration_s": 792,
+        "extreme_temp_degC": -22.941139316612066
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T11:02:00.000Z",
+        "end_utc": "2026-12-03T11:15:37.000Z",
+        "duration_s": 817,
+        "extreme_temp_degC": -23.032346606104653
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T12:36:32.000Z",
+        "end_utc": "2026-12-03T12:50:18.000Z",
+        "duration_s": 826,
+        "extreme_temp_degC": -23.06409791489247
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T17:25:17.000Z",
+        "end_utc": "2026-12-03T17:33:39.000Z",
+        "duration_s": 502,
+        "extreme_temp_degC": -21.894693342304492
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T18:57:00.000Z",
+        "end_utc": "2026-12-03T19:08:47.000Z",
+        "duration_s": 707,
+        "extreme_temp_degC": -22.63887716622125
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T20:30:33.000Z",
+        "end_utc": "2026-12-03T20:43:38.000Z",
+        "duration_s": 785,
+        "extreme_temp_degC": -22.919305773724687
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T22:04:48.000Z",
+        "end_utc": "2026-12-03T22:18:23.000Z",
+        "duration_s": 815,
+        "extreme_temp_degC": -23.026274149598606
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-03T23:39:18.000Z",
+        "end_utc": "2026-12-03T23:53:05.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.06809687468032
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T01:13:55.000Z",
+        "end_utc": "2026-12-04T01:27:46.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.08136981095896
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T02:48:35.000Z",
+        "end_utc": "2026-12-04T03:02:27.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.08355141861523
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T04:34:28.000Z",
+        "end_utc": "2026-12-04T04:35:25.000Z",
+        "duration_s": 57,
+        "extreme_temp_degC": -20.22190778517262
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T06:02:15.000Z",
+        "end_utc": "2026-12-04T06:11:11.000Z",
+        "duration_s": 536,
+        "extreme_temp_degC": -22.019021058091653
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T07:34:15.000Z",
+        "end_utc": "2026-12-04T07:46:16.000Z",
+        "duration_s": 721,
+        "extreme_temp_degC": -22.689556113543205
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T09:07:54.000Z",
+        "end_utc": "2026-12-04T09:21:06.000Z",
+        "duration_s": 792,
+        "extreme_temp_degC": -22.94263382399447
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T10:42:11.000Z",
+        "end_utc": "2026-12-04T10:55:51.000Z",
+        "duration_s": 820,
+        "extreme_temp_degC": -23.039447692637566
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T12:16:43.000Z",
+        "end_utc": "2026-12-04T12:30:32.000Z",
+        "duration_s": 829,
+        "extreme_temp_degC": -23.073500905162547
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T17:09:13.000Z",
+        "end_utc": "2026-12-04T17:13:18.000Z",
+        "duration_s": 245,
+        "extreme_temp_degC": -20.936691462461397
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T18:38:38.000Z",
+        "end_utc": "2026-12-04T18:48:48.000Z",
+        "duration_s": 610,
+        "extreme_temp_degC": -22.28902428515542
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T20:11:16.000Z",
+        "end_utc": "2026-12-04T20:23:47.000Z",
+        "duration_s": 751,
+        "extreme_temp_degC": -22.79565641476586
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T21:45:10.000Z",
+        "end_utc": "2026-12-04T21:58:35.000Z",
+        "duration_s": 805,
+        "extreme_temp_degC": -22.98760307103973
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-04T23:19:33.000Z",
+        "end_utc": "2026-12-04T23:33:17.000Z",
+        "duration_s": 824,
+        "extreme_temp_degC": -23.05751295284219
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T00:54:08.000Z",
+        "end_utc": "2026-12-05T01:07:59.000Z",
+        "duration_s": 831,
+        "extreme_temp_degC": -23.081206432788377
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T02:28:46.000Z",
+        "end_utc": "2026-12-05T02:42:41.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.091903704531433
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T04:14:05.000Z",
+        "end_utc": "2026-12-05T04:15:44.000Z",
+        "duration_s": 99,
+        "extreme_temp_degC": -20.384702232686607
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T05:42:12.000Z",
+        "end_utc": "2026-12-05T05:51:27.000Z",
+        "duration_s": 555,
+        "extreme_temp_degC": -22.087943632346935
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T07:14:19.000Z",
+        "end_utc": "2026-12-05T07:26:30.000Z",
+        "duration_s": 731,
+        "extreme_temp_degC": -22.724266925891897
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T08:48:02.000Z",
+        "end_utc": "2026-12-05T09:01:20.000Z",
+        "duration_s": 798,
+        "extreme_temp_degC": -22.964816125235387
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T10:22:20.000Z",
+        "end_utc": "2026-12-05T10:36:03.000Z",
+        "duration_s": 823,
+        "extreme_temp_degC": -23.053079991617466
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T11:56:53.000Z",
+        "end_utc": "2026-12-05T12:10:45.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.083778157608975
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T13:31:31.000Z",
+        "end_utc": "2026-12-05T13:32:13.000Z",
+        "duration_s": 42,
+        "extreme_temp_degC": -20.159299112349714
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T13:41:08.000Z",
+        "end_utc": "2026-12-05T13:44:07.000Z",
+        "duration_s": 179,
+        "extreme_temp_degC": -20.83988596185381
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T16:49:37.000Z",
+        "end_utc": "2026-12-05T16:53:30.000Z",
+        "duration_s": 233,
+        "extreme_temp_degC": -20.8914886966962
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T18:18:52.000Z",
+        "end_utc": "2026-12-05T18:29:01.000Z",
+        "duration_s": 609,
+        "extreme_temp_degC": -22.28234782493641
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T19:51:27.000Z",
+        "end_utc": "2026-12-05T20:03:59.000Z",
+        "duration_s": 752,
+        "extreme_temp_degC": -22.79947501435521
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T21:25:21.000Z",
+        "end_utc": "2026-12-05T21:38:47.000Z",
+        "duration_s": 806,
+        "extreme_temp_degC": -22.99124936333112
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-05T22:59:44.000Z",
+        "end_utc": "2026-12-05T23:13:31.000Z",
+        "duration_s": 827,
+        "extreme_temp_degC": -23.065344789803902
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T00:34:18.000Z",
+        "end_utc": "2026-12-06T00:48:13.000Z",
+        "duration_s": 835,
+        "extreme_temp_degC": -23.095196148813926
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T02:08:55.000Z",
+        "end_utc": "2026-12-06T02:22:54.000Z",
+        "duration_s": 839,
+        "extreme_temp_degC": -23.108402399605012
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T03:52:49.000Z",
+        "end_utc": "2026-12-06T03:56:12.000Z",
+        "duration_s": 203,
+        "extreme_temp_degC": -20.77859680370122
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T05:28:32.000Z",
+        "end_utc": "2026-12-06T05:30:42.000Z",
+        "duration_s": 130,
+        "extreme_temp_degC": -20.498687009722943
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T06:56:53.000Z",
+        "end_utc": "2026-12-06T07:06:22.000Z",
+        "duration_s": 569,
+        "extreme_temp_degC": -22.13522017030033
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T08:29:07.000Z",
+        "end_utc": "2026-12-06T08:41:25.000Z",
+        "duration_s": 738,
+        "extreme_temp_degC": -22.74728578552714
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T10:02:51.000Z",
+        "end_utc": "2026-12-06T10:16:14.000Z",
+        "duration_s": 803,
+        "extreme_temp_degC": -22.979013883618364
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T11:37:10.000Z",
+        "end_utc": "2026-12-06T11:50:58.000Z",
+        "duration_s": 828,
+        "extreme_temp_degC": -23.068236698113594
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T13:11:42.000Z",
+        "end_utc": "2026-12-06T13:25:40.000Z",
+        "duration_s": 838,
+        "extreme_temp_degC": -23.10388772355637
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T16:29:27.000Z",
+        "end_utc": "2026-12-06T16:33:45.000Z",
+        "duration_s": 258,
+        "extreme_temp_degC": -20.985973131323306
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T17:58:55.000Z",
+        "end_utc": "2026-12-06T18:09:14.000Z",
+        "duration_s": 619,
+        "extreme_temp_degC": -22.32206066963323
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T19:31:34.000Z",
+        "end_utc": "2026-12-06T19:44:13.000Z",
+        "duration_s": 759,
+        "extreme_temp_degC": -22.823283876713703
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T21:05:29.000Z",
+        "end_utc": "2026-12-06T21:19:01.000Z",
+        "duration_s": 812,
+        "extreme_temp_degC": -23.01366902789394
+      },
+      {
+        "limit_label": "C02 EPS",
+        "start_utc": "2026-12-06T22:39:52.000Z",
+        "end_utc": "2026-12-06T22:53:44.000Z",
+        "duration_s": 832,
+        "extreme_temp_degC": -23.083404956566483
+      }
+    ],
+    "max_capture_pointing_error_deg": 0.37069132108912745,
+    "max_wheel_momentum_nms": 0.0001279581673524667,
+    "energy_conservation_residual_ratio": 2.366477765396315e-12,
+    "total_bytes_generated": 27525120,
+    "total_bytes_downlinked": 12294848,
+    "total_bytes_received_on_ground": 12294848,
     "duplicate_packets_ignored": 0,
     "byte_balance_ok": true
   }

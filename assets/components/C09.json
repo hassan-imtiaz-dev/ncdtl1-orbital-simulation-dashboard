@@ -31,8 +31,8 @@
       "name": "rf-uhf-vhf-feed",
       "type": "rf",
       "direction": "bidirectional",
-      "voltage_range": "27 dBm TX",
-      "status": "unresolved"
+      "voltage_range": "27 dBm TX; VHF UL 145.8-146 MHz / UHF DL 435-438 MHz (order option, ISIS-CDP-DSH-0001)",
+      "status": "reference"
     },
     {
       "name": "obc-trx-data",
@@ -44,9 +44,12 @@
   ],
   "limits": {
     "tx_power_dbm": 27.0,
-    "max_data_rate_bps": 9600
+    "max_data_rate_bps": 9600,
+    "vhf_uplink_mhz": [145.8, 146.0],
+    "uhf_downlink_mhz": [435.0, 438.0],
+    "band_selection_note": "Order option per ISIS-CDP-DSH-0001; confirmed applicable to C09"
   },
   "geometry_level": 2,
-  "source": "L02 s17",
-  "notes": "27 dBm TX; 9.6 kbps max reference."
+  "source": "L02 s17; ISIS-CDP-DSH-0001 (ISISPACE CubeSat Development Platform datasheet)",
+  "notes": "27 dBm TX; 9.6 kbps max reference. ISIS-CDP-DSH-0001 lists VHF uplink 145.8-146 MHz (supports 145.9 MHz) and UHF downlink 435-438 MHz (supports 437.0 MHz); band is an order option and confirmed for our C09. C10 antenna band/connector compatibility remains unverified."
 }

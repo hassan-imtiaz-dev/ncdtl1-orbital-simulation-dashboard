@@ -68,7 +68,8 @@ void _writeRunArtifacts(String prefix, MissionOpsResult res, Directory outDir) {
   // 1. Pass table CSV
   final passBuf = StringBuffer()
     ..writeln(
-      'pass_no,aos_utc,los_utc,duration_s,max_el_deg,min_range_km,'
+      'pass_no,aos_utc,los_utc,duration_s,max_el_deg,min_range_km,prepos_az_deg,'
+      'neg_ul_margin_s,neg_dl_margin_s,'
       'min_ul_margin_db,max_ul_margin_db,min_dl_margin_db,max_dl_margin_db,'
       'max_dl_doppler_hz,max_ground_boresight_err_deg,rate_clipped,zenith_ambiguity,'
       'cmd_ul_closed,hk_dl_closed,img_dl_closed,bytes_downlinked,block_reasons',
@@ -77,7 +78,8 @@ void _writeRunArtifacts(String prefix, MissionOpsResult res, Directory outDir) {
     passBuf.writeln(
       '${p.passNumber},${p.aosUtc.toIso8601String()},${p.losUtc.toIso8601String()},'
       '${p.durationSeconds.toStringAsFixed(2)},${p.maxElevationDeg.toStringAsFixed(3)},'
-      '${p.minSlantRangeKm.toStringAsFixed(3)},'
+      '${p.minSlantRangeKm.toStringAsFixed(3)},${p.prePositionedAzDeg.toStringAsFixed(2)},'
+      '${p.negUlMarginSeconds},${p.negDlMarginSeconds},'
       '${p.minUlMarginDb.toStringAsFixed(2)},${p.maxUlMarginDb.toStringAsFixed(2)},'
       '${p.minDlMarginDb.toStringAsFixed(2)},${p.maxDlMarginDb.toStringAsFixed(2)},'
       '${p.maxDopplerDlHz.toStringAsFixed(2)},${p.maxGroundBoresightErrDeg.toStringAsFixed(3)},'
@@ -88,6 +90,19 @@ void _writeRunArtifacts(String prefix, MissionOpsResult res, Directory outDir) {
   }
   File('${outDir.path}/${prefix}_passes.csv')
       .writeAsStringSync(passBuf.toString());
+
+  // 1b. Thermal limit violation episodes CSV
+  final thmBuf = StringBuffer()
+    ..writeln('limit_label,start_utc,end_utc,start_s,end_s,duration_s,extreme_temp_degC');
+  for (final v in res.thermalViolations) {
+    thmBuf.writeln(
+      '${v.limitLabel},${v.startUtc.toIso8601String()},${v.endUtc.toIso8601String()},'
+      '${v.startSeconds},${v.endSeconds},${v.durationSeconds},'
+      '${v.extremeTempDegC.toStringAsFixed(3)}',
+    );
+  }
+  File('${outDir.path}/${prefix}_thermal_violations.csv')
+      .writeAsStringSync(thmBuf.toString());
 
   // 2. Capture log CSV
   final capBuf = StringBuffer()
@@ -176,6 +191,19 @@ void _printSummary(String label, MissionOpsResult res) {
       'UL=[${minPassUl.toStringAsFixed(2)}, ${maxPassUl.toStringAsFixed(2)}] dB, '
       'DL=[${minPassDl.toStringAsFixed(2)}, ${maxPassDl.toStringAsFixed(2)}] dB',
     );
+    final negPasses = res.passes
+        .where((p) => p.negDlMarginSeconds > 0 || p.negUlMarginSeconds > 0)
+        .toList();
+    stdout.writeln('   Passes with neg-margin seconds (${negPasses.length}):');
+    for (final p in negPasses) {
+      stdout.writeln(
+        '     Pass ${p.passNumber}: negDL=${p.negDlMarginSeconds} s, '
+        'negUL=${p.negUlMarginSeconds} s, '
+        'minDL=${p.minDlMarginDb.toStringAsFixed(2)} dB, '
+        'minUL=${p.minUlMarginDb.toStringAsFixed(2)} dB, '
+        'prePosAz=${p.prePositionedAzDeg.toStringAsFixed(1)} deg',
+      );
+    }
   }
   stdout.writeln(
     '2) C09/C10 145.9 & 437 MHz evidence: '
@@ -187,9 +215,14 @@ void _printSummary(String label, MissionOpsResult res) {
   }
   stdout.writeln(
     '3) Capture opportunities: ${res.captureOpportunities}, '
-    'attempts: ${res.captureAttempts}, successes: ${res.captureSuccesses}',
+    'attempts: ${res.captureAttempts}, successes: ${res.captureSuccesses}, '
+    'delivered: ${res.deliveredImages.length}',
   );
   stdout.writeln('   Aborts by reason: ${res.abortCountsByReason}');
+  stdout.writeln(
+    '   Thermal violations: ${res.thermalViolations.length} episodes, '
+    'total=${res.totalThermalViolationSeconds} s',
+  );
   if (res.deliveredImages.isNotEmpty) {
     final first = res.deliveredImages.first;
     stdout.writeln(
@@ -268,6 +301,19 @@ Map<String, dynamic> _summaryToJson(MissionOpsResult res) {
     'max_ts_degC': res.maxTsDegC,
     'min_tb_degC': res.minTbDegC,
     'max_tb_degC': res.maxTbDegC,
+    'thermal_violation_episodes': res.thermalViolations.length,
+    'thermal_violation_total_s': res.totalThermalViolationSeconds,
+    'thermal_violations': res.thermalViolations
+        .map(
+          (v) => <String, dynamic>{
+            'limit_label': v.limitLabel,
+            'start_utc': v.startUtc.toIso8601String(),
+            'end_utc': v.endUtc.toIso8601String(),
+            'duration_s': v.durationSeconds,
+            'extreme_temp_degC': v.extremeTempDegC,
+          },
+        )
+        .toList(growable: false),
     'max_capture_pointing_error_deg': res.maxCapturePointingErrorDeg,
     'max_wheel_momentum_nms': res.maxWheelMomentumNms,
     'energy_conservation_residual_ratio': res.energyConservationResidualRatio,

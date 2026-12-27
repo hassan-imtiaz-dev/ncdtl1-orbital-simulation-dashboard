@@ -30,6 +30,9 @@ final class OpsPassSummary {
     required this.imageDownlinkClosed,
     required this.blockReasons,
     required this.bytesDownlinked,
+    this.prePositionedAzDeg = 0.0,
+    this.negDlMarginSeconds = 0,
+    this.negUlMarginSeconds = 0,
   });
 
   final int passNumber;
@@ -53,6 +56,30 @@ final class OpsPassSummary {
   final bool imageDownlinkClosed;
   final List<String> blockReasons;
   final int bytesDownlinked;
+  final double prePositionedAzDeg;
+  final int negDlMarginSeconds;
+  final int negUlMarginSeconds;
+}
+
+/// Logged contiguous thermal operating limit violation episode (`A2`).
+final class OpsThermalViolationEpisode {
+  const OpsThermalViolationEpisode({
+    required this.limitLabel,
+    required this.startUtc,
+    required this.endUtc,
+    required this.startSeconds,
+    required this.endSeconds,
+    required this.durationSeconds,
+    required this.extremeTempDegC,
+  });
+
+  final String limitLabel;
+  final DateTime startUtc;
+  final DateTime endUtc;
+  final int startSeconds;
+  final int endSeconds;
+  final int durationSeconds;
+  final double extremeTempDegC;
 }
 
 /// Logged optical capture attempt (success or abort with reason).
@@ -201,6 +228,7 @@ final class MissionOpsResult {
     required this.totalBytesReceivedOnGround,
     required this.duplicatePacketsIgnored,
     required this.elapsedComputeMs,
+    this.thermalViolations = const <OpsThermalViolationEpisode>[],
   });
 
   final MissionOpsConfig config;
@@ -229,6 +257,10 @@ final class MissionOpsResult {
   final int totalBytesReceivedOnGround;
   final int duplicatePacketsIgnored;
   final double elapsedComputeMs;
+  final List<OpsThermalViolationEpisode> thermalViolations;
+
+  int get totalThermalViolationSeconds =>
+      thermalViolations.fold<int>(0, (s, v) => s + v.durationSeconds);
 
   int get cmdUplinkClosedPassCount => passes.where((p) => p.cmdUplinkClosed).length;
   int get hkDownlinkClosedPassCount => passes.where((p) => p.hkDownlinkClosed).length;

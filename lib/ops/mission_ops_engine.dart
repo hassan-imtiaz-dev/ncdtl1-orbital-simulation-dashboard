@@ -178,6 +178,9 @@ final class _OpsRunner {
   bool _passImgClosed = false;
   final Set<String> _passBlockReasons = <String>{};
   int _passBytesDownlinked = 0;
+  double _passPrePosAzDeg = 0.0;
+  int _passNegDlSec = 0;
+  int _passNegUlSec = 0;
 
   // Capture tracking
   bool _inTargetWindow = false;
@@ -210,6 +213,13 @@ final class _OpsRunner {
 
   final List<OpsPassSummary> _passes = <OpsPassSummary>[];
   final List<OpsTelemetrySample> _decimated = <OpsTelemetrySample>[];
+  final List<OpsThermalViolationEpisode> _thermalViolations =
+      <OpsThermalViolationEpisode>[];
+  final Map<String, ({DateTime startUtc, int startSec, double extremeDegC})>
+      _activeThermal =
+      <String, ({DateTime startUtc, int startSec, double extremeDegC})>{};
+  int _lastSecSeen = 0;
+  DateTime _lastUtcSeen = DateTime.utc(2026, 11, 23);
 
   void stepRange(int startSec, int endSec) {
     final epoch = config.elements.epochUtc.toUtc();
@@ -281,11 +291,15 @@ final class _OpsRunner {
           _passImgClosed = false;
           _passBlockReasons.clear();
           _passBytesDownlinked = 0;
-          // Pre-position mount smoothly at AOS horizon
-          _mountAzDeg = RotatorMountController.unwrapTargetAzimuthDeg(
-            currentAzDeg: _mountAzDeg,
-            rawTargetAzDeg: tracking.azimuthDeg,
+          _passNegDlSec = 0;
+          _passNegUlSec = 0;
+          // Look ahead across this pass to pre-position mount to the non-wrapping AOS azimuth
+          final aosStartAz = _predictOptimalAosAzimuthDeg(
+            passStartUtc: utc,
+            aosAzimuthDeg: tracking.azimuthDeg,
           );
+          _passPrePosAzDeg = aosStartAz;
+          _mountAzDeg = aosStartAz;
           _mountElDeg = tracking.elevationDeg.clamp(0.0, 180.0);
         }
 
@@ -335,11 +349,13 @@ final class _OpsRunner {
       }
 
       // Attitude target mode: pre-slew & track target while approaching sunlit opportunity
+      final withinImageCap = config.maxImagesPerRun == null ||
+          _imagesGenerated.length < config.maxImagesPerRun!;
       final shouldPointTarget = _mode != ObswMode.safe &&
           sunlit &&
           targetSunElevDeg >= CaptureTransactionController.minSunElevationDeg &&
           tgtOffNadirDeg <= config.capturePreSlewOffNadirDeg &&
-          _imagesGenerated.length < config.maxImagesPerRun &&
+          withinImageCap &&
           _queue.canReserveBytes(_camera.rawFrameBytes);
       final attMode = shouldPointTarget
           ? AttitudeTargetMode.targetPoint
@@ -437,6 +453,8 @@ final class _OpsRunner {
         if (ttc.cmdUplinkAllowed) _passCmdClosed = true;
         if (ttc.hkDownlinkAllowed) _passHkClosed = true;
         if (ttc.imageDownlinkAllowed) _passImgClosed = true;
+        if (ttc.downlink.linkMarginDb < 0.0) _passNegDlSec++;
+        if (ttc.uplink.linkMarginDb < 0.0) _passNegUlSec++;
         if (ttc.cmdBlockReason != null) {
           _passBlockReasons.add(_normalizePassBlockReason(ttc.cmdBlockReason!));
         }
@@ -471,6 +489,9 @@ final class _OpsRunner {
             imageDownlinkClosed: _passImgClosed,
             blockReasons: _passBlockReasons.toList(growable: false),
             bytesDownlinked: _passBytesDownlinked,
+            prePositionedAzDeg: _passPrePosAzDeg,
+            negDlMarginSeconds: _passNegDlSec,
+            negUlMarginSeconds: _passNegUlSec,
           ),
         );
         _inPass = false;
@@ -501,7 +522,8 @@ final class _OpsRunner {
       var cameraActiveW = 0.0;
       final canTryCapture = (isOppStep || _captureCtrl.isActive) &&
           sec > _cooldownUntilSec &&
-          _imagesGenerated.length < config.maxImagesPerRun &&
+          (config.maxImagesPerRun == null ||
+              _imagesGenerated.length < config.maxImagesPerRun!) &&
           !_attemptedCurrentOpp;
 
       if (canTryCapture) {
@@ -705,6 +727,14 @@ final class _OpsRunner {
       _maxTsDegC = math.max(_maxTsDegC, thm.structureTempAfterDegC);
       _minTbDegC = math.min(_minTbDegC, thm.batteryTempAfterDegC);
       _maxTbDegC = math.max(_maxTbDegC, thm.batteryTempAfterDegC);
+      _lastSecSeen = sec;
+      _lastUtcSeen = utc;
+      _trackThermalViolations(
+        sec: sec,
+        utc: utc,
+        tsDegC: thm.structureTempAfterDegC,
+        warnings: thm.exceededLimitWarnings,
+      );
 
       _cumSolarWh += batt.solarArrayEnergyWh;
       _cumServedWh += batt.servedEnergyWh;
@@ -753,6 +783,23 @@ final class _OpsRunner {
 
   MissionOpsResult finalize() {
     _sw.stop();
+    for (final entry in _activeThermal.entries) {
+      final v = entry.value;
+      final dur = (_lastSecSeen - v.startSec) + 1;
+      _thermalViolations.add(
+        OpsThermalViolationEpisode(
+          limitLabel: entry.key,
+          startUtc: v.startUtc,
+          endUtc: _lastUtcSeen.add(const Duration(seconds: 1)),
+          startSeconds: v.startSec,
+          endSeconds: _lastSecSeen + 1,
+          durationSeconds: dur,
+          extremeTempDegC: v.extremeDegC,
+        ),
+      );
+    }
+    _activeThermal.clear();
+
     final dEBattWh = _battWh - _startBattWh;
     final totalResidWh =
         _cumSolarWh - (_cumServedWh + dEBattWh + _cumLossWh + _cumCurtailedWh);
@@ -785,7 +832,85 @@ final class _OpsRunner {
       totalBytesReceivedOnGround: _queue.totalUniqueBytesReceivedOnGround,
       duplicatePacketsIgnored: _queue.totalDuplicatePacketsIgnored,
       elapsedComputeMs: _sw.elapsedMicroseconds / 1000.0,
+      thermalViolations: List<OpsThermalViolationEpisode>.unmodifiable(_thermalViolations),
     );
+  }
+
+  /// Scans ahead across up to 600 s of the upcoming pass to detect whether the
+  /// azimuth crosses `0 -> 359 deg` CCW; if so and `aosAz + 360 <= 400`, pre-positions
+  /// the mount into the overlap sector (`aosAz + 360`) before AOS.
+  double _predictOptimalAosAzimuthDeg({
+    required DateTime passStartUtc,
+    required double aosAzimuthDeg,
+  }) {
+    var prevAz = aosAzimuthDeg;
+    var crossesNorthCcw = false;
+    for (var dt = 10; dt <= 600; dt += 10) {
+      final u = passStartUtc.add(Duration(seconds: dt));
+      final s = _prop.propagateAt(u, stepIndex: dt, tSecondsOverride: dt.toDouble());
+      final tr = StationGeometry.compute(
+        sample: s,
+        station: config.groundStation,
+        precomputedStationEcef: _stationEcef,
+      );
+      if (!tr.isVisible) break;
+      if (prevAz < 45.0 && tr.azimuthDeg > 315.0) {
+        crossesNorthCcw = true;
+        break;
+      }
+      prevAz = tr.azimuthDeg;
+    }
+    if (crossesNorthCcw && aosAzimuthDeg + 360.0 <= 400.0) {
+      return aosAzimuthDeg + 360.0;
+    }
+    return aosAzimuthDeg;
+  }
+
+  void _trackThermalViolations({
+    required int sec,
+    required DateTime utc,
+    required double tsDegC,
+    required List<String> warnings,
+  }) {
+    final activeLabels = <String>{};
+    for (final w in warnings) {
+      final label = w.split(':').first.trim();
+      activeLabels.add(label);
+      final cur = _activeThermal[label];
+      if (cur == null) {
+        _activeThermal[label] = (
+          startUtc: utc,
+          startSec: sec,
+          extremeDegC: tsDegC,
+        );
+      } else {
+        final isCold = w.contains('<');
+        _activeThermal[label] = (
+          startUtc: cur.startUtc,
+          startSec: cur.startSec,
+          extremeDegC: isCold
+              ? math.min(cur.extremeDegC, tsDegC)
+              : math.max(cur.extremeDegC, tsDegC),
+        );
+      }
+    }
+    final ended = _activeThermal.keys
+        .where((k) => !activeLabels.contains(k))
+        .toList(growable: false);
+    for (final k in ended) {
+      final v = _activeThermal.remove(k)!;
+      _thermalViolations.add(
+        OpsThermalViolationEpisode(
+          limitLabel: k,
+          startUtc: v.startUtc,
+          endUtc: utc,
+          startSeconds: v.startSec,
+          endSeconds: sec,
+          durationSeconds: sec - v.startSec,
+          extremeTempDegC: v.extremeDegC,
+        ),
+      );
+    }
   }
 
   ({Vector3 pos, Vector3 vel}) _targetInTeme(DateTime utc) {

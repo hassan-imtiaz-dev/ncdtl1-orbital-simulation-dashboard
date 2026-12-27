@@ -47,7 +47,7 @@ final class MissionOpsConfig {
     this.enableTargetPointFeedForward = true,
     this.attitudeSubStepSeconds = 0.1,
     this.decimationStrideSeconds = 120,
-    this.maxImagesPerRun = 12,
+    this.maxImagesPerRun,
     this.captureCooldownSeconds = 60,
     this.capturePreSlewOffNadirDeg = 42.0,
     this.initialBatteryEnergyWh = 18.0,
@@ -65,7 +65,7 @@ final class MissionOpsConfig {
   final bool enableTargetPointFeedForward;
   final double attitudeSubStepSeconds;
   final int decimationStrideSeconds;
-  final int maxImagesPerRun;
+  final int? maxImagesPerRun;
   final int captureCooldownSeconds;
   final double capturePreSlewOffNadirDeg;
   final double initialBatteryEnergyWh;

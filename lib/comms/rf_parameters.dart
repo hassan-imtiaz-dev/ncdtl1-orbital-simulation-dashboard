@@ -55,24 +55,34 @@ final class ComponentBandEvidence {
       );
     }
 
-    bool hasFreq(SpacecraftComponent? c, String needle) {
+    bool hasVhfSupport(SpacecraftComponent? c) {
       if (c == null) return false;
-      final blob = '${c.notes} ${c.limits} ${c.ports.map((p) => p.voltageRange).join(' ')}';
-      return blob.contains(needle);
+      final blob =
+          '${c.source} ${c.notes} ${c.limits} ${c.ports.map((p) => p.voltageRange).join(' ')}';
+      return blob.contains('145.9') || blob.contains('145.8-146');
+    }
+
+    bool hasUhfSupport(SpacecraftComponent? c) {
+      if (c == null) return false;
+      final blob =
+          '${c.source} ${c.notes} ${c.limits} ${c.ports.map((p) => p.voltageRange).join(' ')}';
+      return blob.contains('437') || blob.contains('435-438');
     }
 
     final c09 = cfg.byId('C09');
     final c10 = cfg.byId('C10');
-    final c09Vhf = hasFreq(c09, '145.9');
-    final c09Uhf = hasFreq(c09, '437');
-    final c10Vhf = hasFreq(c10, '145.9');
-    final c10Uhf = hasFreq(c10, '437');
+    final c09Vhf = hasVhfSupport(c09);
+    final c09Uhf = hasUhfSupport(c09);
+    final c10Vhf = hasVhfSupport(c10);
+    final c10Uhf = hasUhfSupport(c10);
 
     final notes = <String>[
+      if (c09Vhf && c09Uhf)
+        'C09 TRXVU verified via ISIS-CDP-DSH-0001: VHF uplink 145.8-146 MHz (order option), UHF downlink 435-438 MHz (order option).',
       if (!c09Vhf || !c10Vhf)
-        'C09/C10 component JSONs lack verified 145.9 MHz VHF uplink support (s46).',
+        'VHF 145.9 MHz uplink evidence missing for: ${[if (!c09Vhf) 'C09', if (!c10Vhf) 'C10'].join(', ')} (s46).',
       if (!c09Uhf || !c10Uhf)
-        'C09/C10 component JSONs lack verified 437 MHz UHF downlink & connector support (s46, ISS-10).',
+        'UHF 437.0 MHz downlink & connector evidence missing for: ${[if (!c09Uhf) 'C09', if (!c10Uhf) 'C10'].join(', ')} (s46, ISS-10).',
     ];
     return ComponentBandEvidence(
       c09Supports145_9Mhz: c09Vhf,

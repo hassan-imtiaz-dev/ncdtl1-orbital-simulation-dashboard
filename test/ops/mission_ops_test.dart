@@ -207,10 +207,12 @@ void main() {
         spacecraftConfig: sc,
       );
 
-      expect(res.bandEvidence.c09Supports437Mhz, isFalse);
-      expect(res.bandEvidence.c09Supports145_9Mhz, isFalse);
+      expect(res.bandEvidence.c09Supports437Mhz, isTrue);
+      expect(res.bandEvidence.c09Supports145_9Mhz, isTrue);
       expect(res.bandEvidence.c10Supports437Mhz, isFalse);
       expect(res.bandEvidence.c10Supports145_9Mhz, isFalse);
+      expect(res.bandEvidence.downlinkVerified, isFalse);
+      expect(res.bandEvidence.uplinkVerified, isFalse);
       expect(res.passes, isNotEmpty);
       expect(res.cmdUplinkClosedPassCount, 0);
       expect(res.hkDownlinkClosedPassCount, 0);
