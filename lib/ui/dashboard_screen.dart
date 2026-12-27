@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:orbital_simulation_dashboard/core/models/simulation_models.dart';
 import 'package:orbital_simulation_dashboard/export/file_saver.dart';
+import 'package:orbital_simulation_dashboard/export/mission_ops_exporter.dart';
 import 'package:orbital_simulation_dashboard/export/simulation_exporter.dart';
 import 'package:orbital_simulation_dashboard/export/spacecraft_exporter.dart';
 import 'package:orbital_simulation_dashboard/ui/bus/bus_providers.dart';
@@ -10,6 +11,8 @@ import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_providers.da
 import 'package:orbital_simulation_dashboard/ui/designer/spacecraft_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/globe_3d/globe_3d_widget.dart';
 import 'package:orbital_simulation_dashboard/ui/map_2d/world_map_2d_widget.dart';
+import 'package:orbital_simulation_dashboard/ui/ops/mission_ops_providers.dart';
+import 'package:orbital_simulation_dashboard/ui/ops/mission_ops_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/optimizer/optimizer_tab.dart';
 import 'package:orbital_simulation_dashboard/ui/panels/events_and_analysis_panel.dart';
 import 'package:orbital_simulation_dashboard/ui/panels/orbit_editor_panel.dart';
@@ -32,13 +35,19 @@ enum _ExportChoice {
   busEventLogCsv,
   busConfigJson,
   busVtResultsCsv,
+  opsPassesCsv,
+  opsCapturesCsv,
+  opsThermalCsv,
+  opsTelemetryCsv,
+  opsSummaryJson,
 }
 
 enum _DashboardTab {
   orbit('Orbit Simulation'),
   spacecraft('Spacecraft'),
   optimizer('Optimizer'),
-  bus('Bus Simulator');
+  bus('Bus Simulator'),
+  ops('Mission Ops');
 
   const _DashboardTab(this.label);
   final String label;
@@ -139,6 +148,56 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             BusTabExports.buildVtResultsCsv(bus),
             'text/csv',
           );
+        case _ExportChoice.opsPassesCsv:
+          final opsRes = ref.read(missionOpsProvider).result;
+          if (opsRes == null) {
+            throw StateError('Run Mission Ops simulation first.');
+          }
+          fileSpec = (
+            'ncdtl1_t04_passes.csv',
+            MissionOpsExporter.passesToCsv(opsRes),
+            'text/csv',
+          );
+        case _ExportChoice.opsCapturesCsv:
+          final opsRes = ref.read(missionOpsProvider).result;
+          if (opsRes == null) {
+            throw StateError('Run Mission Ops simulation first.');
+          }
+          fileSpec = (
+            'ncdtl1_t04_captures.csv',
+            MissionOpsExporter.capturesToCsv(opsRes),
+            'text/csv',
+          );
+        case _ExportChoice.opsThermalCsv:
+          final opsRes = ref.read(missionOpsProvider).result;
+          if (opsRes == null) {
+            throw StateError('Run Mission Ops simulation first.');
+          }
+          fileSpec = (
+            'ncdtl1_t04_thermal_violations.csv',
+            MissionOpsExporter.thermalViolationsToCsv(opsRes),
+            'text/csv',
+          );
+        case _ExportChoice.opsTelemetryCsv:
+          final opsRes = ref.read(missionOpsProvider).result;
+          if (opsRes == null) {
+            throw StateError('Run Mission Ops simulation first.');
+          }
+          fileSpec = (
+            'ncdtl1_t04_telemetry_decimated.csv',
+            MissionOpsExporter.telemetryDecimatedToCsv(opsRes),
+            'text/csv',
+          );
+        case _ExportChoice.opsSummaryJson:
+          final opsRes = ref.read(missionOpsProvider).result;
+          if (opsRes == null) {
+            throw StateError('Run Mission Ops simulation first.');
+          }
+          fileSpec = (
+            'ncdtl1_t04_summary.json',
+            MissionOpsExporter.summaryToJson(opsRes),
+            'application/json',
+          );
         default:
           if (sim == null) {
             throw StateError('Orbit simulation not loaded yet.');
@@ -231,7 +290,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   ),
                   Text(
-                    'NCGSA CubeSat Digital Twin Laboratory • Tasks 01, 02 & 03',
+                    'NCGSA CubeSat Digital Twin Laboratory • Tasks 01–04',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
                   ),
@@ -241,7 +300,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ],
         ),
         actions: [
-          if (width >= 1240)
+          if (width >= 1360)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: SegmentedButton<_DashboardTab>(
@@ -261,6 +320,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   ButtonSegment<_DashboardTab>(
                     value: _DashboardTab.bus,
                     label: Text('Bus Simulator', key: Key('tab-bus')),
+                  ),
+                  ButtonSegment<_DashboardTab>(
+                    value: _DashboardTab.ops,
+                    label: Text('Mission Ops', key: Key('tab-ops')),
                   ),
                 ],
                 selected: <_DashboardTab>{_activeTab},
@@ -372,6 +435,27 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   value: _ExportChoice.busVtResultsCsv,
                   child: Text('Export Bus VT Results (CSV)'),
                 ),
+                PopupMenuDivider(),
+                PopupMenuItem(
+                  value: _ExportChoice.opsPassesCsv,
+                  child: Text('Export T04 Passes (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.opsCapturesCsv,
+                  child: Text('Export T04 Captures (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.opsThermalCsv,
+                  child: Text('Export T04 Thermal Violations (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.opsTelemetryCsv,
+                  child: Text('Export T04 Telemetry (CSV)'),
+                ),
+                PopupMenuItem(
+                  value: _ExportChoice.opsSummaryJson,
+                  child: Text('Export T04 Summary (JSON)'),
+                ),
               ],
               child: Container(
                 margin: const EdgeInsets.only(right: 14, top: 8, bottom: 8),
@@ -401,35 +485,42 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
       body: Column(
         children: [
-          if (width < 1240)
+          if (width < 1360)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-              child: SegmentedButton<_DashboardTab>(
-                segments: const [
-                  ButtonSegment<_DashboardTab>(
-                    value: _DashboardTab.orbit,
-                    label: Text('Orbit', key: Key('tab-orbit')),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: SegmentedButton<_DashboardTab>(
+                  segments: const [
+                    ButtonSegment<_DashboardTab>(
+                      value: _DashboardTab.orbit,
+                      label: Text('Orbit', key: Key('tab-orbit')),
+                    ),
+                    ButtonSegment<_DashboardTab>(
+                      value: _DashboardTab.spacecraft,
+                      label: Text('Spacecraft', key: Key('tab-spacecraft')),
+                    ),
+                    ButtonSegment<_DashboardTab>(
+                      value: _DashboardTab.optimizer,
+                      label: Text('Optimizer', key: Key('tab-optimizer')),
+                    ),
+                    ButtonSegment<_DashboardTab>(
+                      value: _DashboardTab.bus,
+                      label: Text('Bus Sim', key: Key('tab-bus')),
+                    ),
+                    ButtonSegment<_DashboardTab>(
+                      value: _DashboardTab.ops,
+                      label: Text('Mission Ops', key: Key('tab-ops')),
+                    ),
+                  ],
+                  selected: <_DashboardTab>{_activeTab},
+                  onSelectionChanged: (sel) =>
+                      setState(() => _activeTab = sel.first),
+                  style: ButtonStyle(
+                    visualDensity: VisualDensity.compact,
+                    textStyle: WidgetStateProperty.all(const TextStyle(fontSize: 11)),
                   ),
-                  ButtonSegment<_DashboardTab>(
-                    value: _DashboardTab.spacecraft,
-                    label: Text('Spacecraft', key: Key('tab-spacecraft')),
-                  ),
-                  ButtonSegment<_DashboardTab>(
-                    value: _DashboardTab.optimizer,
-                    label: Text('Optimizer', key: Key('tab-optimizer')),
-                  ),
-                  ButtonSegment<_DashboardTab>(
-                    value: _DashboardTab.bus,
-                    label: Text('Bus Sim', key: Key('tab-bus')),
-                  ),
-                ],
-                selected: <_DashboardTab>{_activeTab},
-                onSelectionChanged: (sel) =>
-                    setState(() => _activeTab = sel.first),
-                style: ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  textStyle: WidgetStateProperty.all(const TextStyle(fontSize: 11)),
                 ),
               ),
             ),
@@ -449,6 +540,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 },
               ),
               _DashboardTab.bus => const BusSimulatorTab(),
+              _DashboardTab.ops => const MissionOpsTab(),
             },
           ),
         ],
