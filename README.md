@@ -189,3 +189,22 @@ All constants live in [lib/core/constants/mission_constants.dart](lib/core/const
 - Simulated Pakistan optical payload scheduling & footprint acquisition with `C11` KissCAM FOV (`D08-A`/`D05-B`), cloud/sunlit gating, and onboard storage queue management.
 - Time-varying RF downlink budget, packetization, and imagery queue drain over real `IST-GS-01` passes (`D05-C`).
 - End-to-end OBSW mission-mode state machine (`SAFE`, `NOMINAL`, `IMAGING`, `DOWNLINK`) with finalized `D07` `DIF-01..08` telemetry/telecommand contracts.
+
+---
+
+## Task 04: Optical Payload, RF/TT&C, IST-GS-01 & 14-Day Mission Operations (`D04-A..E`)
+
+- **Mission Ops Tab**: 5th top-level dashboard tab (`Mission Ops`) with committed-result playback cursor, `EVIDENCE` vs `FEASIBLE_TEST` selector, spacecraft antenna pattern selector (`dipoleZ` vs `isotropicZeroDbi` **A**), optical camera profile (`XCAM C3D` ref vs `C11`), `TARGET_POINT` rate feed-forward toggle, 3D IST-GS-01 facility viewer (`GS-ANT`..`GS-PC`), synthetic image & `64 B` chunk reassembly view (`SHA-256`), and CSV/JSON exports.
+- **Headless 14-Day (`1,209,600 s @ 1 s`) CLI Simulation & PDF Report**:
+  ```powershell
+  dart run tool/run_14day_mission.dart
+  optimizer\.venv\Scripts\python.exe tool\generate_task04_report_pdf.py
+  flutter test test/task04_report_test.dart
+  ```
+- **Verified Component Evidence & Honest Accounting**:
+  - **C09 TRXVU**: Confirmed via `ISIS-CDP-DSH-0001` (`VHF` uplink `145.8-146 MHz` covering `145.9 MHz`, `UHF` downlink `435-438 MHz` covering `437 MHz`; band is an order option and applies to `C09`).
+  - **C10 Antenna**: Still unverified (no datasheet recorded); `EVIDENCE` mode honestly blocks all 41 passes.
+  - **C11 -> XCAM C3D Reference Optics**: Swapping `C11` (`10 g`) for `XCAM C3D` (`85 g`, **A**) raises known mass to `1268.5 g` and reserve-adjusted balance to `-98.5 g` (**D**).
+  - **C02 Cold Limit Excursions (`ISS-28`)**: Structure `Ts` violates the `C02 EPS` `-20.0 degC` cold limit down to `-23.40 degC` (`173,089 s` in `EVIDENCE`, `124,210 s` in `FEASIBLE_TEST`); limits are preserved and never hidden.
+  - **Ground Rotator AOS Pre-Positioning & Side-Lobe Floor (`ISS-29`)**: Choosing the non-wrapping `[0, 400]` azimuth at AOS eliminates North-crossing cable wraps on 7 of 9 affected passes (`0 s` negative UL margin across all 41 passes); off-beam Yagi loss uses a `20.0 dB` side-lobe floor (**A**) instead of unbounded `12*(theta/beta)^2` outside the main lobe.
+- **Submission Bundle (`docs/submission_task04/`)**: [NCDTL1_Task04_Engineering_Report.pdf](docs/submission_task04/NCDTL1_Task04_Engineering_Report.pdf), [demo_checklist_task04.md](docs/submission_task04/demo_checklist_task04.md), [SUBMISSION04.md](docs/submission_task04/SUBMISSION04.md), and [docs/submission_task04/logs/](docs/submission_task04/logs/).
