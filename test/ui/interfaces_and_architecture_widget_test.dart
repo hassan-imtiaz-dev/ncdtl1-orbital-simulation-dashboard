@@ -7,7 +7,7 @@ void main() {
   testWidgets('Spacecraft tab renders interactive architecture, ICD, DIF-01..08, and Issue Register', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(1600, 4800);
+    tester.view.physicalSize = const Size(1600, 6400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -37,7 +37,8 @@ void main() {
       find.text('Camera (Active Subsystem)'),
       findsOneWidget,
     );
-    expect(find.textContaining('C11 ×1: MVP Aerospace KissCAM V2.0'), findsOneWidget);
+    expect(find.textContaining('C3D ×1: XCAM C3D Optical Payload'), findsOneWidget);
+    expect(find.textContaining('C11 ×0: MVP Aerospace KissCAM V2.0'), findsOneWidget);
 
     // Verify DIF-01..08 and seeded + auto-generated issues are visible
     expect(find.text('DIF-01'), findsOneWidget);

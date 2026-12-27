@@ -126,21 +126,26 @@ void main() {
       );
     });
 
-    test('Issue register loads 29 seeded items (12 T02 + 10 T03 + 7 T04) and auto-generates fit and skipped-test issues', () async {
+    test('Issue register loads 33 seeded items (12 T02 + 10 T03 + 11 T04) and auto-generates fit and skipped-test issues', () async {
       final seeded =
           await IssueRegisterService.loadFromFile('docs/issue_register.csv');
-      expect(seeded.length, 29);
+      expect(seeded.length, 33);
       expect(seeded.any((i) => i.id == 'ISS-12'), isTrue);
       expect(seeded.any((i) => i.id == 'ISS-13'), isTrue);
       expect(seeded.any((i) => i.id == 'ISS-22'), isTrue);
       expect(seeded.any((i) => i.id == 'ISS-23'), isTrue);
       expect(seeded.any((i) => i.id == 'ISS-28'), isTrue);
-      expect(seeded.any((i) => i.id == 'ISS-29'), isTrue);
+      expect(seeded.any((i) => i.id == 'ISS-30'), isTrue);
+      expect(seeded.any((i) => i.id == 'ISS-33'), isTrue);
 
       final cfg =
           await ComponentLibraryLoader.loadFromDirectory('assets/components');
       final placed = AssemblyLayoutBuilder.build(cfg);
       final fit = AssemblyFitChecker.evaluate(placed);
+      expect(
+        fit.overlaps.any((o) => o.instanceA == 'C3D-1' || o.instanceB == 'C3D-1'),
+        isTrue,
+      );
 
       final combined =
           IssueRegisterService.buildCombined(seeded: seeded, fit: fit);

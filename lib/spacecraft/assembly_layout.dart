@@ -256,7 +256,20 @@ abstract final class AssemblyLayoutBuilder {
           ty: 0.0,
           tz: -48.25,
           explode: (0.0, 0.0, -1.15),
-          note: 'Mounted on -Z (Nadir) face with lens boresight along -Z.',
+          note: 'Mounted on -Z (Nadir) face with lens boresight along -Z (L02 fixture).',
+        );
+
+      case 'C3D':
+        // XCAM C3D (95 x 91 x 27 mm) flush at -Z Nadir face: tz = -56.75 + 13.5 = -43.25 mm
+        // Consumes Z=[-56.75, -29.75] mm, shrinking remaining ADCS bay to 25.65 mm (collisions NOT hidden).
+        return _solid(
+          instId: instId,
+          c: c,
+          tx: 0.0,
+          ty: 0.0,
+          tz: -43.25,
+          explode: (0.0, 0.0, -1.15),
+          note: 'Adopted XCAM C3D mounted on -Z (Nadir) face (95x91x27 mm, boresight -Z).',
         );
 
       case 'C06':

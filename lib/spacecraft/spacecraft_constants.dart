@@ -9,7 +9,9 @@ abstract final class SpacecraftConstants {
   static const double targetTotalMassG = 1300.0;
   static const double massReservePercent = 10.0;
   static const double massReserveG = targetTotalMassG * (massReservePercent / 100.0); // 130.0 g
-  static const double benchmarkKnownMassG = 1193.5;
+  static const double benchmarkKnownMassG = 1193.5; // L02 fixture (C11)
+  static const double adoptedC3dKnownMassG = 1268.5; // Task 04 adopted flight camera (C3D)
+  static const double adoptedC3dMassBalanceG = -98.5; // 1300 - 130 - 1268.5
 
   static const double envelopeXMm = 100.0;
   static const double envelopeYMm = 100.0;
@@ -39,8 +41,11 @@ abstract final class SpacecraftConstants {
   // ---------------------------------------------------------------------------
   // Data Budget Fixture (L02 s26)
   // ---------------------------------------------------------------------------
-  static const int cameraPixelsX = 1280;
+  static const int cameraPixelsX = 1280; // L02 fixture (C11: 1280x960)
   static const int cameraPixelsY = 960;
+  static const int c3dPixelsX = 1280; // Adopted flight camera XCAM C3D (1280x1024)
+  static const int c3dPixelsY = 1024;
+  static const double c3dPeakPowerW = 0.845;
   static const int cameraBytesPerPixelB = 1;
   static const int radioBitrateBps = 9600;
   static const double radioProtocolEfficiency = 0.60;

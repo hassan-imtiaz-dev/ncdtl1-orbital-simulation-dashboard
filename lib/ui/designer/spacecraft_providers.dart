@@ -35,11 +35,20 @@ class SpacecraftConfigNotifier extends Notifier<AsyncValue<SpacecraftConfig>> {
         jsonStrings
             .add(await rootBundle.loadString('assets/components/$file'));
       }
-      final cfg = ComponentLibraryLoader.loadFromJsonStrings(jsonStrings);
+      final cfg = ComponentLibraryLoader.loadFromJsonStrings(
+        jsonStrings,
+        cameraPreset: SpacecraftCameraPreset.flightC3d,
+      );
       state = AsyncValue<SpacecraftConfig>.data(cfg);
     } catch (e, st) {
       state = AsyncValue<SpacecraftConfig>.error(e, st);
     }
+  }
+
+  void setCameraPreset(SpacecraftCameraPreset preset) {
+    final current = state.asData?.value;
+    if (current == null) return;
+    state = AsyncValue<SpacecraftConfig>.data(current.withCameraPreset(preset));
   }
 
   void setComponentQuantity(String componentId, int quantity) {
@@ -130,13 +139,17 @@ final dataBudgetInputProvider =
 );
 
 final dataBudgetResultProvider = Provider<DataBudgetResult>((ref) {
-  final input = ref.watch(dataBudgetInputProvider);
+  final cfg = ref.watch(spacecraftConfigProvider).asData?.value;
+  final rawInput = ref.watch(dataBudgetInputProvider);
+  final effectiveInput = cfg == null
+      ? rawInput
+      : DataBudgetInput.forSpacecraftConfig(cfg, base: rawInput);
   final sim = ref.watch(simulationProvider).asData?.value;
   final durations =
       sim?.passes.map((p) => p.durationSeconds).toList(growable: false);
 
   return DataBudgetCalculator.compute(
-    input,
+    effectiveInput,
     t01PassDurationsS: durations,
   );
 });

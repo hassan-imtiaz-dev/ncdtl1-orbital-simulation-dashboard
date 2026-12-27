@@ -7,9 +7,10 @@ import 'package:orbital_simulation_dashboard/spacecraft/models/component_models.
 
 void main() {
   group('Component Library & Schema Validation (Milestone 2)', () {
-    test('loads all 12 component JSONs with valid schema, nulls, and unique instance IDs', () async {
-      final config =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    test('L02 fixture loads all 12 component JSONs with valid schema, nulls, and unique instance IDs', () async {
+      final config = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
 
       expect(config.components.length, 12);
       final ids = config.components.map((c) => c.componentId).toSet();
@@ -61,6 +62,16 @@ void main() {
       final c10 = config.byId('C10')!;
       expect(c10.massG.value, 90.0);
       expect(c10.massG.status, DataStatus.provisional);
+    });
+
+    test('Flight configuration adopts C3D (qty=1) with C11 kept at qty=0 and valid schema', () async {
+      final flight =
+          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      expect(flight.components.length, 13);
+      expect(flight.byId('C3D')!.quantity, 1);
+      expect(flight.byId('C3D')!.massG.value, 85.0);
+      expect(flight.byId('C11')!.quantity, 0);
+      expect(flight.activeCamera?.componentId, 'C3D');
     });
 
     test('rejects unknown encoded as 0 and duplicate instance IDs', () async {

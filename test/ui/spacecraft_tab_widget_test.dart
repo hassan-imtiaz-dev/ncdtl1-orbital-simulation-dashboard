@@ -20,15 +20,23 @@ void main() {
     await tester.tap(find.byKey(const Key('tab-spacecraft')));
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    // Baseline checks (all visible on 1600x2400 surface without scrolling)
+    // Default flight configuration adopts XCAM C3D (-98.5 g mass balance)
     expect(find.text('MASS BUDGET (L02 s23-s24)'), findsOneWidget);
     expect(find.text('VOLUME BUDGET (1U ENVELOPE)'), findsOneWidget);
     expect(find.text('POWER & ENERGY BALANCE (L02 s25)'), findsOneWidget);
     expect(find.text('DATA & DOWNLINK BUDGET (L02 s26)'), findsOneWidget);
     expect(find.text('RF LINK BUDGET (L02 s27)'), findsOneWidget);
 
+    expect(find.text('1268.5 g'), findsOneWidget);
+    expect(find.text('-98.5 g'), findsOneWidget);
+    expect(find.text('1310720 B'), findsOneWidget);
+
+    // Switch to named L02 Fixture (C11) -> restores 1193.5 g / -23.5 g / 1228800 B
+    await tester.tap(find.byKey(const Key('preset-l02-fixture')));
+    await tester.pump();
     expect(find.text('1193.5 g'), findsOneWidget);
     expect(find.text('-23.5 g'), findsOneWidget);
+    expect(find.text('1228800 B'), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const Key('wheel-qty-text'))).data, '3');
 
     // Increment reaction wheels 3 -> 4 (+60 g => 1253.5 g)
@@ -45,11 +53,11 @@ void main() {
     expect(find.text('1133.5 g'), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const Key('wheel-qty-text'))).data, '2');
 
-    // Reset to defaults restores 3 wheels and 1193.5 g
+    // Reset to defaults restores Flight Config (C3D, 3 wheels, 1268.5 g)
     await tester.tap(find.byKey(const Key('reset-spacecraft-btn')));
     await tester.pump();
-    expect(find.text('1193.5 g'), findsOneWidget);
-    expect(find.text('-23.5 g'), findsOneWidget);
+    expect(find.text('1268.5 g'), findsOneWidget);
+    expect(find.text('-98.5 g'), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const Key('wheel-qty-text'))).data, '3');
   });
 }

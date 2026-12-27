@@ -315,33 +315,88 @@ enum BatteryVariant {
   final DataStatus status;
 }
 
+/// Named spacecraft camera/configuration presets.
+enum SpacecraftCameraPreset {
+  flightC3d('Flight (XCAM C3D)'),
+  l02Fixture('L02 Fixture (C11)');
+
+  const SpacecraftCameraPreset(this.label);
+  final String label;
+}
+
 /// Shared spacecraft configuration state consumed by budgets and the 3D assembly.
 final class SpacecraftConfig {
   const SpacecraftConfig({
     required this.components,
     required this.defaultQuantities,
     this.batteryVariant = BatteryVariant.baseline22_5Wh,
+    this.cameraPreset = SpacecraftCameraPreset.flightC3d,
   });
 
-  factory SpacecraftConfig.fromLibrary(List<SpacecraftComponent> library) {
+  factory SpacecraftConfig.fromLibrary(
+    List<SpacecraftComponent> library, {
+    SpacecraftCameraPreset cameraPreset = SpacecraftCameraPreset.flightC3d,
+  }) {
     final defaults = <String, int>{
       for (final c in library) c.componentId: c.quantity,
     };
     return SpacecraftConfig(
       components: List<SpacecraftComponent>.unmodifiable(library),
       defaultQuantities: Map<String, int>.unmodifiable(defaults),
+      cameraPreset: cameraPreset,
     );
   }
 
   final List<SpacecraftComponent> components;
   final Map<String, int> defaultQuantities;
   final BatteryVariant batteryVariant;
+  final SpacecraftCameraPreset cameraPreset;
 
   SpacecraftComponent? byId(String componentId) {
     for (final c in components) {
       if (c.componentId == componentId) return c;
     }
     return null;
+  }
+
+  SpacecraftComponent? get activeCamera {
+    final c3d = byId('C3D');
+    if (c3d != null && c3d.quantity > 0) return c3d;
+    final c11 = byId('C11');
+    if (c11 != null && c11.quantity > 0) return c11;
+    return c3d ?? c11;
+  }
+
+  SpacecraftConfig withCameraPreset(SpacecraftCameraPreset preset) {
+    final updated = components.map((c) {
+      if (preset == SpacecraftCameraPreset.flightC3d) {
+        if (c.componentId == 'C3D') return c.withQuantity(1);
+        if (c.componentId == 'C11') return c.withQuantity(0);
+      } else {
+        if (c.componentId == 'C11') return c.withQuantity(1);
+        if (c.componentId == 'C3D') return c.withQuantity(0);
+      }
+      return c;
+    }).toList(growable: false);
+
+    return SpacecraftConfig(
+      components: List<SpacecraftComponent>.unmodifiable(updated),
+      defaultQuantities: defaultQuantities,
+      batteryVariant: batteryVariant,
+      cameraPreset: preset,
+    );
+  }
+
+  /// Returns a strict 12-component L02 fixture view (excluding C3D, activating C11=1).
+  SpacecraftConfig asStrictL02Fixture() {
+    final filtered = components
+        .where((c) => c.componentId != 'C3D')
+        .map((c) => c.componentId == 'C11' ? c.withQuantity(1) : c)
+        .toList(growable: false);
+    return SpacecraftConfig.fromLibrary(
+      filtered,
+      cameraPreset: SpacecraftCameraPreset.l02Fixture,
+    );
   }
 
   SpacecraftConfig withComponentQuantity(String componentId, int quantity) {
@@ -352,6 +407,7 @@ final class SpacecraftConfig {
       components: List<SpacecraftComponent>.unmodifiable(updated),
       defaultQuantities: defaultQuantities,
       batteryVariant: batteryVariant,
+      cameraPreset: cameraPreset,
     );
   }
 
@@ -360,6 +416,7 @@ final class SpacecraftConfig {
         components: components,
         defaultQuantities: defaultQuantities,
         batteryVariant: variant,
+        cameraPreset: cameraPreset,
       );
 
   SpacecraftConfig resetToDefaults() {
@@ -371,6 +428,7 @@ final class SpacecraftConfig {
       components: List<SpacecraftComponent>.unmodifiable(restored),
       defaultQuantities: defaultQuantities,
       batteryVariant: BatteryVariant.baseline22_5Wh,
+      cameraPreset: SpacecraftCameraPreset.flightC3d,
     );
   }
 }

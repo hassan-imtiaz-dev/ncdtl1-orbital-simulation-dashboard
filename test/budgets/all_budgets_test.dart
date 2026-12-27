@@ -17,8 +17,9 @@ void main() {
     late SpacecraftConfig config;
 
     setUpAll(() async {
-      config =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      config = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
     });
 
     test('Volume budget matches ~625,838 mm3 (55.1%), flags unknowns as INCOMPLETE', () {

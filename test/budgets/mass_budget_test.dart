@@ -12,8 +12,9 @@ void main() {
     late SpacecraftConfig baseline;
 
     setUp(() async {
-      baseline =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      baseline = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
     });
 
     test('baseline matches 1193.5 g known mass, -23.5 g deficit, and incomplete status', () {

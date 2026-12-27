@@ -17,6 +17,7 @@ abstract final class SpacecraftExporter {
   ) {
     final buf = StringBuffer()
       ..writeln('# mission=NCDTL-1')
+      ..writeln('# camera_preset=${config.cameraPreset.name}')
       ..writeln('# status=${massBudget.statusLabel}')
       ..writeln('# target_mass_g=${massBudget.targetMassG.toStringAsFixed(1)}')
       ..writeln('# reserve_mass_g=${massBudget.reserveMassG.toStringAsFixed(1)}')
@@ -75,6 +76,7 @@ abstract final class SpacecraftExporter {
   ) =>
       const JsonEncoder.withIndent('  ').convert(<String, dynamic>{
         'mission': 'NCDTL-1',
+        'camera_preset': config.cameraPreset.name,
         'battery_variant': <String, dynamic>{
           'capacity_wh': config.batteryVariant.capacityWh,
           'label': config.batteryVariant.label,

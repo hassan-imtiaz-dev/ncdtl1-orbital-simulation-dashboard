@@ -105,13 +105,13 @@ abstract final class FunctionalArchitectureCatalog {
     ArchitectureBlock(
       id: ArchitectureBlockId.camera,
       title: 'Camera',
-      subtitle: 'KissCAM V2.0 (Optical Payload)',
+      subtitle: 'XCAM C3D (Adopted) / KissCAM (L02)',
       category: BlockCategory.spacecraftActive,
-      componentIds: <String>['C11'],
+      componentIds: <String>['C3D', 'C11'],
       physicalIcdIds: <String>['PICD-02', 'PICD-04'],
       digitalInterfaceIds: <String>['DIF-05', 'DIF-06'],
       functionalRole:
-          'Captures 1280x960 nadir optical images of Pakistan when imaging gates (off-nadir <= 30 deg, sun >= 10 deg) hold.',
+          'Adopted flight payload XCAM C3D (1280x1024, f=9.6 mm, 5.3 um, 85 g, I2C/SPI) captures Pakistan targets when imaging gates hold; C11 KissCAM retained as L02 fixture.',
     ),
     ArchitectureBlock(
       id: ArchitectureBlockId.radioAntenna,

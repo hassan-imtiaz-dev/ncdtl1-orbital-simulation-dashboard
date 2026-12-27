@@ -169,12 +169,16 @@ abstract final class PowerEnergyBudgetCalculator {
     final isLoadIncomplete = missingPowerIds.isNotEmpty;
     final isBatteryUnresolved =
         config.batteryVariant.status == DataStatus.unresolved;
+    final c3d = config.byId('C3D');
+    final c3dActive = c3d != null && c3d.quantity > 0;
 
     final warnings = <String>[
       'Static orbit-average energy balance only — NOT a propagated dynamic EPS simulation (deferred to Week 03).',
       'P_load (${effectiveInput.pLoadW.toStringAsFixed(2)} W) comes from the D05-C fixture, not from summing component powers '
           '(only C05 = ${knownSumW.toStringAsFixed(2)} W is known; ${missingPowerIds.length} active components lack average W).',
       'P_gen (${effectiveInput.pGenW.toStringAsFixed(2)} W) is DERIVED from the L02 s25 slide result (-0.237 Wh/orbit).',
+      if (c3dActive)
+        'XCAM C3D adopted: +${SpacecraftConstants.c3dPeakPowerW.toStringAsFixed(3)} W peak capture load (L04 s4-s12) is NOT included in the L02 1.83 W baseline (2.675 W peak before radio TX); continuous orbit-average power remains unresolved.',
     ];
 
     if (isDeficit) {

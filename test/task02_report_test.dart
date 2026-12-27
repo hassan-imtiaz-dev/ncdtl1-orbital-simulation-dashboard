@@ -18,8 +18,9 @@ import 'orbit/astropy_reference_harness.dart';
 
 void main() {
   test('Task 02 Final Acceptance & Task 01 Astropy Verification Report', () async {
-    final baseConfig =
-        await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    final baseConfig = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+      'assets/components',
+    );
 
     // -------------------------------------------------------------------------
     // Task 02 Benchmarks (L02 s23-s27)

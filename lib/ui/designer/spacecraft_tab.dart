@@ -140,16 +140,43 @@ class _SpacecraftHeaderBar extends ConsumerWidget {
                 ),
               ),
               Text(
-                'Candidate hardware (L02 s13-s17, not an approved flight BOM) • Unknown values stay null with status',
+                'Adopted Flight Camera: XCAM C3D (L04) • C11 KissCAM kept in L02 Fixture • Unknown values stay null',
                 style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
               ),
             ],
           ),
-          OutlinedButton.icon(
-            key: const Key('reset-spacecraft-btn'),
-            onPressed: () => resetAllSpacecraftAndBudgets(ref),
-            icon: const Icon(Icons.restart_alt, size: 16),
-            label: const Text('Reset to defaults'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              SegmentedButton<SpacecraftCameraPreset>(
+                segments: const [
+                  ButtonSegment<SpacecraftCameraPreset>(
+                    value: SpacecraftCameraPreset.flightC3d,
+                    label: Text('Flight (XCAM C3D)', key: Key('preset-flight-c3d')),
+                  ),
+                  ButtonSegment<SpacecraftCameraPreset>(
+                    value: SpacecraftCameraPreset.l02Fixture,
+                    label: Text('L02 Fixture (C11)', key: Key('preset-l02-fixture')),
+                  ),
+                ],
+                selected: <SpacecraftCameraPreset>{cfg.cameraPreset},
+                onSelectionChanged: (sel) => ref
+                    .read(spacecraftConfigProvider.notifier)
+                    .setCameraPreset(sel.first),
+                style: ButtonStyle(
+                  visualDensity: VisualDensity.compact,
+                  textStyle: WidgetStateProperty.all(const TextStyle(fontSize: 11)),
+                ),
+              ),
+              OutlinedButton.icon(
+                key: const Key('reset-spacecraft-btn'),
+                onPressed: () => resetAllSpacecraftAndBudgets(ref),
+                icon: const Icon(Icons.restart_alt, size: 16),
+                label: const Text('Reset to defaults'),
+              ),
+            ],
           ),
         ],
       ),
@@ -180,7 +207,7 @@ class _ComponentLibraryCard extends ConsumerWidget {
               SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'COMPONENT LIBRARY & INSTANCE BOM (C01..C11, AUX)',
+                  'COMPONENT LIBRARY & INSTANCE BOM (C01..C11, C3D, AUX)',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,

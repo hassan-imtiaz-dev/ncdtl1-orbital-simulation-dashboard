@@ -438,6 +438,13 @@ class _PowerBudgetPanelState extends ConsumerState<PowerBudgetPanel> {
             'Known Component Sum (C05 only)',
             '${power.knownComponentPowerSumW.toStringAsFixed(2)} W (${power.missingPowerComponentIds.length} unresolved)',
           ),
+          if (ref.watch(spacecraftConfigProvider).asData?.value.byId('C3D')?.quantity != null &&
+              ref.watch(spacecraftConfigProvider).asData!.value.byId('C3D')!.quantity > 0)
+            kvMetric(
+              'C3D Capture Peak (+L02 1.83 W)',
+              '+0.845 W (2.675 W peak)',
+              valueColor: const Color(0xFFF59E0B),
+            ),
           const SizedBox(height: 8),
           warningBannerList(power.warnings, severe: power.isDeficit),
         ],
@@ -613,7 +620,10 @@ class _DataBudgetPanelState extends ConsumerState<DataBudgetPanel> {
             ],
           ),
           const SizedBox(height: 8),
-          kvMetric('Raw Image (1280×960×${inp.bytesPerPixel} B)', _fmtData(data.rawImageBytes)),
+          kvMetric(
+            'Raw Image (${inp.pixelsX}×${inp.pixelsY}×${inp.bytesPerPixel} B)',
+            _fmtData(data.rawImageBytes),
+          ),
           kvMetric(
             'Pass Capacity (${inp.bitrateBps} bit/s, ${inp.passDurationS.toStringAsFixed(1)} s)',
             _fmtData(data.passCapacityBytes),

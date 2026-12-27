@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:orbital_simulation_dashboard/budgets/data_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/mass_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/power_energy_budget.dart';
+import 'package:orbital_simulation_dashboard/budgets/volume_budget.dart';
 import 'package:orbital_simulation_dashboard/bus/models/pd_controller.dart';
 import 'package:orbital_simulation_dashboard/bus/models/rigid_body.dart';
 import 'package:orbital_simulation_dashboard/bus/models/wheels.dart';
@@ -19,6 +23,8 @@ import 'package:orbital_simulation_dashboard/ops/data_queue.dart';
 import 'package:orbital_simulation_dashboard/payload/camera_profile.dart';
 import 'package:orbital_simulation_dashboard/payload/capture_controller.dart';
 import 'package:orbital_simulation_dashboard/payload/optical_geometry.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_checks.dart';
+import 'package:orbital_simulation_dashboard/spacecraft/assembly_layout.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/component_library_loader.dart';
 import 'package:vector_math/vector_math_64.dart';
 
@@ -196,12 +202,37 @@ void main() {
     obj5.receiveChunk(chunkIndex: 3, chunkBytes: corrupt);
     addRow('MIS-05', 'ack=${obj5.verifyAndAckDelivery()}', 'digest fail (false)', '-', !obj5.verifyAndAckDelivery());
 
-    // Mass delta C11 (10 g) -> XCAM C3D (85 g) check + C09 evidence check
+    // Adopted Flight Camera XCAM C3D vs L02 Fixture (C11) trade-off checks
     final sc = await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    final l02 = await ComponentLibraryLoader.loadL02FixtureFromDirectory('assets/components');
     final ev = ComponentBandEvidence.fromSpacecraftConfig(sc);
     final swap = CameraSwapMassImpact.evaluateC3dSwap();
+    final c3dMass = MassBudgetCalculator.compute(sc);
+    final c3dVol = VolumeBudgetCalculator.compute(sc);
+    final c3dPower = PowerEnergyBudgetCalculator.compute(
+      config: sc,
+      input: const PowerBudgetInput(mode: PowerBudgetMode.fixture),
+    );
+    final c3dData = DataBudgetCalculator.compute(
+      DataBudgetInput.forSpacecraftConfig(sc),
+    );
+    final c3dFit = AssemblyFitChecker.evaluate(AssemblyLayoutBuilder.build(sc));
+    final l02Mass = MassBudgetCalculator.compute(l02);
+    final l02Vol = VolumeBudgetCalculator.compute(l02);
+    final l02Data = DataBudgetCalculator.compute(
+      DataBudgetInput.forSpacecraftConfig(l02),
+    );
+
     addRow('SW-MASS', '${swap.swappedKnownMassG.toStringAsFixed(1)} g / ${swap.reserveAdjustedBalanceG.toStringAsFixed(1)} g', '1268.5 g / -98.5 g', 'exact',
-        swap.swappedKnownMassG == 1268.5 && swap.reserveAdjustedBalanceG == -98.5);
+        c3dMass.knownMassG == 1268.5 && c3dMass.reserveAdjustedBalanceG == -98.5 && l02Mass.knownMassG == 1193.5);
+    addRow('C3D-VOL', '${c3dVol.knownVolumeMm3.toStringAsFixed(2)} mm3 (${c3dVol.fillPercent.toStringAsFixed(2)}%)', '846332.65 mm3 (74.57%)', '0.1 mm3',
+        (c3dVol.knownVolumeMm3 - 846332.65).abs() <= 0.1 && (l02Vol.knownVolumeMm3 - 625837.65).abs() <= 1.0);
+    addRow('C3D-DATA', '${c3dData.rawImageBytes} B (${c3dData.passEquivalentsCeiling} passes)', '1310720 B (7 passes)', 'exact',
+        c3dData.rawImageBytes == 1310720 && c3dData.passEquivalentsCeiling == 7 && l02Data.rawImageBytes == 1228800);
+    addRow('C3D-PWR', 'peak +0.845W warned=${c3dPower.warnings.any((w) => w.contains("0.845"))}', '0.845 W peak disclosed', '-',
+        c3dPower.warnings.any((w) => w.contains('0.845')));
+    addRow('C3D-FIT', '${c3dFit.overlaps.length} AABB overlaps', 'conflicts reported (>0)', '-',
+        c3dFit.overlaps.any((o) => o.instanceA == 'C3D-1' || o.instanceB == 'C3D-1'));
     addRow('C09-EV', 'C09=${ev.c09Supports145_9Mhz}/${ev.c09Supports437Mhz} C10=${ev.c10Supports145_9Mhz}/${ev.c10Supports437Mhz}', 'true/true, false/false', '-',
         ev.c09Supports145_9Mhz && ev.c09Supports437Mhz && !ev.c10Supports145_9Mhz && !ev.c10Supports437Mhz);
 

@@ -104,9 +104,10 @@ void main() {
       expect(outside.isContainedIn(AssemblyLayoutBuilder.referenceEnvelope), isFalse);
     });
 
-    test('Baseline 3D assembly places unique orthogonal instances and reports real conflicts', () async {
-      final cfg =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    test('L02 fixture 3D assembly places unique orthogonal instances and reports real conflicts', () async {
+      final cfg = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
       final placed = AssemblyLayoutBuilder.build(cfg);
 
       // Unique instance IDs across all placed 3D objects

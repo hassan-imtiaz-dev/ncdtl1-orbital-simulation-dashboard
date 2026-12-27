@@ -163,20 +163,26 @@ abstract final class AssemblyFitChecker {
       }
     }
 
-    // 3. Camera nadir line-of-sight (-Z cone from C11-1 lens to nadir)
-    final camList =
-        solidCheckables.where((i) => i.component.componentId == 'C11').toList();
+    // 3. Camera nadir line-of-sight (-Z cone from active camera C3D-1 or C11-1 lens to nadir)
+    final camList = solidCheckables
+        .where(
+          (i) =>
+              i.component.componentId == 'C3D' ||
+              i.component.componentId == 'C11',
+        )
+        .toList();
     late final FitCheckItem losCheck;
     if (camList.isEmpty) {
       losCheck = const FitCheckItem(
         id: 'FIT-LOS',
         title: 'Camera Nadir Line-of-Sight (-Z)',
         status: FitCheckStatus.warning,
-        summary: 'No C11 camera instance active (qty = 0).',
-        details: 'Enable C11 to verify nadir cone clearance.',
+        summary: 'No camera instance active (C3D/C11 qty = 0).',
+        details: 'Enable C3D or C11 to verify nadir cone clearance.',
       );
     } else {
       final cam = camList.first;
+      final camId = cam.instanceId;
       final camBox = cam.worldAabb!;
       final lensZ = camBox.minZ; // -Z facing face
       final obstructions = <String>[];
@@ -200,18 +206,19 @@ abstract final class AssemblyFitChecker {
               title: 'Camera Nadir Line-of-Sight (-Z)',
               status: FitCheckStatus.pass,
               summary:
-                  'Clear -Z nadir cone from C11-1 (Z=${lensZ.toStringAsFixed(2)} mm); lens FOV open.',
-              details:
-                  'No solid instances intrude below lens nadir aperture (-Z). Stock wide-angle lens trade remains open in Issue Register.',
+                  'Clear -Z nadir cone from $camId (Z=${lensZ.toStringAsFixed(2)} mm); lens FOV open.',
+              details: cam.component.componentId == 'C3D'
+                  ? 'No solid instances protrude below XCAM C3D aperture (-Z); 38.92 x 31.57 deg FOV (f=9.6 mm) verified.'
+                  : 'No solid instances intrude below C11 lens nadir aperture (-Z). Stock wide-angle lens trade remains open in Issue Register.',
             )
           : FitCheckItem(
               id: 'FIT-LOS',
               title: 'Camera Nadir Line-of-Sight (-Z)',
               status: FitCheckStatus.fail,
               summary:
-                  'Nadir cone obstructed by ${obstructions.join(', ')}.',
+                  'Nadir cone below $camId obstructed by ${obstructions.join(', ')}.',
               details:
-                  'Components protrude into the -Z optical FOV cone below C11-1.',
+                  'Components protrude into the -Z optical FOV cone below $camId.',
             );
     }
 
@@ -363,6 +370,11 @@ abstract final class AssemblyFitChecker {
 
   static String _explainOverlap(PlacedInstance a, PlacedInstance b) {
     final ids = <String>{a.component.componentId, b.component.componentId};
+    if (ids.contains('C3D')) {
+      return 'Hardware 1U stack & bay depth conflict (C3D adoption): '
+          'XCAM C3D (95x91x27 mm, Z=[-56.75,-29.75] mm) consumes 10.0 mm more Z-height than C11 '
+          '(shrinking ADCS bay to 25.65 mm) and collides directly with ${ids.contains('C06') ? 'reaction wheels' : 'magnetorquers'} in the -Z bay.';
+    }
     if (ids.contains('C06') && ids.contains('C07')) {
       return 'Layout choice (repositionable within ADCS bay): '
           '${a.instanceId} and ${b.instanceId} interfere because the X-axis magnetorquer was placed at Y=-42 mm alongside the X/Y reaction wheels.';

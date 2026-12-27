@@ -1,0 +1,62 @@
+{
+  "component_id": "C3D",
+  "name": "XCAM C3D Optical Payload",
+  "manufacturer": "XCAM (L04 Reference)",
+  "subsystem": "Optical payload",
+  "quantity": 1,
+  "instance_ids": ["C3D-1"],
+  "parent_id": null,
+  "mass_g": {
+    "value": 85.0,
+    "unit": "g",
+    "status": "assumed",
+    "source": "L04 s4-s12, s45: 85 g reference flight camera adoption (replaces C11 10 g)"
+  },
+  "dimensions_mm": {
+    "x": 95.0,
+    "y": 91.0,
+    "z": 27.0,
+    "unit": "mm",
+    "status": "assumed",
+    "source": "L04 s4-s12: 95 x 91 x 27 mm"
+  },
+  "power": {
+    "avg_w": null,
+    "voltage_v": null,
+    "status": "unresolved",
+    "source": "L04 s4-s12: 0.845 W peak capture power; continuous orbit-average power pending imaging duty cycle / D05-C"
+  },
+  "ports": [
+    {
+      "name": "payload-i2c-spi",
+      "type": "digital",
+      "direction": "bidirectional",
+      "voltage_range": "I2C/SPI (3.3 V logic)",
+      "status": "assumed"
+    },
+    {
+      "name": "payload-power",
+      "type": "power",
+      "direction": "input",
+      "voltage_range": "0.845 W peak (supply rail TBD)",
+      "status": "unresolved"
+    }
+  ],
+  "limits": {
+    "resolution_px_x": 1280,
+    "resolution_px_y": 1024,
+    "pixel_pitch_um": 5.3,
+    "focal_length_mm": 9.6,
+    "f_number": 3.0,
+    "spectral_band_nm": "400-650",
+    "bit_depth": 8,
+    "peak_power_w": 0.845,
+    "sdram_bytes": 16000000,
+    "flash_bytes": 8000000,
+    "temp_min_degC": -25.0,
+    "temp_max_degC": 65.0
+  },
+  "geometry_level": 2,
+  "source": "L04 s4-s12, s45 (adopted flight camera)",
+  "notes": "Adopted flight optical payload replacing C11 KissCAM (C11 lacked focal length & pitch). Complete optics: 1280x1024, 5.3 um pitch, f=9.6 mm, f/3.0, 0.845 W peak, 85 g, 95x91x27 mm, 16 MB SDRAM, 8 MB flash, -25..+65 degC, I2C/SPI. Boresight toward nadir (-Z)."
+}

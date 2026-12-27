@@ -1,3 +1,4 @@
+import 'package:orbital_simulation_dashboard/spacecraft/models/component_models.dart';
 import 'package:orbital_simulation_dashboard/spacecraft/spacecraft_constants.dart';
 
 /// Data budget timing mode.
@@ -9,7 +10,7 @@ enum DataBudgetMode {
   final String label;
 }
 
-/// Inputs for camera image sizing, pass capacity, and queue estimation (L02 s26).
+/// Inputs for camera image sizing, pass capacity, and queue estimation (L02 s26 / L04 C3D).
 final class DataBudgetInput {
   const DataBudgetInput({
     this.mode = DataBudgetMode.fixture,
@@ -23,6 +24,19 @@ final class DataBudgetInput {
     this.queuedMessages = 10,
     this.bytesPerMessage = 256,
   });
+
+  /// Adapts sensor pixel resolution to the active camera in [config] (`C3D` `1280x1024` vs `L02 Fixture` `C11` `1280x960`).
+  factory DataBudgetInput.forSpacecraftConfig(
+    SpacecraftConfig config, {
+    DataBudgetInput base = const DataBudgetInput(),
+  }) {
+    final c3d = config.byId('C3D');
+    final useC3d = c3d != null && c3d.quantity > 0;
+    return base.copyWith(
+      pixelsX: useC3d ? SpacecraftConstants.c3dPixelsX : SpacecraftConstants.cameraPixelsX,
+      pixelsY: useC3d ? SpacecraftConstants.c3dPixelsY : SpacecraftConstants.cameraPixelsY,
+    );
+  }
 
   final DataBudgetMode mode;
   final int pixelsX;

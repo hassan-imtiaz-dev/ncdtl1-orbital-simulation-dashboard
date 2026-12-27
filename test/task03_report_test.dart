@@ -52,9 +52,10 @@ void main() {
     );
     expect(t01Metrics.passesAcceptance, isTrue);
 
-    // 4. Re-verify Task 02 mass benchmark & incomplete disclosure
-    final scCfg =
-        await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    // 4. Re-verify Task 02 L02 fixture mass benchmark & incomplete disclosure
+    final scCfg = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+      'assets/components',
+    );
     final mass = MassBudgetCalculator.compute(scCfg);
     expect(
       mass.knownMassG,

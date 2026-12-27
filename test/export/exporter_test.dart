@@ -73,9 +73,10 @@ void main() {
       );
     });
 
-    test('exports Task 02 Budgets CSV and Issue Register CSV with warnings', () async {
-      final cfg =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+    test('exports Task 02 Budgets CSV and Issue Register CSV with warnings (L02 fixture)', () async {
+      final cfg = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
       final mass = MassBudgetCalculator.compute(cfg);
       final volume = VolumeBudgetCalculator.compute(cfg);
       final power = PowerEnergyBudgetCalculator.compute(
@@ -122,8 +123,9 @@ void main() {
       final passesCsv = SimulationExporter.passesToCsv(state);
       expect(passesCsv, contains('# elevation_mask_deg=10.00'));
 
-      final cfg =
-          await ComponentLibraryLoader.loadFromDirectory('assets/components');
+      final cfg = await ComponentLibraryLoader.loadL02FixtureFromDirectory(
+        'assets/components',
+      );
       final mass = MassBudgetCalculator.compute(cfg);
       final volume = VolumeBudgetCalculator.compute(cfg);
       final power = PowerEnergyBudgetCalculator.compute(

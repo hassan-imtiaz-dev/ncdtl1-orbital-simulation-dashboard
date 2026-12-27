@@ -177,8 +177,8 @@ abstract final class ComponentLibraryLoader {
     return components;
   }
 
-  /// Loads and validates component JSON files using `manifest.json` inside
-  /// [directoryPath] (used by pure-Dart tests without Flutter AssetBundle).
+  /// Loads the current adopted flight configuration (`XCAM C3D` selected, `C11` qty 0)
+  /// using `manifest.json` inside [directoryPath].
   static Future<SpacecraftConfig> loadFromDirectory(String directoryPath) async {
     final manifestFile = File('$directoryPath/manifest.json');
     final manifestJson =
@@ -192,17 +192,35 @@ abstract final class ComponentLibraryLoader {
       rawRecords.add(decoded);
     }
     final components = validateLibrary(rawRecords);
-    return SpacecraftConfig.fromLibrary(components);
+    return SpacecraftConfig.fromLibrary(
+      components,
+      cameraPreset: SpacecraftCameraPreset.flightC3d,
+    );
+  }
+
+  /// Loads the named Task 02 "L02 fixture" (`C11` active at qty 1, excluding `C3D`;
+  /// preserves 1193.5 g known mass, -23.5 g balance, 625,837.65 mm^3 volume).
+  static Future<SpacecraftConfig> loadL02FixtureFromDirectory(
+    String directoryPath,
+  ) async {
+    final cfg = await loadFromDirectory(directoryPath);
+    return cfg.asStrictL02Fixture();
   }
 
   /// Loads and validates from pre-read JSON strings (used by Flutter UI via
   /// `rootBundle.loadString`).
-  static SpacecraftConfig loadFromJsonStrings(List<String> jsonStrings) {
+  static SpacecraftConfig loadFromJsonStrings(
+    List<String> jsonStrings, {
+    SpacecraftCameraPreset cameraPreset = SpacecraftCameraPreset.flightC3d,
+  }) {
     final rawRecords = jsonStrings
         .map((s) => jsonDecode(s) as Map<String, dynamic>)
         .toList(growable: false);
     final components = validateLibrary(rawRecords);
-    return SpacecraftConfig.fromLibrary(components);
+    return SpacecraftConfig.fromLibrary(
+      components,
+      cameraPreset: cameraPreset,
+    );
   }
 
   static Map<String, dynamic> _requireMap(Object? val, String path) {
