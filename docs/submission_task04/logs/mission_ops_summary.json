@@ -1,0 +1,114 @@
+{
+  "c09_c10_evidence": {
+    "c09_notes": "27 dBm TX; 9.6 kbps max reference.",
+    "c09_limits": {
+      "tx_power_dbm": 27.0,
+      "max_data_rate_bps": 9600
+    },
+    "c09_supports_437_mhz": false,
+    "c09_supports_145_9_mhz": false,
+    "c10_notes": "Nominal 0 dBi. Mounted on zenith (+Z) face. RF connector and band compatibility with C09 open.",
+    "c10_limits": {
+      "gain_dbi": 0.0,
+      "stowed_envelope_mm": [
+        98.0,
+        98.0,
+        7.0
+      ]
+    },
+    "c10_supports_437_mhz": false,
+    "c10_supports_145_9_mhz": false,
+    "evidence_notes": [
+      "C09/C10 component JSONs lack verified 145.9 MHz VHF uplink support (s46).",
+      "C09/C10 component JSONs lack verified 437 MHz UHF downlink & connector support (s46, ISS-10)."
+    ]
+  },
+  "evidence": {
+    "runtime_ms": 25897.574,
+    "evidence_mode": "evidence",
+    "sc_antenna_pattern": "dipoleZ",
+    "ist_passes": 41,
+    "cmd_uplink_closed_passes": 0,
+    "hk_downlink_closed_passes": 0,
+    "img_downlink_closed_passes": 0,
+    "pass_block_reasons": {
+      "EVIDENCE blocked: 145.9 MHz compatibility unverified in C09/C10 (s46)": 41,
+      "EVIDENCE blocked: 437 MHz compatibility unverified in C09/C10 (s46)": 41
+    },
+    "capture_opportunities": 82,
+    "capture_attempts": 13,
+    "capture_successes": 12,
+    "abort_counts_by_reason": {
+      "Boresight > 1 deg": 1
+    },
+    "images_generated": 12,
+    "images_delivered": 0,
+    "first_delivered_image": null,
+    "min_soc_pct": 77.09810699588174,
+    "safe_entries": 0,
+    "min_ts_degC": -23.400038125848454,
+    "max_ts_degC": 23.595471111304562,
+    "min_tb_degC": -18.02360480163145,
+    "max_tb_degC": 21.734178288980956,
+    "max_capture_pointing_error_deg": 0.28245233501195005,
+    "max_wheel_momentum_nms": 0.0001263962610445646,
+    "energy_conservation_residual_ratio": 3.5277646753853266e-12,
+    "total_bytes_generated": 15728640,
+    "total_bytes_downlinked": 0,
+    "total_bytes_received_on_ground": 0,
+    "duplicate_packets_ignored": 0,
+    "byte_balance_ok": true
+  },
+  "feasible_test": {
+    "runtime_ms": 31782.453,
+    "evidence_mode": "feasibleTest",
+    "sc_antenna_pattern": "isotropicZeroDbi",
+    "ist_passes": 41,
+    "cmd_uplink_closed_passes": 41,
+    "hk_downlink_closed_passes": 41,
+    "img_downlink_closed_passes": 41,
+    "pass_block_reasons": {
+      "Transient negative downlink margin (< 0 dB during mount slew lag)": 9,
+      "Transient negative uplink margin (< 0 dB during mount slew lag)": 8
+    },
+    "capture_opportunities": 82,
+    "capture_attempts": 13,
+    "capture_successes": 12,
+    "abort_counts_by_reason": {
+      "Boresight > 1 deg": 1
+    },
+    "images_generated": 12,
+    "images_delivered": 9,
+    "first_delivered_image": {
+      "image_id": "IMG-0001",
+      "capture_utc": "2026-11-23T04:18:07.000Z",
+      "delivery_utc": "2026-11-25T03:04:52.000Z",
+      "passes_used": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unique_bytes": 1310720,
+      "total_chunks": 20480,
+      "original_sha256": "a238fdcfca2d8527986b9212a27e4e12a9ae7daf3aa51540f52bec0d7b4b3e52",
+      "reconstructed_sha256": "a238fdcfca2d8527986b9212a27e4e12a9ae7daf3aa51540f52bec0d7b4b3e52",
+      "digest_matches": true
+    },
+    "min_soc_pct": 76.04504522440263,
+    "safe_entries": 0,
+    "min_ts_degC": -23.344891997246606,
+    "max_ts_degC": 23.595471111304562,
+    "min_tb_degC": -17.961989256665987,
+    "max_tb_degC": 21.734178288980956,
+    "max_capture_pointing_error_deg": 0.28245233501195005,
+    "max_wheel_momentum_nms": 0.0001263962610445646,
+    "energy_conservation_residual_ratio": 2.3794554965532154e-12,
+    "total_bytes_generated": 15728640,
+    "total_bytes_downlinked": 12039296,
+    "total_bytes_received_on_ground": 12039296,
+    "duplicate_packets_ignored": 0,
+    "byte_balance_ok": true
+  }
+}
