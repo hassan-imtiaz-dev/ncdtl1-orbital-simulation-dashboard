@@ -6,7 +6,8 @@ import 'package:vector_math/vector_math_64.dart';
 
 enum AttitudeTargetMode {
   fixedTarget('Fixed Inertial Hold'),
-  nadirTracking('Nadir Tracking (-Z nadir, +X vel perp)');
+  nadirTracking('Nadir Tracking (-Z nadir, +X vel perp)'),
+  targetPoint('TARGET_POINT (-Z to ground target, rate FF)');
 
   const AttitudeTargetMode(this.label);
   final String label;
@@ -60,6 +61,56 @@ abstract final class PdController {
 
     final omegaOrb = includeOrbitalRateFeedForward ? (vPerp.length / rNorm) : 0.0;
     return (qDesired: qd, wRefBodyRadS: Vector3(0.0, omegaOrb, 0.0));
+  }
+
+  /// Target-pointing desired attitude (`TARGET_POINT`, `L04`): body `-Z` points
+  /// toward the ECI ground target `(targetPosEciM - satPosEciM)` with exact
+  /// line-of-sight angular velocity feedforward `w_ref = R^T (los x v_rel / |los|^2)`.
+  static ({
+    BusQuaternion qDesired,
+    Vector3 wRefBodyRadS,
+    double losRateDegPerS,
+  }) targetPointDesired({
+    required Vector3 satPosEciM,
+    required Vector3 satVelEciMps,
+    required Vector3 targetPosEciM,
+    required Vector3 targetVelEciMps,
+    bool includeRateFeedForward = true,
+  }) {
+    final los = targetPosEciM - satPosEciM;
+    final losSq = los.length2;
+    if (losSq <= 1.0) {
+      return (
+        qDesired: BusQuaternion.identity(),
+        wRefBodyRadS: Vector3.zero(),
+        losRateDegPerS: 0.0,
+      );
+    }
+
+    // Body +Z is opposite to -Z boresight direction (i.e. +Z = -los/|los|)
+    final minusZ = los.normalized();
+    final zBody = -minusZ;
+    var vPerp = satVelEciMps - (zBody * satVelEciMps.dot(zBody));
+    if (vPerp.length <= 1e-6) {
+      vPerp = Vector3(0.0, 1.0, 0.0).cross(zBody);
+    }
+    final xBody = vPerp.normalized();
+    final yBody = zBody.cross(xBody).normalized();
+
+    final qd = BusQuaternion.fromBasis(
+      xBodyInEci: xBody,
+      yBodyInEci: yBody,
+      zBodyInEci: zBody,
+    );
+
+    final relVel = targetVelEciMps - satVelEciMps;
+    final omegaLosEci = los.cross(relVel) / losSq;
+    final losRateDegPerS = omegaLosEci.length * (180.0 / math.pi);
+    final wRef = includeRateFeedForward
+        ? qd.rotateEciToBody(omegaLosEci)
+        : Vector3.zero();
+
+    return (qDesired: qd, wRefBodyRadS: wRef, losRateDegPerS: losRateDegPerS);
   }
 
   static PdControlOutput compute({
